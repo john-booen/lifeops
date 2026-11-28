@@ -1207,6 +1207,14 @@ describe("unified agent loop", () => {
     expect(spoken.join("")).toBe(source === "voice" ? result.text : "");
   });
 
+  it.each(["text", "voice"] as const)("rechecks completion after a count-only round is followed by the requested priorities (%s)", async source => {
+    const date=formatDate(now);await store.createTask({title:"虚构优先原项",date,quadrant:"important-urgent"});await store.createTask({title:"虚构次要原项",date,quadrant:"important-not-urgent"});
+    responses.push(reply("",[tool("list_tasks",{date,answerMode:"counts",directReply:true})]),readDone("continue"),
+      reply("",[tool("list_tasks",{date,answerMode:"facts",order:"priority",limit:2,directReply:true})]),readDone(),new Error("No model rewrite after the complete canonical result"));
+    const before=await store.readPath(store.taskDbPath());const result=await new AgentLoop(host).run(input({source,message:"今天还剩几项，只指出最要紧的两件。"}));
+    expect(result.text).toBe("今天还有 2 项未完成任务。先做：虚构优先原项、虚构次要原项。");expect(requests).toHaveLength(4);expect(await store.readPath(store.taskDbPath())).toBe(before);expect(result.confirmations).toEqual([]);expect(result.receipts).toEqual([]);
+  });
+
   it.each(["text", "voice"] as const)("reads the three status domains without a model for an overall status request (%s)", async source => {
     await store.createTask({ title: "虚构近期计划", date: formatDate(now) });
     await store.createTask({ title: "虚构较早计划", date: addDays(formatDate(now), -8) });
