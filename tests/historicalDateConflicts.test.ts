@@ -71,3 +71,11 @@ it.each(['- **2026-11-03**','  * **2026-11-03**'])('checks a nested source quote
  expect(historicalDateConflicts(messages,answer.replace('2026-11-03','2026-11-04'))).toEqual([]);
  expect(historicalDateConflicts(messages,heading+'\n  - 未经逐字引用的转述。')).toEqual([]);
 });
+it('checks an omitted date carried by a bare clock in the same original sentence, including a same-source table row',()=>{
+ const source='Journal/2026-11-04早.md',messages=read([{date:'2026-11-04',path:source,text:'昨晚21:15到家，23:40开始整理纸样，今天凌晨00:20整理结束。今早08:00起床。'}]);
+ const answer='| 事件日期 | 时刻 | 事件 | 原句与来源 |\n|---|---|---|---|\n| 2026-11-03 | 21:15 | 到家 | '+source+'：昨晚21:15到家 |\n| 2026-11-04 | 23:40 | 开始 | 同上：23:40开始整理纸样 |\n| 2026-11-04 | 00:20 | 结束 | 同上：今天凌晨00:20整理结束 |';
+ expect(historicalDateConflicts(messages,answer)).toMatchObject([{calendarDate:'2026-11-03',reportedDate:'2026-11-04',quote:'23:40开始整理纸样'}]);expect(historicalDateConflicts(messages,answer.replace('| 2026-11-04 | 23:40','| 2026-11-03 | 23:40'))).toEqual([]);
+});
+it.each(['昨晚21:15到家。23:40开始整理纸样。','昨晚21:15到家，2026-11-04见面，23:40开始整理纸样。','昨晚21:15到家，朋友说“另一天”，23:40开始整理纸样。'])('does not carry an inferred time anchor across a new sentence, explicit date or quotation: %s',text=>{
+ const source='Journal/2026-11-04早.md';expect(historicalDateConflicts(read([{date:'2026-11-04',path:source,text}]),table('2026-11-04','事件日期','23:40开始整理纸样',source))).toEqual([]);
+});
