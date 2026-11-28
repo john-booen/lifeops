@@ -93,18 +93,37 @@ function leaf(node: Extract<ProofNode, {kind: "bytes-v1"}>): Buffer {
   const compressed = Buffer.from(node.data, "base64"); check(compressed.toString("base64") === node.data);
   const bytes = gunzipSync(compressed, {maxOutputLength: node.bytes}); check(bytes.length === node.bytes && hash(bytes) === node.sha256); return bytes;
 }
-function decoded(bytes: Buffer, entry: OperationProofEntry, assertRecord: (row: OperationLedgerRecord) => void): OperationLedgerRecord {
-  check(bytes.length === entry.bytes && hash(bytes) === entry.sha256); const row = JSON.parse(bytes.toString("utf8")) as OperationLedgerRecord;
-  check(proofCanonical(proofEntry(row, entry)) === proofCanonical(entry) && !row.operationProof); assertRecord(row); return row;
+function deepFreeze(value: unknown): void {
+  if (value && typeof value === "object" && !Object.isFrozen(value)) { for (const item of Object.values(value)) deepFreeze(item); Object.freeze(value); }
 }
-export function createProofReader(ledgerPath: string, read: (path: string) => Promise<unknown>) {
+const checkedNodes = new WeakMap<object, {id: string; node: ProofNode; bytes?: Buffer; parts?: Buffer[]}>();
+const checkedRecords = new WeakMap<Buffer, {entry: string; row: OperationLedgerRecord}>();
+function decoded(bytes: Buffer, entry: OperationProofEntry, assertRecord: (row: OperationLedgerRecord) => void, immutable = false): OperationLedgerRecord {
+  const key = proofCanonical(entry), cached = immutable && checkedRecords.get(bytes);
+  if (cached && cached.entry === key) { assertRecord(cached.row); return cached.row; }
+  check(bytes.length === entry.bytes && hash(bytes) === entry.sha256); const row = JSON.parse(bytes.toString("utf8")) as OperationLedgerRecord;
+  check(proofCanonical(proofEntry(row, entry)) === key && !row.operationProof); assertRecord(row);
+  if (immutable) { deepFreeze(row); checkedRecords.set(bytes, {entry: key, row}); } return row;
+}
+export function createProofReader(ledgerPath: string, read: (path: string) => Promise<unknown>, immutable = false) {
   const cache = new Map<string, Promise<Buffer>>();
   const walk = (id: string, depth = 0): Promise<Buffer> => {
     check(hex(id) && depth <= 16 && cache.size < 100000);
     if (cache.has(id)) return cache.get(id)!;
-    const result = (async () => { const node = nodeFrom(await read(proofPath(ledgerPath, id)), id); const bytes = node.kind === "bytes-v1" ? leaf(node) : Buffer.concat(await Promise.all(node.children.map(child => walk(child.hash, depth + 1).then(b => { check(b.length === child.bytes); return b; })))); check(bytes.length === node.bytes); return bytes; })(); cache.set(id, result); return result;
+    const result = (async () => {
+      const raw = await read(proofPath(ledgerPath, id)); check(object(raw));
+      let checked = checkedNodes.get(raw);
+      if (!checked || checked.id !== id) { const node = nodeFrom(raw, id); deepFreeze(node); checked = {id, node}; checkedNodes.set(raw, checked); }
+      const node = checked.node;
+      if (node.kind === "bytes-v1") { checked.bytes ??= leaf(node); return checked.bytes; }
+      // Even a cached parent traverses every child from the current checked
+      // file snapshot. A changed/missing descendant cannot hide behind it.
+      const parts = await Promise.all(node.children.map(child => walk(child.hash, depth + 1).then(b => { check(b.length === child.bytes); return b; })));
+      if (!checked.parts || parts.some((b, i) => b !== checked!.parts![i])) { checked.bytes = Buffer.concat(parts); checked.parts = parts; }
+      check(checked.bytes?.length === node.bytes); return checked.bytes!;
+    })(); cache.set(id, result); return result;
   };
-  return async (entry: OperationProofEntry, assertRecord: (row: OperationLedgerRecord) => void) => decoded(await walk(entry.root), entry, assertRecord);
+  return async (entry: OperationProofEntry, assertRecord: (row: OperationLedgerRecord) => void) => decoded(await walk(entry.root), entry, assertRecord, immutable);
 }
 export function verifyOperationProofHistory(document: OperationLedgerDocument, ledgerPath: string, read: (path: string) => unknown, assertRecord: (row: OperationLedgerRecord) => void, paths?: readonly string[]): OperationLedgerDocument {
   const index = proofIndex(document);

@@ -26,6 +26,18 @@ async function record(ledger: OperationLedger, id: string, reversible = false, c
 const physical = (h: ProofHost, l: OperationLedger) => h.files.get(l.filePath) as OperationLedgerDocument;
 
 describe("optional canonical operation proof history", () => {
+  it("a reused immutable parent still checks changed descendants in the next disk snapshot", async () => {
+    class SnapshotHost extends ProofHost { async operationProofSnapshot() { const files = new Map(this.files); return async (path: string) => files.get(path) ?? null; } }
+    const host = new SnapshotHost(), ledger = new OperationLedger(host);
+    const body = Array.from({length: 300}, (_, i) => `虚构缓存完整原段落${i}。`).join("\n");
+    for (let i = 0; i < 35; i++) await record(ledger, "fiction-cache-" + i, true, body + i);
+    const history = await ledger.readFullHistory(), entry = physical(host, ledger).operationProofs!.entries[proofIdHash("fiction-cache-0")];
+    expect(Object.isFrozen(history.records.find(r => r.operationId === "fiction-cache-0"))).toBe(true);
+    const root = host.files.get(proofPath(ledger.filePath, entry.root)) as {children: {hash: string}[]};
+    expect(root.children.length).toBeGreaterThan(1); const child = proofPath(ledger.filePath, root.children[0].hash);
+    host.files.set(child, {...host.files.get(child) as object, data: "Zm9yZ2Vk"});
+    await expect(ledger.readFullHistory()).rejects.toThrow();
+  });
   it("crosses the real 500-row boundary while old original records, receipt lookup and duplicate/collision rules survive", async () => {
     const host = new ProofHost(), ledger = new OperationLedger(host), first = await record(ledger, "fiction-first", true);
     for (let i = 0; i < 505; i++) await record(ledger, "fiction-meta-" + i);

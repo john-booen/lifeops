@@ -239,7 +239,7 @@ export class OperationLedger {
   async readFullHistory(): Promise<OperationLedgerDocument> {
     const document = await this.readDocument(), index = proofIndex(document); if (!index) return document;
     const snapshot = await this.host.operationProofSnapshot?.(this.filePath);
-    const reader = createProofReader(this.filePath, snapshot ?? (path => this.host.readJson(path, null))), rows = new Map<string, OperationLedgerRecord>();
+    const reader = createProofReader(this.filePath, snapshot ?? (path => this.host.readJson(path, null)), true), rows = new Map<string, OperationLedgerRecord>();
     for (const entry of Object.values(index.entries)) { const row = await reader(entry, r => this.assertProofRecord(r)); rows.set(row.operationId, row); }
     for (const row of document.records) {
       if (row.operationProof) { const original = rows.get(row.operationId), entry = index.entries[proofIdHash(row.operationId)]; if (!original || !entry || proofCanonical(proofProjection(original, proofReference(entry))) !== proofCanonical(row)) throw Error("操作摘要与原证据不同。"); }
