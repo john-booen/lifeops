@@ -9,7 +9,7 @@ import { applyVoiceSlice, type VoiceSliceApi } from "./store/voiceSlice";
 import { applyProjectSlice, type ProjectSliceApi } from "./store/projectSlice";
 import { applyTradingSlice, type TradingSliceApi } from "./store/tradingSlice";
 import type { LifeOpsSettings } from "./types";
-import { activeFactOperation, assertOperationClaimAllowed, guardedOperationIdentity, guardedOperationOwner, runFactOperation, type FactOperationIdentity, type FactOperationOptions } from "./dataFoundation/factOperation";
+import { activeFactOperation, assertOperationClaimAllowed, guardedOperationIdentity, guardedOperationOwner, hasPendingFactOperation, runFactOperation, type FactOperationIdentity, type FactOperationOptions } from "./dataFoundation/factOperation";
 import type { OperationClaimInput, OperationUndoDescriptor } from "./dataFoundation/operationLedger";
 import type { StoreHost } from "./store/settingsSlice";
 import { guardPersonalMemorySourceContexts } from "./personalMemoryContext";
@@ -20,9 +20,15 @@ export interface StoreExecutionPolicy {
   canWriteFacts(): boolean;
   assertWriteAllowed(identity?: { operationId: string }, target?: { path: string; kind: "file" | "folder" }): Promise<void>;
 }
+export interface StorePersistencePolicy { operationLedgerHistory: "proofs-v1" }
 
 export class LifeOpsStore {
-  constructor(readonly app: App, readonly settings: LifeOpsSettings, private readonly executionPolicy?: StoreExecutionPolicy) {}
+  constructor(readonly app: App, readonly settings: LifeOpsSettings, private readonly executionPolicy?: StoreExecutionPolicy, private readonly persistencePolicy?: StorePersistencePolicy) {}
+
+  operationLedgerHistoryPolicy(): "proofs-v1" | undefined { return this.persistencePolicy?.operationLedgerHistory; }
+  async canResumeOperationClaim(): Promise<boolean> {
+    return this.persistencePolicy?.operationLedgerHistory === "proofs-v1" && !activeFactOperation(this as unknown as StoreHost) && !await hasPendingFactOperation(this as unknown as StoreHost);
+  }
 
   enforcesDeviceExecution(): boolean { return Boolean(this.executionPolicy); }
 

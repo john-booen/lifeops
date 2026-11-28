@@ -912,11 +912,14 @@ export async function undoRecordedOperation(operationId: string, context: ToolEx
   expectedLatest?: OperationLedgerRecord): Promise<void> {
   assertSafeOperationId(operationId);
   const ledger = new OperationLedger(context.store);
+  let hydrated = false;
+  try {
   if (context.store.runFactOperation) {
     const { fileRevision, preflightFactOperationChanges } = await import("./dataFoundation/factOperation");
     const { serializeJsonData } = await import("./dataFoundation/jsonDataGuard");
     const execution=toolResult?undoExecutions.get(context):undefined;
     if(toolResult&&(!execution||execution.host!==context.store||execution.claim.operationId!==execution.operationId||execution.claim.toolName!=="undo_latest_operation"))throw Error("撤销工具缺少当前执行凭据，未继续修改。");
+    await ledger.prepareUndoHydration(operationId); hydrated = true;
     let files:GuardedFileChange[]=[];
     await context.store.runFactOperation({ operationId: `undo:${operationId}`, auditId: operationId, auditStatus: "reverted",
       ...(execution?{undoToolOperationId:execution.operationId}:{}) }, async store => {
@@ -950,7 +953,9 @@ export async function undoRecordedOperation(operationId: string, context: ToolEx
     await context.refreshViews().catch(() => undefined);
     return;
   }
+  await ledger.prepareUndoHydration(operationId); hydrated = true;
   await ledger.revert(operationId, descriptor => executeUndoDescriptor(descriptor, context));
+  } finally { if (hydrated) await ledger.releaseUndoHydration(operationId).catch(() => undefined); }
 }
 
 export async function executeUndoDescriptor(
