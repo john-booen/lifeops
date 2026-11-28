@@ -18,7 +18,11 @@ export function isTaskIdentifierReference(reference: string): boolean {
 
 /** Preserve the user's literal title when an explicit create command puts
  * the schedule in its own clause and the proposed title is a suffix of it. */
-export function explicitScheduledTaskTitle(title: string, userMessage = ""): string {
+export function explicitScheduledTaskTitle(title: string, userMessage = "", preserveQuotedTitle = false): string {
+  // Content preservation only, after a creation tool was selected. Two named
+  // creations remain ambiguous; this never routes or authorizes a write.
+  const named=[...userMessage.matchAll(/(?:新建|新增|创建|添加)(?:一[个条项])?(?:任务|待办)?\s*[「“"]([^「」“”"\r\n]+)[」”"]/gu)].map(m=>m[1]);
+  if(preserveQuotedTitle&&named.length===1)return named[0];
   const match = /^(?:请(?:帮我)?|帮我)?\s*(?:创建|新建|添加|建)(?:一[个条项])?(?:任务|待办)[：:\s]*([^，,。；;！？!?\r\n]+)[，,]\s*(?:安排在|定在|时间是)[^，,。；;！？!?\r\n]+[。！!]*$/u.exec(userMessage.trim());
   const original = match?.[1].trim();
   if (original) {
