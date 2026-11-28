@@ -1,10 +1,23 @@
 import { TASK_PLAN_FIELDS } from './features/tasks/scheduleUpdate';
 import { TASK_DEADLINE_PROPERTIES } from './features/tasks/deadlineInput';
 import type { LifeOpsToolDefinition } from "./toolRegistry";
-import { normalizeJournalDate } from "./date";
+import { normalizeJournalDate,formatDate } from "./date";
 import type { ProjectJobArguments } from "./projectJobRepository";
 import type { StoreHost } from "./store/settingsSlice";
 import { isTaskWindow } from "./taskSchedule";
+
+/** A creation proposal cannot silently reinterpret an existing active item as
+ * another new task. Distinct dates and explicitly different clocks remain valid. */
+export async function assertTaskPlanCreatesNewRecords(store:StoreHost,tasks:Array<Partial<ProjectJobArguments>&{title:string}>,now=new Date()):Promise<void>{
+  const {readContextTasks}=await import('./contextData'),data=await readContextTasks(store);
+  if(!data.available)throw Error('任务记录暂不可核对，本份新建草案尚未保存。');
+  const key=(title:string)=>title.trim().normalize('NFKC'),day=formatDate(now);
+  const duplicates=tasks.filter(task=>data.tasks.some(old=>old.status==='active'&&key(old.title)===key(task.title)
+    &&old.date===(task.date?normalizeJournalDate(task.date,day):'')
+    &&(['time','startTime','endTime','endDate','scheduleMode'] as const).every(field=>task[field]===undefined
+      ||task[field]===(field==='time'||field==='startTime'?old.startTime||old.time:field==='endDate'?old.endDate||old.date:old[field]))));
+  if(duplicates.length)throw Error('这些同名同日待办已存在，不能放进新建草案重复创建：'+duplicates.map(t=>'「'+t.title+'」').join('、')+'。若要登记完成或修改，请使用原任务操作；新建清单保留本轮真正的新事项，整份尚未保存。');
+}
 
 export async function draftCapacityNotice(store: StoreHost, tasks: Array<Partial<ProjectJobArguments>>): Promise<string> {
   const [{ readContextTasks }, { taskCapacity, taskDraftRoom }] = await Promise.all([
@@ -57,7 +70,7 @@ export function taskPlanDraft(args: Record<string, unknown>): Array<Partial<Proj
 
 export const TASK_PLAN_TOOL: LifeOpsToolDefinition = {
   name: "propose_task_plan", safety: "ui-confirm",
-  description: "用户要求先看草案或确认卡时，提出完整多步安排，点击一次保存全部。明确要求直接排程并保存多项新任务用 schedule_task_batch。历史常态量仅作提醒，不限制任务数量。",
+  description: "只提出新任务确认卡，不把已有任务当作新建；完成用complete_task，修改用update_tasks，混合请求同轮调用。时间可省略；直接整批新建用schedule_task_batch，历史负荷仅提醒。",
   parameters: { type: "object", additionalProperties: false, properties: { capacityAware: { type: "boolean" },
     projectId: { type: "string", description: "可省略；整份安排所属已有项目的精确ID，先query_projects取得。" }, tasks: { type: "array", minItems: 1, maxItems: 8,
     items: { type: "object", additionalProperties: false, properties: {
