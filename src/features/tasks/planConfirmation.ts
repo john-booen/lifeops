@@ -9,7 +9,7 @@ import {taskScheduleInput} from './scheduleInput';
 import {buildTaskFromInput} from '../../vaultApi';
 import {explicitReminderClock} from '../../taskReference';
 import {stripTaskWaitSuffix} from './creationPolicy';
-import {formatDate} from '../../date';
+import {formatDate,normalizeJournalDate} from '../../date';
 import {rescheduledTaskPlan} from './rescheduleInput';
 import {resolveTaskByReference} from '../../toolRegistry';
 
@@ -43,6 +43,15 @@ export async function bindTaskPlanConfirmation(store: StoreHost, batch: ToolCall
         call.arguments={...other,...schedule};
         const task=buildTaskFromInput({title:call.arguments.title as string,...call.arguments},instant);
         preview.push(`新建「${task.title}」：${[task.date||'未安排日期',taskScheduleLabel(task),taskDeadlineLabel(task),task.estimateMin!==undefined?'预计用时'+task.estimateMin+'分钟':''].filter(Boolean).join('；')}`);continue;
+      }
+      if(call.name==='complete_task'){
+        const ref=call.arguments.taskIdOrTitle;
+        const found=typeof ref==='string'?await resolveTaskByReference(store,ref):undefined;
+        if(found?.kind!=='match'||found.item.status!=='active'||!tasks.some(task=>task.id===found.item.id))throw Error('完成对象无法唯一核对，原任务保留。');
+        const date=call.arguments.date===undefined?baseDate:typeof call.arguments.date==='string'?normalizeJournalDate(call.arguments.date,baseDate):'';
+        if(!date||date>baseDate)throw Error('完成日期须为有效的今天或过去日期。');
+        call.arguments={...call.arguments,taskIdOrTitle:found.item.id,date,expectedRevision:recordRevision(found.item)};
+        preview.push(`完成「${found.item.title}」；完成日期：${date}${typeof call.arguments.note==='string'&&call.arguments.note?'；备注：'+call.arguments.note:''}`);continue;
       }
       if (call.name !== "update_tasks") {
         preview.push(call.name === "create_task" ? `新建「${String(call.arguments.title ?? "")}」${call.arguments.date ? `，${call.arguments.date}` : ""}`

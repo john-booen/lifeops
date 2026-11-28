@@ -390,6 +390,9 @@ export const AGENT_TOOLS: LifeOpsToolDefinition[] = [
       if (task.status !== "active") {
         return toolError(`任务“${task.title}”${task.status === "completed" ? "已完成" : "已放弃"}，这次没有重复完成，也没有改动其它任务。`);
       }
+      if(args.expectedRevision!==undefined&&(typeof args.expectedRevision!=='string'||recordRevision(task)!==args.expectedRevision)){
+        return toolError('待办已变化，旧完成方案没有执行，请重新核对当前记录。');
+      }
       await context.store.completeTaskAndLog(task.id, date, toolArgString(args, "note"), args.date === undefined ? undefined : date);
       const verified = (await context.store.readTaskDb()).tasks.find((item) => item.id === task.id);
       if (!verified || verified.status !== "completed" || args.date !== undefined && taskCompletionDay(verified.completedAt) !== date) {
