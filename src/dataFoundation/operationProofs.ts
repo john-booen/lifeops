@@ -64,7 +64,9 @@ function split(bytes: Buffer): Buffer[] {
 }
 export async function saveOperationProof(record: OperationLedgerRecord, ledgerPath: string, io: ProofIo): Promise<OperationProofRef> {
   check(["verified", "failed", "reverted"].includes(record.status) && !record.operationProof);
-  const bytes = Buffer.from(proofCanonical(JSON.parse(JSON.stringify(record))), "utf8"); check(bytes.length > 0 && bytes.length <= LIMIT);
+  // Preserve original property order as well as values. Protocol command
+  // receipts bind the original JSON.stringify bytes, not a reordered object.
+  const bytes = Buffer.from(JSON.stringify(record), "utf8"); check(bytes.length > 0 && bytes.length <= LIMIT);
   const save = async (node: ProofNode): Promise<Child> => {
     const id = hash(proofCanonical(node)), path = proofPath(ledgerPath, id), prior = await io.read(path);
     if (prior === null || prior === undefined) { await io.write(path, node); check(proofCanonical(await io.read(path)) === proofCanonical(node)); }

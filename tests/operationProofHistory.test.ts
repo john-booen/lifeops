@@ -98,4 +98,11 @@ describe("optional canonical operation proof history", () => {
     reopenedHost.ready = true; expect(await reopened.canRetryUnsettledClaim(input.operationId)).toBe(true); const resumed = await reopened.claim(input); expect(resumed.kind).toBe("execute"); expect(resumed.record.attempts).toBe(2);
     await reopened.verify(input.operationId, {success: true, output: "虚构原请求已结算", actions: []}); expect((await reopened.claim(input)).kind).toBe("cached"); expect(await reopened.canRetryUnsettledClaim(input.operationId)).toBe(false);
   });
+  it("preserves the original command JSON order used by independently stored protocol digests", async () => {
+    const host = new ProofHost(), ledger = new OperationLedger(host), command = {id: "fiction-order", creationId: "fiction-create", client: "phone", type: "createHabit", input: {name: "虚构顺序", color: "#27ae60", frequencyUnit: "week"}};
+    await ledger.claim({operationId: "fiction-command-order", toolName: "shared_create_habit", source: "system", trigger: "user", arguments: {command}}); await ledger.verify("fiction-command-order", {success: true, output: "虚构已保存", actions: [], undo: undo()});
+    for (let i = 0; i < 40; i++) await record(ledger, "fiction-order-tail-" + i, true);
+    expect(JSON.stringify((await ledger.readRecord("fiction-command-order"))!.arguments.command)).toBe(JSON.stringify(command));
+    expect(JSON.stringify(verifyLedgerProofHistory(physical(host, ledger), ledger.filePath, p => host.files.get(p)).records.find(r => r.operationId === "fiction-command-order")!.arguments.command)).toBe(JSON.stringify(command));
+  });
 });
