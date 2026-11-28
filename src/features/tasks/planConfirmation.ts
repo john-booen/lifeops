@@ -35,6 +35,7 @@ export async function bindTaskPlanConfirmation(store: StoreHost, batch: ToolCall
       if (inserted) return [];
       inserted = true; return [{...call, name: 'update_tasks', arguments: {updates: moves}}];
     });
+    const completedTargets = new Set<string>();
     for (const call of frozen) {
       if(call.name==='create_task'){
         if(typeof call.arguments.title!=='string'||!call.arguments.title.trim())throw Error('新任务缺少具体标题，尚未保存。');
@@ -48,6 +49,8 @@ export async function bindTaskPlanConfirmation(store: StoreHost, batch: ToolCall
         const ref=call.arguments.taskIdOrTitle;
         const found=typeof ref==='string'?await resolveTaskByReference(store,ref):undefined;
         if(found?.kind!=='match'||found.item.status!=='active'||!tasks.some(task=>task.id===found.item.id))throw Error('完成对象无法唯一核对，原任务保留。');
+        if(completedTargets.has(found.item.id))throw Error('整份安排重复登记同一原任务完成，尚未保存，请保留一项完成操作。');
+        completedTargets.add(found.item.id);
         const date=call.arguments.date===undefined?baseDate:typeof call.arguments.date==='string'?normalizeJournalDate(call.arguments.date,baseDate):'';
         if(!date||date>baseDate)throw Error('完成日期须为有效的今天或过去日期。');
         call.arguments={...call.arguments,taskIdOrTitle:found.item.id,date,expectedRevision:recordRevision(found.item)};

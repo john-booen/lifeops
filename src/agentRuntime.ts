@@ -163,12 +163,14 @@ export class AgentRuntime {
           signal: control?.signal,
           assertCurrent: control?.assertCurrent
         });
+        const {isCurrentRequestedToolBatch}=await import('./toolBatch');
         return {
           callId: request.callId,
           success: result.success,
           output: result.output,
           // A retried model call must not create a second independently writable card.
-          actions: result.actions.map((action, index) => ({ ...action, id: `proposal:${request.callId}:${index}` }))
+          actions: result.actions.map((action, index) => action.type==='tool_batch'&&isCurrentRequestedToolBatch(action)
+            ? action : ({ ...action, id: `proposal:${request.callId}:${index}` }))
         };
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);

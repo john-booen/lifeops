@@ -107,7 +107,7 @@ export async function executeToolCalls(this: AgentHost, toolCalls: AiToolCall[],
         output: "本轮工具调用编号重复，已停止整批执行，请重新提出安排。", actions: [] }));
       return { ...toolResultsToAgentExecution(refused), results: refused };
     }
-    const mixed=await expandMixedTaskBatch(this.store as unknown as StoreHost,frozenCalls,new Date());
+    const mixed=await expandMixedTaskBatch(this.store as unknown as StoreHost,frozenCalls,new Date(),userMessage);
     if(mixed?.error){
       const failed={...mixed.error,success:false,actions:[]};return{...toolResultsToAgentExecution([failed]),results:[failed]};
     }

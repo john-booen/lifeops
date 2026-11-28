@@ -512,7 +512,7 @@ export class AgentLoop {
           ? bindHistoricalDateReference([{ name:"get_summaries", arguments:{includeOriginals:true} }],input.message,priorQueryDates,input.now)
             .filter(call => call.arguments.level !== undefined) : [];
         let calls = this.scopedCalls([...continuityReads,...requestedSummaryTopics(requestedTaskTopics(grounded,input.message), input.message)], state.id, round);
-        const mixed = !input.voiceBackground ? await expandMixedTaskBatch(this.host.store, calls, input.now) : undefined;
+        const mixed = !input.voiceBackground ? await expandMixedTaskBatch(this.host.store, calls, input.now,input.message) : undefined;
         assertPolicy();
         if (mixed?.error) {
           this.recordResult(input, state, TASK_BATCH_TOOL.name, { ...mixed.error, success: false, actions: [] });
