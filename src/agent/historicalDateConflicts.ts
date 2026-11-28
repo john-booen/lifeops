@@ -5,6 +5,25 @@ import {noteCalendar} from '../features/summaries/noteCalendar';
 interface Source {date:string;path:string;text:string}
 export interface HistoricalDateConflict {sourcePath:string;noteDate:string;quote:string;reportedDate:string;calendarDate:string;basis:string}
 
+/** A bare clock in the next comma clause keeps the preceding literal time
+ * anchor. A sentence, quotation, absolute date or new relative anchor ends it.
+ * These are repair candidates; they never create facts or authorize writes. */
+function sourceTimeQuotes(text:string):Array<{quote:string;relative:string}>{
+ const rows=[...text.matchAll(/(昨晚|昨天|今早|今天凌晨|今天|明天)(?:\s*\d{1,2}:\d{2})?[^，。；！？\n“”‘’"']{0,80}/gu)].map(m=>({quote:m[0].trim(),relative:m[1]}));
+ for(const sentence of text.split(/[。；！？\r\n]/u)){
+  let relative:string|undefined;
+  for(const part of sentence.split(/[，,]/u)){
+   const clause=part.trim();
+   if(/[“”‘’"']|\d{4}[-年/]\d{1,2}[-月/]/u.test(clause)){relative=undefined;continue;}
+   const anchor=/(?:^|[:：])\s*(昨晚|昨天|今早|今天凌晨|今天|明天)\s*\d{1,2}:\d{2}/u.exec(clause);
+   if(anchor){relative=anchor[1];continue;}
+   if(relative&&/^\d{1,2}:\d{2}[^。；！？\r\n]{1,80}$/u.test(clause))rows.push({quote:clause,relative});
+   else relative=undefined;
+  }
+ }
+ return rows;
+}
+
 /** Check literal source quotations in event-date tables. This is an output
  * consistency check, not an intent route or an assertion about an ambiguous
  * narrator's time. A repair must reread the same evidence before deciding. */
@@ -27,11 +46,11 @@ export function historicalDateConflicts(messages:ChatMessage[],answer:string,que
    }catch{/* A failed call cannot define source identity. */}
   }
  }
- const conflicts=new Map<string,HistoricalDateConflict>();let dateColumn=-1,sectionDate:string|undefined;
+ const conflicts=new Map<string,HistoricalDateConflict>();let dateColumn=-1,sectionDate:string|undefined,tableSource:string|undefined;
  for(const line of answer.split('\n')){
   let dateCell='',narrative=false;const trimmed=line.trim();
   if(!trimmed.startsWith('|')){
-   dateColumn=-1;
+   dateColumn=-1;tableSource=undefined;
    if(/^(?:#{1,6}\s+|(?:[-*+]\s+)?\*\*)/u.test(trimmed)){
     const label=trimmed.replace(/^#{1,6}\s+/u,'').replace(/^[-*+]\s+(?=\*\*)/u,'').replace(/^\*\*|\*\*$/gu,'');
     const date=/^(\d{4}-\d{2}-\d{2})(?:\s*[（(][^()（）\n]{1,12}[）)])?$/u.exec(label)?.[1];
@@ -41,17 +60,21 @@ export function historicalDateConflicts(messages:ChatMessage[],answer:string,que
    dateCell=sectionDate;narrative=true;
   }else{
    const cells=trimmed.split('|').slice(1,-1).map(cell=>cell.trim());
-   const heading=cells.findIndex(cell=>/(?:事件.*日期|发生.*日期)/u.test(cell));if(heading>=0){dateColumn=heading;continue;}
+   const heading=cells.findIndex(cell=>/(?:事件.*日期|发生.*日期)/u.test(cell));if(heading>=0){dateColumn=heading;tableSource=undefined;continue;}
    if(dateColumn<0)continue;dateCell=cells[dateColumn]??'';
+   const named=sources.filter(source=>line.includes(source.path)||line.includes(source.path.split('/').at(-1)!));
+   if(new Set(named.map(row=>row.path)).size===1)tableSource=named[0].path;
+   else if(named.length)tableSource=undefined;
   }
   const dates=dateCell.match(/\b(?:\d{4}-)?\d{2}-\d{2}\b|\d{1,2}月\d{1,2}[日号]/gu)??[];
   if(dates.length>1||/[至到→—~～]/u.test(dateCell.replace(dates[0]??'', '')))continue;
   for(const source of sources){
-   const name=source.path.split('/').at(-1)!.replace(/\.md$/iu,''),named=line.includes(source.path)||line.includes(name);
+   const name=source.path.split('/').at(-1)!.replace(/\.md$/iu,''),named=line.includes(source.path)||line.includes(name)
+    ||!narrative&&line.includes('同上')&&tableSource===source.path;
    if(!narrative&&!named)continue;
    const calendar=noteCalendar(source.date);
-   for(const match of source.text.matchAll(/(昨晚|昨天|今早|今天凌晨|今天|明天)(?:\s*\d{1,2}:\d{2})?[^，。；！？\n“”‘’"']{0,80}/gu)){
-    const quote=match[0].trim(),calendarDate=calendar.relativeWords[match[1] as keyof typeof calendar.relativeWords];
+   for(const {quote,relative} of sourceTimeQuotes(source.text)){
+    const calendarDate=calendar.relativeWords[relative as keyof typeof calendar.relativeWords];
     if(!line.includes(quote))continue;
     if(narrative){
      // Exact quotation bytes may identify one checked source even when a

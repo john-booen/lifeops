@@ -134,3 +134,9 @@ it('does not infer creation authority from the quoted title when the request is 
 it('refuses an inline proposal without a current user request on the raw entry',async()=>{
  const old=await store.createTask({title:'虚构无请求原项',date:todayString()}),before=await facts();const r=await plugin.createAgentRuntime().executeToolCall({callId:'fictional-no-input',toolName:'propose_task_plan',source:'model',userMessage:'',arguments:{tasks:[{title:'虚构无请求新项'}],completeTasks:[{taskIdOrTitle:old.id}]}});expect(r.success).toBe(false);expect(r.actions).toEqual([]);expect(await facts()).toEqual(before);
 });
+it('repairs a prose-only promise into a real complete card without giving the draft any write authority',async()=>{
+ const before=await facts();let n=0;request.mockImplementation(async()=>{const pending=++n===1?[]:n===2?[tool('propose_task_plan',{tasks:[{title:'虚构真正确认卡',date:'明天'}]})]:[];const json={choices:[{index:0,finish_reason:pending.length?'tool_calls':'stop',message:{role:'assistant',content:n===1?'请回复可以，我就保存。':'',tool_calls:pending}}]};return{status:200,json,text:JSON.stringify(json)};});const r=await run('新建「虚构真正确认卡」，明天做，先给确认卡，等我确认再保存');expect(n).toBe(3);expect(r.actions).toHaveLength(1);expect(await facts()).toEqual(before);await plugin.executeAgentAction(r.actions[0]);expect((await store.readTaskDb()).tasks).toHaveLength(1);
+});
+it('keeps a conceptual question about confirmation cards read-only rather than inventing a tool call',async()=>{
+ let n=0;request.mockImplementation(async()=>{n++;const json={choices:[{index:0,finish_reason:'stop',message:{role:'assistant',content:'确认卡用于核对待执行的任务安排。',tool_calls:[]}}]};return{status:200,json,text:JSON.stringify(json)};});const before=await facts(),r=await run('确认卡是什么？只解释功能。');expect(n).toBe(2);expect(r.actions).toEqual([]);expect(await facts()).toEqual(before);expect(r.reply).toContain('确认卡用于核对');
+});

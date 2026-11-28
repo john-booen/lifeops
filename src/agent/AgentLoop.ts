@@ -420,6 +420,7 @@ export class AgentLoop {
       if(priorQueryDates.length&&attestedHistoricalReads.length)
         state.historicalRecoveryCalls=structuredClone(requestedSummaryTopics(requestedTaskTopics(attestedHistoricalReads,input.message),input.message));
       let taskListAnswer: string | undefined;
+      let confirmationRepairAttempted=false;
       let continueAfterRead = false;
       for (let round = 0; round <= MAX_TOOL_ROUNDS; round++) {
         // A partial read cannot veto a later, more complete tool result.
@@ -466,6 +467,15 @@ export class AgentLoop {
             { reasoning: "disabled", finite: true });
           assertPolicy();
           required.retry = true;
+        }
+        if(round===0&&!lookupResolution&&!state.toolCalls.length&&!final&&!requiredTool&&!response.toolCalls.length&&state.requestedTaskConfirmation&&!confirmationRepairAttempted
+          &&!state.receipts.size&&!state.confirmations.size&&!taskCreationPolicy(input.message).denied){
+          confirmationRepairAttempted=true;
+          const repairTools=tools.filter(tool=>getLifeOpsTool(tool.name)?.safety==='safe'||getLifeOpsTool(tool.name)?.safety==='ui-confirm'
+            ||['create_task','schedule_task_batch','update_tasks','reschedule_task','complete_task'].includes(tool.name));
+          response=await this.callModel(input,state,'main',[...messages,{role:'system',content:'本轮提到等待确认。重新核对用户原请求：若确实要求任务确认卡，须调用原工具生成真正可执行的完整卡片，仅写清单并让用户回复“可以”不构成卡片。新旧事项分别表达后合成一张卡，未给钟点可省略。若只是询问功能、引用或举例，直接解释，不创造任务。保持原等待确认和取消规则，不执行其他写入。'}],repairTools,false,false,undefined,{reasoning:'disabled',finite:true});
+          assertPolicy();
+          if(!response.toolCalls.length&&response.content.trim())response={...response,content:response.content+'\n本轮未生成可执行确认卡，也未保存任务。'};
         }
         state.text = response.content;
         if (requiredTool && missingRequiredCall()) {
