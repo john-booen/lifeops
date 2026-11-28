@@ -420,9 +420,11 @@ export class AgentLoop {
       if(priorQueryDates.length&&attestedHistoricalReads.length)
         state.historicalRecoveryCalls=structuredClone(requestedSummaryTopics(requestedTaskTopics(attestedHistoricalReads,input.message),input.message));
       let taskListAnswer: string | undefined;
-      let readCompletion: boolean | undefined;
       let continueAfterRead = false;
       for (let round = 0; round <= MAX_TOOL_ROUNDS; round++) {
+        // A partial read cannot veto a later, more complete tool result.
+        // Cache one completion check only for this round's immutable reads.
+        let readCompletion: boolean | undefined;
         assertPolicy();
         const final = round === MAX_TOOL_ROUNDS || state.confirmations.size > 0;
         const readFirstText=role==='fast'&&input.source==='text'&&!input.voiceBackground&&!state.toolsExpanded
