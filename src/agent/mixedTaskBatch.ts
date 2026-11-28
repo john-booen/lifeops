@@ -1,7 +1,7 @@
 import type { AiToolCall } from "../ai";
 import type { StoreHost } from "../store/settingsSlice";
 import { planTaskBatch, TASK_BATCH_TOOL } from "./taskBatch";
-import {draftCapacityNotice, taskPlanDraft} from '../taskPlanTools';
+import {assertTaskPlanCreatesNewRecords,draftCapacityNotice, taskPlanDraft} from '../taskPlanTools';
 
 /** Expand a structured new-task batch alongside edits before the common confirmation gate. */
 export async function expandMixedTaskBatch(store: StoreHost, calls: AiToolCall[], now: Date): Promise<{
@@ -15,6 +15,7 @@ export async function expandMixedTaskBatch(store: StoreHost, calls: AiToolCall[]
       if (proposals.length !== 1 || calls.some(call => !['propose_task_plan',...taskWrites].includes(call.name))
         || proposal.arguments.projectId !== undefined) throw Error('这份混合安排包含项目或其他操作，需要先核对完整方案；新任务和已有任务都尚未保存。');
       const tasks = taskPlanDraft(proposal.arguments);
+      await assertTaskPlanCreatesNewRecords(store,tasks,now);
       const notice = proposal.arguments.capacityAware === true ? await draftCapacityNotice(store,tasks) : '';
       return {calls:calls.flatMap(call=>call===proposal ? tasks.map((task,index)=>({
         id:`${proposal.id}:task:${index}`,name:'create_task',arguments:{...task}
@@ -24,7 +25,7 @@ export async function expandMixedTaskBatch(store: StoreHost, calls: AiToolCall[]
     }
   }
   const batches = calls.filter(call => call.name === TASK_BATCH_TOOL.name);
-  if (batches.length !== 1 || calls.length < 2 || calls.some(call => call.name !== TASK_BATCH_TOOL.name && call.name !== "update_tasks")) return;
+  if (batches.length !== 1 || calls.length < 2 || calls.some(call => call.name !== TASK_BATCH_TOOL.name && !['update_tasks','reschedule_task','complete_task'].includes(call.name))) return;
   const batch = batches[0];
   try {
     const plan = await planTaskBatch(store, batch, now);

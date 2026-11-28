@@ -11,6 +11,7 @@ import type { ProjectJobRunner, ProjectJobReview, ProjectJobInspection } from ".
 import type { ProjectJobArguments } from "./projectJobRepository";
 import type { StoreHost } from "./store/settingsSlice";
 import { PROJECT_STATE_LABELS } from "./projectContinuity";
+import {assertTaskPlanCreatesNewRecords} from './taskPlanTools';
 
 export interface TaskPlanReviewAction {
   id: string; type: "task_plan"; title: string; description: string; content: string; date: string; taskPlanToken: string;
@@ -49,6 +50,7 @@ export class TaskPlanReviewRegistry {
     if (this.reviews.size >= 16) throw new Error("尚有较多未处理的安排卡，请先处理原卡，再提出新安排。");
     const review = nextStep ? await this.runner().prepareWorkPlan(structuredClone(tasks),userMessage,[...sourcePaths],projectId!,structuredClone(nextStep))
       : await this.runner().prepare(structuredClone(tasks), userMessage, [...sourcePaths], undefined, projectId);
+    if(!projectId)await assertTaskPlanCreatesNewRecords(this.store,tasks,this.now());
     const binding = review.job.projectBinding;
     const content = [binding ? `所属目标：${binding.goalTitle}\n关联项目：${binding.title}\n项目阶段：${PROJECT_STATE_LABELS[binding.state]}\n每项新任务会同时关联此项目；任务仍为待办，项目阶段保持原值。` : "",
       review.job.steps.map((step, index) => step.toolName==="create_task"
