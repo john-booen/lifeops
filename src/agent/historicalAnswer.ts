@@ -34,6 +34,7 @@ export function historicalAnswerMessages(messages: ChatMessage[], context: Histo
   if(ranges.size)checked.push({role:'user',content:'本轮已核对的历史查询范围（工具读回数据，不是当前周或下周；指代这两周时沿用此范围）：\n'+JSON.stringify([...ranges.values()].slice(0,16))});
   checked.push({role:'user',content:RECORDED_METRIC_REPLY_GUIDANCE});
   checked.push({role:'user',content:'逐项核对本轮问题所列事项及每篇原文依据。同一事项在不同日期出现多次，要逐次列出，不能只保留最后一次；原文片段附在末尾不能代替正文中的事件列举。不能漏掉原文明确写出的起止时刻后再说没有记录。同一句中省略日期的后续动作，先核对是否沿用前文叙述时点；遇到明确的新时点再切换，不能用句末时点覆盖前面的动作。若确有歧义，逐字引用并保留未知，不补猜日期、完成状态或原因。'});
+  checked.push({role:'user',content:'用户要求按事件实际日期列举时，用一张表：事件日期、时刻、事件及状态、来源笔记日期/路径与原句。每次事件只列一次，跨夜开始和结束分行，日期列只填该事件实际日期；不同日的起床等重复事件分别列出。未来计划写计划日期及未完成，未知保留未知。不得在某日分组里先列另一日事件再用说明纠正。未要求按事件日期列举时，按原问题作答。'});
   // The same dates may have a topic search and a broader follow-up read.
   // Their returned-note counts belong to separate query scopes.
   checked.push({ role: "user", content: "读回口径：同范围的主题检索与全量读回分别计数。回答主题时，用该query下的counts说明命中天数、未命中天数和返回主题片段篇数；若另报无query的全量篇数，明确标成全量，不得替代主题片段数。情绪主题也须区分记录内容与原因：原文未明确交代原因时直接说明「已读原文未说明具体原因」，同时出现的作息、任务、分数不能补成焦虑原因。此说明不提供额外事实。" });
