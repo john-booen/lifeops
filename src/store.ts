@@ -30,6 +30,14 @@ export class LifeOpsStore {
     return this.persistencePolicy?.operationLedgerHistory === "proofs-v1" && !activeFactOperation(this as unknown as StoreHost) && !await hasPendingFactOperation(this as unknown as StoreHost);
   }
 
+  async operationProofSnapshot(ledgerPath: string): Promise<((path: string) => Promise<unknown>) | undefined> {
+    if (this.persistencePolicy?.operationLedgerHistory !== "proofs-v1") return;
+    const adapter = this.app.vault.adapter as typeof this.app.vault.adapter & {
+      readOperationProofSnapshot?: (path: string) => Promise<(path: string) => Promise<unknown>>;
+    };
+    return adapter.readOperationProofSnapshot?.(ledgerPath);
+  }
+
   enforcesDeviceExecution(): boolean { return Boolean(this.executionPolicy); }
 
   canWriteFacts(): boolean { return this.executionPolicy?.canWriteFacts() ?? true; }

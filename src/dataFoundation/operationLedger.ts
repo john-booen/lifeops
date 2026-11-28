@@ -85,6 +85,9 @@ export interface OperationLedgerHost {
   operationLedgerLockKey?(): object;
   operationLedgerHistoryPolicy?(): "proofs-v1" | undefined;
   canResumeOperationClaim?(): Promise<boolean>;
+  /** A file host may validate one immutable proof-tree snapshot in a batch.
+   * Readers still verify every node hash and original record themselves. */
+  operationProofSnapshot?(ledgerPath: string): Promise<((path: string) => Promise<unknown>) | undefined>;
 }
 
 export interface OperationClaimInput {
@@ -235,7 +238,8 @@ export class OperationLedger {
   }
   async readFullHistory(): Promise<OperationLedgerDocument> {
     const document = await this.readDocument(), index = proofIndex(document); if (!index) return document;
-    const reader = createProofReader(this.filePath, path => this.host.readJson(path, null)), rows = new Map<string, OperationLedgerRecord>();
+    const snapshot = await this.host.operationProofSnapshot?.(this.filePath);
+    const reader = createProofReader(this.filePath, snapshot ?? (path => this.host.readJson(path, null))), rows = new Map<string, OperationLedgerRecord>();
     for (const entry of Object.values(index.entries)) { const row = await reader(entry, r => this.assertProofRecord(r)); rows.set(row.operationId, row); }
     for (const row of document.records) {
       if (row.operationProof) { const original = rows.get(row.operationId), entry = index.entries[proofIdHash(row.operationId)]; if (!original || !entry || proofCanonical(proofProjection(original, proofReference(entry))) !== proofCanonical(row)) throw Error("操作摘要与原证据不同。"); }
