@@ -520,7 +520,7 @@ export class AgentRuntime {
     const frozen = structuredClone(calls), guard = taskContentWriteGuard(this.context.store);
     const current = () => { assertCurrent(); guard(); this.context.assertCurrent?.(); };
     if (!this.context.store.runFactOperation || !frozen.length || frozen.length > 21
-      || frozen.some(call => !['create_task','update_tasks'].includes(call.name)))
+      || frozen.some(call => !['create_task','update_tasks','complete_task'].includes(call.name)))
       throw Error('整批任务须使用受保护的原任务处理器。');
     return this.executeLocalOperation('confirm_task_batch', {toolBatch:frozen}, async store => {
       for (const [index,call] of frozen.entries()) {

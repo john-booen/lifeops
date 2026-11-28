@@ -19,7 +19,8 @@ export function armAdjacentTaskPlan(view: PlanView, message: AgentConversationMe
     adjacentPlans.set(view, {action, message, revision: recordRevision(action)}); return;
   }
   if (action.type !== "tool_batch" || !calls?.length
-    || calls.some(call => !["update_tasks", "create_task"].includes(call.name))) return;
+    || calls.some(call => !["update_tasks", "create_task", "complete_task"].includes(call.name))) return;
+  if(calls.some(call=>call.name==='complete_task'&&typeof call.arguments.expectedRevision!=='string'))return;
   const updates = calls.filter(call => call.name === "update_tasks").flatMap(call => Array.isArray(call.arguments.updates) ? call.arguments.updates : []);
   if (!updates.every(row => row && typeof row.expectedRevision === "string")
     || (!updates.length && !isCurrentRequestedToolBatch(action))) return;

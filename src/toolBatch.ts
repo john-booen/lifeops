@@ -27,6 +27,13 @@ function countWrites(calls: AiToolCall[]): number {
 }
 
 export function prepareToolBatch(calls: AiToolCall[], previousWriteCount = 0, userMessage = "", confirmationRequested = false): ToolCallResult | undefined {
+  // Supported task plans are expanded before this gate; never omit a pending
+  // confirmation proposal from a smaller, apparently complete write batch.
+  if(calls.some(call=>getLifeOpsTool(call.name)?.safety==='ui-confirm')
+    &&calls.some(call=>getLifeOpsTool(call.name)?.safety==='direct-write')){
+    return{callId:calls[0]?.id??'incomplete-confirmation-batch',success:false,
+      output:'这份混合方案还不能完整核对，本批全部尚未保存。请先重新整理完整方案；没有省略其中的待确认事项。',actions:[]};
+  }
   const writes = calls.filter(call => getLifeOpsTool(call.name)?.safety === "direct-write" && call.name !== "undo_latest_operation");
   if(writes.some(call=>['create_task','schedule_task_batch'].includes(call.name))&&taskCreationPolicy(userMessage).denied){
     return{callId:writes[0].id??'declined-task-creation',success:false,output:'这句包含取消或举例要求，没有创建任务。',actions:[]};
@@ -69,8 +76,8 @@ export async function executeConfirmedToolBatch(action: AgentActionSuggestion, r
   if(requestedPreviews.has(action)&&!requested)throw Error('批量修改内容无效：确认卡已变化或已取消，请重新核对；本批尚未保存。');
   if (!calls.length || !Number.isSafeInteger(total) || total < count || (total <= 3 && !requested)
     || calls.some(call => getLifeOpsTool(call.name)?.safety !== "direct-write" || call.name === "undo_latest_operation")) throw new Error("批量修改内容无效，请重新提出。");
-  if(calls.some(call=>call.name==='create_task')&&calls.some(call=>call.name==='update_tasks')
-    &&calls.every(call=>['create_task','update_tasks'].includes(call.name))){
+  if(calls.some(call=>call.name==='create_task')&&calls.some(call=>['update_tasks','complete_task'].includes(call.name))
+    &&calls.every(call=>['create_task','update_tasks','complete_task'].includes(call.name))){
     const result=await runtime.executeConfirmedTaskBatch(calls,`confirmed:${actionId}:tasks`,current);
     if(!result.success)throw Error(`整批尚未保存：${result.output}`);
     return `已保存整批 ${count} 项任务安排，并完成读回检查；可在最近操作中整批撤销。`;

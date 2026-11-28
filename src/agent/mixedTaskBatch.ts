@@ -8,10 +8,11 @@ export async function expandMixedTaskBatch(store: StoreHost, calls: AiToolCall[]
   calls: AiToolCall[]; notes: string[]; confirmationRequested?: true; error?: { callId: string; output: string };
 } | undefined> {
   const proposals = calls.filter(call => ['propose_task_plan','propose_project_work_plan'].includes(call.name));
-  if (proposals.length && calls.some(call => call.name === 'update_tasks')) {
+  const taskWrites = ['create_task','update_tasks','reschedule_task','complete_task'];
+  if (proposals.length && calls.some(call => taskWrites.includes(call.name))) {
     const proposal = proposals[0];
     try {
-      if (proposals.length !== 1 || calls.some(call => !['propose_task_plan','update_tasks'].includes(call.name))
+      if (proposals.length !== 1 || calls.some(call => !['propose_task_plan',...taskWrites].includes(call.name))
         || proposal.arguments.projectId !== undefined) throw Error('这份混合安排包含项目或其他操作，需要先核对完整方案；新任务和已有任务都尚未保存。');
       const tasks = taskPlanDraft(proposal.arguments);
       const notice = proposal.arguments.capacityAware === true ? await draftCapacityNotice(store,tasks) : '';

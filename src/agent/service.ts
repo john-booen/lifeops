@@ -24,6 +24,7 @@ import type { StoreHost } from "../store/settingsSlice";
 import { runConfirmedToolAction, type StructuredJsonRequest } from "../toolRegistry";
 import { writeReceipts } from "../writeReceipts";
 import { dismissRequestedToolBatch, executeConfirmedToolBatch, prepareToolBatch, sealRequestedToolBatch } from "../toolBatch";
+import {expandMixedTaskBatch} from './mixedTaskBatch';
 import {taskConfirmationRequested} from '../features/tasks/creationPolicy';
 import { bindTaskPlanConfirmation } from "../features/tasks/planConfirmation";
 import type { AgentActionSuggestion, AgentResponse, QualityLogEntry, ProviderRunResult, ProviderRequestOptions, ProviderStage } from "../types";
@@ -94,7 +95,7 @@ export async function appendAgentConversation(this: AgentHost, userMessage: stri
 
 export async function executeToolCalls(this: AgentHost, toolCalls: AiToolCall[], userMessage: string, signal?: AbortSignal, beforeToolCall?: (call:Readonly<AiToolCall>) => Promise<void>, afterToolCall?: (call: Readonly<AiToolCall>, result: ToolCallResult, results: ToolCallResult[]) => Promise<void>, sourcePaths: readonly string[] = [], assertPlanInputsCurrent?: () => Promise<void>, onQueryRead?: (result:ToolCallResult,read:VaultQueryRead)=>void, previousQuery?: VaultQueryRead, assertWriteCurrent?: () => void): Promise<AgentToolExecutionResult> {
     const results: ToolCallResult[] = [];
-    const frozenCalls = structuredClone(toolCalls).map(call => ({ ...call, id: ensureToolCallId(call) }));
+    let frozenCalls = structuredClone(toolCalls).map(call => ({ ...call, id: ensureToolCallId(call) }));
     const freeze = (value: unknown): void => {
       if (!value || typeof value !== "object" || Object.isFrozen(value)) return;
       for (const child of Object.values(value)) freeze(child);
@@ -106,10 +107,16 @@ export async function executeToolCalls(this: AgentHost, toolCalls: AiToolCall[],
         output: "本轮工具调用编号重复，已停止整批执行，请重新提出安排。", actions: [] }));
       return { ...toolResultsToAgentExecution(refused), results: refused };
     }
-    const batch = prepareToolBatch(frozenCalls, 0, userMessage,taskConfirmationRequested(userMessage));
+    const mixed=await expandMixedTaskBatch(this.store as unknown as StoreHost,frozenCalls,new Date());
+    if(mixed?.error){
+      const failed={...mixed.error,success:false,actions:[]};return{...toolResultsToAgentExecution([failed]),results:[failed]};
+    }
+    if(mixed){frozenCalls=mixed.calls.map(call=>({...call,id:ensureToolCallId(call)}));freeze(frozenCalls);}
+    const batch = prepareToolBatch(frozenCalls, 0, userMessage,!!mixed?.confirmationRequested||taskConfirmationRequested(userMessage));
     if (batch) {
       await bindTaskPlanConfirmation(this.store as unknown as StoreHost, batch,userMessage);
       if(batch.success&&batch.actions[0])sealRequestedToolBatch(batch.actions[0]);
+      if(mixed?.notes.length)batch.output+='\n'+mixed.notes.join('\n');
       return { ...toolResultsToAgentExecution([batch]), results: [batch] };
     }
     const queries = frozenCalls.filter(call => call.name === "query_vault");
