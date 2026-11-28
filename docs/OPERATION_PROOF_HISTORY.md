@@ -5,8 +5,10 @@ The shared host opts in with the fourth LifeOpsStore constructor argument
 previous behavior. This is an original ledger persistence policy, not a second
 task, habit, or conversation database.
 
-The hot ledger retains at most 500 rows and a recent set of 32 complete undo
-records. Older undo payloads and evicted terminal rows retain their exact JSON
+The hot ledger retains at most 500 rows and up to 32 recent complete undo
+records within a 512 KiB payload budget. A newly settled current result remains
+full until the next claim so its native receipt evidence can be checked. Older
+undo payloads and evicted terminal rows retain their exact JSON
 values in a content-addressed proof store. Content-defined chunks and shared
 chunk-list nodes avoid copying each whole database snapshot into every archive
 record. The index in the hot ledger binds operation IDs, original record hashes,

@@ -104,6 +104,7 @@ export type OperationClaim =
 const storeLocks = new WeakMap<object, Promise<void>>();
 const archiveSessions = new WeakMap<object, string>();
 const MAX_OPERATION_RECORDS = 500;
+const HOT_UNDO_BYTES = 512 * 1024;
 const REVERTED_UNDO_ARCHIVE_THRESHOLD = 12 * 1024 * 1024;
 const automaticOperations = new Set([
   "local_checkHabitPunishments", "observe_personal_memory_candidate", "local_capture_learning_note", "local_index_reading", "project_job_metadata"
@@ -270,7 +271,11 @@ export class OperationLedger {
     next.records = orderedLedgerRecords(next).records;
     for (const [key, owner] of Object.entries(pins)) if (owner !== this.session()) delete pins[key];
     const detailed = next.records.filter(r => !r.operationProof && (r.result?.undo || r.archivedRevertedUndo) && r.status !== "executing").sort(compareLedgerWriteOrder);
-    const recent = new Set(detailed.slice(-32).map(r => r.operationId));
+    const recent = new Set<string>(); let undoBytes = 0;
+    for (const row of detailed.slice().reverse()) {
+      const bytes = Buffer.byteLength(JSON.stringify(row.result?.undo ?? row.archivedRevertedUndo));
+      if (recent.size < 32 && undoBytes + bytes <= HOT_UNDO_BYTES) { recent.add(row.operationId); undoBytes += bytes; }
+    }
     for (let i = 0; i < next.records.length; i++) {
       const row = next.records[i];
       if (!recent.has(row.operationId) && !pins[proofIdHash(row.operationId)] && !row.operationProof && row.status !== "executing" && (row.result?.undo || row.archivedRevertedUndo)) next.records[i] = await this.archiveRecord(next, row);

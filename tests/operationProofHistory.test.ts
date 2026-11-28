@@ -42,6 +42,7 @@ describe("optional canonical operation proof history", () => {
     const host = new ProofHost(), ledger = new OperationLedger(host), body = Array.from({length: 1500}, (_, i) => `虚构稳定记录${i}：保持每段完整原文。\n`).join("");
     for (let i = 0; i < 85; i++) await record(ledger, "fiction-large-" + i, true, body + "\n虚构尾部" + i);
     const raw = physical(host, ledger); expect(raw.records.filter(r => r.result?.undo).length).toBeLessThanOrEqual(33);
+    const hotUndoBytes = raw.records.reduce((n, r) => n + Buffer.byteLength(JSON.stringify(r.result?.undo ?? "")), 0); expect(hotUndoBytes).toBeLessThan(900000);
     const originals = await ledger.readFullHistory(); expect(originals.records).toHaveLength(85);
     const archivedBytes = [...host.files].filter(([p]) => p.includes("/Proofs/")).reduce((n, [, v]) => n + Buffer.byteLength(JSON.stringify(v)), 0);
     const originalBytes = originals.records.filter(r => raw.operationProofs!.entries[proofIdHash(r.operationId)]).reduce((n, r) => n + Buffer.byteLength(JSON.stringify(r)), 0);
