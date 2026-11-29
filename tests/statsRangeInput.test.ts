@@ -27,3 +27,10 @@ it('retains existing named and ISO interval ranges',()=>{
  expect(resolveStatsRange('last_week',now)).toEqual({from:'2026-11-16',to:'2026-11-22'});
  expect(resolveStatsRange('2026-10-26..2026-11-08',now)).toEqual({from:'2026-10-26',to:'2026-11-08'});
 });
+
+it.each(['2026-10-26..2026-11-08','2026-10-26/2026-11-08','last_week'])('decodes one JSON quoted calendar range without changing its dates: %s',range=>{
+ expect(resolveStatsRange(JSON.stringify(range) as StatsRange,now)).toEqual(resolveStatsRange(range as StatsRange,now));
+});
+it.each(['"2026-02-30..2026-03-01"','"2026-11-09..2026-11-08"','"last_week','"unknown"',JSON.stringify(JSON.stringify('last_week')),JSON.stringify('{"from":"2026-10-26","to":"2026-11-08"}')])('rejects invalid or repeatedly encoded quoted ranges: %s',range=>{
+ expect(()=>resolveStatsRange(range as StatsRange,now)).toThrow();
+});

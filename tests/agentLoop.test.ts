@@ -658,6 +658,22 @@ it("retains normal analysis when a metric meaning read and summary refer to diff
   await new AgentLoop(host).run(input({message: "比较这两个区间的记录和统计口径，只查记录。"}));
   expect(requests.length).toBeGreaterThan(1);
 });
+
+it("keeps one quoted ISO meaning range aligned with the original summary and task statistics",async()=>{
+  const task=await store.createTask({title:"虚构带引号区间样本",date:"2026-11-03"});
+  await store.updateTask(task.id,row=>({...row,status:"completed",createdAt:"2026-11-03T08:00:00+08:00",completedAt:"2026-11-04T17:00:00+08:00"}));
+  const before=await store.readPath(store.taskDbPath()),range="2026-11-02..2026-11-08";
+  responses.push(reply("",[
+    tool("get_summaries",{level:"week",range},"fictional-original-summary"),
+    tool("get_stats",{domain:"tasks",range,directReply:"task_summary"},"fictional-original-stats"),
+    tool("get_stats",{domain:"tasks",range:JSON.stringify(range),directReply:"task_meaning"},"fictional-quoted-meaning")
+  ]),readDone(),new Error("A valid quoted representation must not lose the verified metric definitions"));
+  const result=await new AgentLoop(host).run(input({message:"复盘整周任务，说明计划完成率与登记到完成间隔，只查记录。"}));
+  expect(result.toolCalls.filter(row=>row.name==="get_stats").every(row=>row.ok)).toBe(true);
+  expect(result.text).toContain("1980 分钟");expect(result.text).toContain("计划完成率 100%");
+  expect(result.text).toContain("不能据此断言拖延或临时需求挤占");expect(result.text).toContain("不是实测工作工时");
+  expect(result.receipts).toEqual([]);expect(result.confirmations).toEqual([]);expect(await store.readPath(store.taskDbPath())).toBe(before);
+});
 function input(overrides: Partial<AgentTurnInput> = {}): AgentTurnInput {
   return { message: "请创建任务 纯虚构循环任务。", history: [], source: "text", now, ...overrides };
 }

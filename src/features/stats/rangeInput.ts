@@ -24,6 +24,14 @@ export function serializedDateRange(value: unknown): { from: string; to: string 
 
 export function resolveStatsRange(range: StatsRange, now: Date): DayRange {
   if (!Number.isFinite(now.getTime())) throw Error("统计时间无效。");
+  // Some compatible models JSON-encode the string a second time. Decode
+  // one bounded calendar value; never strip arbitrary quotes or infer dates.
+  if(typeof range==="string"&&range.trim().startsWith('"')){
+    let decoded:unknown;
+    try{if(range.length>256)throw Error();decoded=JSON.parse(range);}catch{throw Error("统计区间需要有效的日期文字。");}
+    if(typeof decoded!=="string"||!((statsNamedRanges as readonly string[]).includes(decoded)||isoDateInterval.test(decoded)))throw Error("统计区间需要有效的日期文字。");
+    range=decoded as StatsRange;
+  }
   range = serializedDateRange(range) ?? range;
   const today = formatDate(now);
   if (typeof range === "string") {
