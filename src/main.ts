@@ -1,4 +1,6 @@
 import { DeviceCoordinator } from "./features/devices/coordinator";
+import { readSharedMode } from "./features/sharedClient/config";
+import type { SharedClientMount } from "./features/sharedClient/mount";
 import { DeviceCaptureModal, DeviceSettingsModal } from "./features/devices/modal";
 import { deviceCaptureSource } from "./features/phoneInbox/source";
 import { bindDeviceCaptureSource } from "./features/phoneInbox/deviceBinding";
@@ -155,11 +157,23 @@ export default class LifeOpsPlugin extends Plugin {
   private phoneInbox?: PhoneInbox;
   private deviceInbox?: PhoneInbox;
   private devices?: DeviceCoordinator;
+  private sharedClientMode = false;
+  private sharedClient?: SharedClientMount;
 
   async onload(): Promise<void> {
     const generation = ++this.lifecycleGeneration;
     this.unloaded = false;
     const current = () => this.isLifecycleCurrent(generation);
+    const mode = await readSharedMode(this.app);
+    if (!current()) return;
+    if (mode.kind === "shared") {
+      this.sharedClientMode = true;
+      const { mountSharedClient } = await import("./features/sharedClient/mount");
+      if (!current()) return;
+      this.sharedClient = await mountSharedClient(this, mode, LIFEOPS_VIEW_TYPE, current);
+      if (!current()) this.sharedClient.close();
+      return;
+    }
     const heartbeat = captureReleaseHeartbeat(this.app.vault.adapter, this.manifest, current, () => this.devices && !this.devices.execution.canWriteFacts
       ? `${this.settings.folders.aiReports}/Devices/${this.devices.execution.deviceId}` : this.settings?.folders.aiReports);
     const issues: ReleaseLoadIssue[] = [];
@@ -495,6 +509,8 @@ export default class LifeOpsPlugin extends Plugin {
   }
 
   onunload(): void {
+    this.sharedClient?.close();
+    this.sharedClient = undefined;
     this.noteUnderstandingUpdates?.close(); this.noteUnderstandingUpdates = null;
     this.projectJobRunner?.stopForHostUnload();
     this.projectJobRunner = null;
@@ -540,6 +556,7 @@ export default class LifeOpsPlugin extends Plugin {
   }
 
   async saveSettings(options?: { onPersisted?: () => void }): Promise<void> {
+    if (this.sharedClientMode) throw Error("共享模式下本机处理保持关闭，请从共享入口修改资料");
     const generation = this.lifecycleGeneration;
     if (!this.isLifecycleCurrent(generation)) return;
     for (const request of this.activeProviderRequests ?? []) {

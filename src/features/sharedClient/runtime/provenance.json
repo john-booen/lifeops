@@ -1,0 +1,34 @@
+{
+  "sourceCommit": "80da75e594d516a9feb1dfec0c07cd26c495656f",
+  "fixtureOnly": true,
+  "files": [
+    {
+      "path": "file-client.mjs",
+      "sha256": "090a77ee4af00de51089573b5406a960b814e95f23aebefecbc293f95607862b"
+    },
+    {
+      "path": "client-history.mjs",
+      "sha256": "9d5d957b069c43e43d9f173d1ccb42d24a8291ba87ce399d570775d07c444c8e"
+    },
+    {
+      "path": "recovery-proof.mjs",
+      "sha256": "ad0952aeccdc7dd2bb67954ecd740b32afb29ab3b97d6a79851db7d623595882"
+    },
+    {
+      "path": "file-backup.mjs",
+      "sha256": "c4dbde980c1df551361c9b9c927c7cd4346c46a218446832794720354d838ce3"
+    },
+    {
+      "path": "notes.mjs",
+      "sha256": "e6cbaf249c13d98ba27029f890abc73628fa0425bbe1b7970406ea673c00fcf1"
+    },
+    {
+      "path": "obsidian-lab/mirror.mjs",
+      "sha256": "557ff927296e8db2e02a47aab8da5b56a44dd102c5432312e09f902ffcb7b8ec"
+    },
+    {
+      "path": "obsidian-lab/service-endpoint.mjs",
+      "sha256": "5ba2ab8bb85f0651edf5f4a5a667558ed1666ffbd2195cff1a34d66700a5a7b2"
+    }
+  ]
+}

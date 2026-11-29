@@ -1,0 +1,1 @@
+export function prepareSharedClientFixture(options: {destination: string; packageDirectory: string; client: "mac-a" | "mac-b"}): Promise<{fixtureOnly: true; path: string; client: "mac-a" | "mac-b"; pluginVersion: string; mainSha256: string}>;
