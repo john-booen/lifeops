@@ -112,6 +112,11 @@ export async function postponeTasks(this: LocalOperationHost, taskIds: string[],
   await this.refreshViews();
 }
 
+export async function moveTasksToDate(this: LocalOperationHost, taskIds: string[], date: string, expectedRevisions?: Record<string, string>): Promise<void> {
+  await this.saveLocalOperation("local_moveTasksToDate", { arguments: [taskIds, date, expectedRevisions] }, store => store.moveTasksToDate(taskIds, date, expectedRevisions));
+  await this.refreshViews();
+}
+
 export async function skipRepeatedTask(this: LocalOperationHost, taskId: string): Promise<void> {
   await this.saveLocalOperation("local_skipRepeatedTask", { arguments: [taskId] }, store => store.skipRepeatedTask(taskId));
   await this.refreshViews();

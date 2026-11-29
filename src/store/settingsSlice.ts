@@ -225,6 +225,7 @@ export interface StoreHost extends ProjectSliceApi, TradingSliceApi {
   moveTaskToQuadrant(taskId: string, quadrant: LifeOpsTaskQuadrant): Promise<void>;
   postponeTask(taskId: string, days: number): Promise<void>;
   postponeTasks(taskIds: string[], days: number): Promise<void>;
+  moveTasksToDate(taskIds: string[], date: string, expectedRevisions?: Record<string, string>): Promise<void>;
   skipRepeatedTask(taskId: string): Promise<void>;
   moveTaskToDate(taskId: string, date: string): Promise<void>;
   duplicateTaskToDate(taskId: string, date: string): Promise<void>;

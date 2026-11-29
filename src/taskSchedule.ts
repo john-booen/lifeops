@@ -30,12 +30,24 @@ export function isTaskOnDate(task: Pick<LifeOpsTask, "date" | "endDate">, date: 
   return Boolean(task.date && task.date <= date && date <= (task.endDate || task.date));
 }
 
-export function shiftTaskDates(task: Pick<LifeOpsTask, "date" | "endDate" | "dueDate">, days: number) {
+/** Move the work plan; an independently agreed deadline stays where it is. */
+export function shiftTaskDates(task: Pick<LifeOpsTask, "date" | "endDate">, days: number) {
+  if (!Number.isSafeInteger(days)) throw new Error("请填写有效的整数天数。");
   return {
     date: addDays(task.date || todayString(), days),
-    endDate: task.endDate ? addDays(task.endDate, days) : "",
-    dueDate: task.dueDate ? addDays(task.dueDate, days) : ""
+    endDate: task.endDate ? addDays(task.endDate, days) : ""
   };
+}
+
+/** Move every selected plan start to one explicit day, keeping its own span. */
+export function taskPlanOnDate(task: Pick<LifeOpsTask, "date" | "endDate">, date: string) {
+  if (!date || normalizeJournalDate(date) !== date) throw new Error("请选择有效的计划日期。");
+  if (!task.endDate) return { date, endDate: "" };
+  if (!task.date || normalizeJournalDate(task.date) !== task.date || normalizeJournalDate(task.endDate) !== task.endDate || task.endDate < task.date) {
+    throw new Error("请先确认跨天安排的日期。");
+  }
+  const span = (Date.parse(task.endDate + "T00:00:00Z") - Date.parse(task.date + "T00:00:00Z")) / 86_400_000;
+  return { date, endDate: addDays(date, span) };
 }
 
 export function taskDeadlineDate(task: Pick<LifeOpsTask, "dueDate" | "date" | "endDate">): string {
