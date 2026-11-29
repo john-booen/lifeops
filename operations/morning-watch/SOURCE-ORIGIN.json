@@ -1,0 +1,46 @@
+{
+  "format": "lifeops-morning-watch-source-v1",
+  "originalPrivateCommit": "0b305661d6f8d32d0d49a3a9edd478ff550ae266",
+  "privateHistoryImported": false,
+  "originalBusinessAssertionsPreserved": true,
+  "files": [
+    {
+      "path": "operations/morning-watch/watch.mjs",
+      "originalSha256": "d8c5fce8bd586c6ac8cd540a7c811d200437e7d3b099b55d36b099cedb2bb13f",
+      "publicSha256": "afe5accea0a3fd958a09b778434a68eb57927a6cbff49208b6a9685b4152012c",
+      "change": "repository imports and whole-kit CLI preflight only; business/status logic and original assertions unchanged"
+    },
+    {
+      "path": "operations/morning-watch/server-status.mjs",
+      "originalSha256": "4356d98a60c7631c5c9daf43104fca9d658717f9d375d60a585fafe07f5fac37",
+      "publicSha256": "c1aaa8b5db60a829ceac029c3da391ec093bc45f4257eb2bcf6079abb37fb090",
+      "change": "repository imports and whole-kit CLI preflight only; business/status logic and original assertions unchanged"
+    },
+    {
+      "path": "operations/morning-watch/watch.test.mjs",
+      "originalSha256": "f2407abf972e4a59ad86d062cb28b4a254f069ac7a011cf59147ab335b78bae3",
+      "publicSha256": "f60ba7d5db226a88cb6712a7eccd72aaab11eb2bdefa1db277751b0de3d36ee6",
+      "change": "original thirteen test bodies retained with repository imports; one added current pruned-generation read-only case"
+    },
+    {
+      "path": "operations/morning-watch/ssh-fixture-boot.mjs",
+      "originalSha256": "6c5e3cb785a27349b7e6acdf00825436def4a4b07de2e54f082f57bc7521b7ed",
+      "publicSha256": "6c5e3cb785a27349b7e6acdf00825436def4a4b07de2e54f082f57bc7521b7ed",
+      "change": "repository imports and fixture explicit packaged core only; original assertions preserved"
+    },
+    {
+      "path": "operations/morning-watch/ssh-fixture-driver.mjs",
+      "originalSha256": "2b3beeaedde44002dc141263595f7a10636a4dface4655df137f48796d831bb9",
+      "publicSha256": "211baddb2715ec4fcfcf8fb78391453812e144e013aec2bb26a7da97329dccab",
+      "change": "repository imports and fixture explicit packaged core only; original assertions preserved"
+    }
+  ],
+  "sharedPrivateFilesUnchanged": "ac42fec2b73e791f9eca38e6b55c620abe515183b8e159761697d2f859668edd",
+  "integrationHarness": {
+    "originalPrivatePath": "operations/morning-watch/ssh-integration.mjs",
+    "originalSha256": "50558def696c795c401697dc3da207fad991d90cb7f6cfb1e389ac5bb23d0257",
+    "publicPath": "scripts/eval/current-morning-watch.mjs",
+    "publicSha256": "7a876d0324c7a41bef433e90ec9e94ba7aff6b64ac7fbd6fe03a114bfa34dfde",
+    "change": "separate verified native kits and failure cleanup; original SSH/receipt/source/launchd assertions retained"
+  }
+}

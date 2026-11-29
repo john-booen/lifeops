@@ -1,10 +1,11 @@
-name: Shared service native x64 recovery operations
+name: Shared service native x64 recovery and morning operations
 on:
   push:
     branches: [dev]
     paths:
       - operations/offline-recovery/**
       - operations/weekly-pull/**
+      - operations/morning-watch/**
       - scripts/owner-recovery/**
       - scripts/prepare-recovery-kit.mjs
       - scripts/prepare-age-tool.mjs
@@ -36,7 +37,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/operations-evidence"
           node scripts/package-shared-service.mjs --fictional --out "$RUNNER_TEMP/runtime" > "$RUNNER_TEMP/operations-evidence/runtime-build.json"
           manifest_sha="$(sha256sum "$RUNNER_TEMP/runtime/DISTRIBUTION.json" | cut -d' ' -f1)"
-          node scripts/prepare-recovery-kit.mjs --fictional --runtime "$RUNNER_TEMP/runtime" --manifest-sha256 "$manifest_sha" --out "$RUNNER_TEMP/kit" --with-tests --with-weekly-pull > "$RUNNER_TEMP/operations-evidence/kit-build.json"
+          node scripts/prepare-recovery-kit.mjs --fictional --runtime "$RUNNER_TEMP/runtime" --manifest-sha256 "$manifest_sha" --out "$RUNNER_TEMP/kit" --with-tests --with-weekly-pull --with-morning-watch > "$RUNNER_TEMP/operations-evidence/kit-build.json"
           cp "$RUNNER_TEMP/kit/RECOVERY-KIT.json" "$RUNNER_TEMP/operations-evidence/RECOVERY-KIT.json"
       - name: Targeted native x64 package and pinned SSH guards
         env:
@@ -49,6 +50,11 @@ jobs:
         run: node --test "$RUNNER_TEMP/kit/operations/offline-recovery/recovery.test.mjs" > "$RUNNER_TEMP/operations-evidence/owner-recovery.tap" 2>&1
       - name: Original thirteen weekly and account-gate groups
         run: node --test "$RUNNER_TEMP/kit/operations/weekly-pull/weekly.test.mjs" "$RUNNER_TEMP/kit/operations/weekly-pull/external.test.mjs" > "$RUNNER_TEMP/operations-evidence/weekly-pull.tap" 2>&1
+      - name: Original morning delivery groups plus current retained-generation case
+        working-directory: ${{ runner.temp }}/kit
+        env:
+          LIFEOPS_CORE_PREBUILT: ${{ runner.temp }}/kit/Runtime/core
+        run: node --test operations/morning-watch/watch.test.mjs > "$RUNNER_TEMP/operations-evidence/morning-watch.tap" 2>&1
       - name: Seal original x64 package and provenance
         run: |
           set -euo pipefail
