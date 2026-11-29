@@ -3868,3 +3868,20 @@ it.each(['needs-analysis','source-changed'] as const)('keeps an author-only read
  responses.push(reply('',[tool('query_vault',{domain:'journal',operation:'list',range:'last_week'})]),reply('',[tool('inspect_note_understanding_source',{path})]),...Array.from({length:5},()=>reply('差异已核对：原话支持两列对照，整理稿没有正确保留这一点。')));
  const request=new AgentLoop(host).run(input({message:'比较上周这篇笔记的整理与本人原话，解释差异，不修改。'}));if(mode==='source-changed')await expect(request).rejects.toThrow(/变化|原文/);else{const result=await request;expect(result.text).toContain('差异已核对');expect(result.receipts).toEqual([]);}
 });
+
+it.each([{kind:'empty',completions:[]},{kind:'invalid',completions:'invalid-completion-list'},{kind:'unrequested-future-completion',completions:[{taskIdOrTitle:'fictional-do-not-complete',date:'2099-01-01',note:'顺延到明天'}]}])('keeps a pure plan argument failure on the original bounded repair path ($kind)', async ({completions}) => {
+  const date=addDays(todayString(),1),prepare=vi.fn(async()=>({id:'fictional-pure-plan-repair',type:'task_plan' as const,title:'确认虚构安排',description:'确认后保存',content:'准备虚构材料',date,taskPlanToken:'fictional-pure-plan-token'}));
+  runtime=new AgentRuntime({store,refreshViews:async()=>{},prepareTaskPlan:prepare});
+  const rejected={tasks:[{title:'准备虚构材料',date}],completeTasks:completions,...(Array.isArray(completions)?{draftTomorrow:true}:{})};
+  responses.push(reply('',[tool('plan_today',{draftTomorrow:true}),tool('list_tasks',{date:todayString()},'fictional-plan-context')]),reply('',[tool('propose_task_plan',rejected)]),reply('',[tool('propose_task_plan',{tasks:[{title:'准备虚构材料',date}],completeTasks:[]})]));
+  const before=await store.readPath(store.taskDbPath()),result=await new AgentLoop(host).run(input({message:'给我安排一下明天。'}));
+  expect(requests).toHaveLength(3);expect(catalogs.at(-1)).toEqual(['propose_task_plan']);expect(roles.at(-1)).toBe('deep');expect(prepare).toHaveBeenCalledOnce();expect(result.confirmations).toHaveLength(1);expect(result.confirmations[0].type).toBe('task_plan');expect(result.receipts).toEqual([]);expect(await store.readPath(store.taskDbPath())).toBe(before);expect(result.toolCalls).toContainEqual({name:'propose_task_plan',ok:false});expect(result.toolCalls).toContainEqual({name:'propose_task_plan',ok:true});
+});
+
+it('stops after one mixed preflight argument repair without saving or marking future work completed',async()=>{
+  const date=addDays(todayString(),1),bad={draftTomorrow:true,tasks:[{title:'虚构新建议',date}],completeTasks:[{taskIdOrTitle:'fictional-unchanged-old',date,note:'顺延'}]},prepare=vi.fn();
+  runtime=new AgentRuntime({store,refreshViews:async()=>{},prepareTaskPlan:prepare});
+  responses.push(reply('',[tool('plan_today',{draftTomorrow:true})]),reply('',[tool('propose_task_plan',bad)]),reply('',[tool('propose_task_plan',bad)]));
+  const before=await store.readPath(store.taskDbPath()),result=await new AgentLoop(host).run(input({message:'给我安排一下明天。'}));
+  expect(requests).toHaveLength(3);expect(prepare).not.toHaveBeenCalled();expect(result.confirmations).toEqual([]);expect(result.receipts).toEqual([]);expect(await store.readPath(store.taskDbPath())).toBe(before);expect(result.text).toContain('draftTomorrow');expect(requests.at(-1)?.at(-1)?.content).toContain('不能把顺延');
+});

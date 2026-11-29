@@ -551,6 +551,12 @@ export class AgentLoop {
         const mixed = !input.voiceBackground ? await expandMixedTaskBatch(this.host.store, calls, input.now,input.message) : undefined;
         assertPolicy();
         if (mixed?.error) {
+          if(required?.name==='propose_task_plan'&&!required.argumentRetry&&round<MAX_TOOL_ROUNDS-1){
+            this.recordResult(input,state,'propose_task_plan',{...mixed.error,success:false,actions:[]});
+            messages.push(...requiredPlanRepairMessages([],response,mixed.error.output));
+            nextTool={name:required.name,retry:true,argumentRetry:true};
+            continue;
+          }
           this.recordResult(input, state, TASK_BATCH_TOOL.name, { ...mixed.error, success: false, actions: [] });
           state.text = mixed.error.output; break;
         }
