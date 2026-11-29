@@ -1,7 +1,7 @@
 {
   "format": "lifeops-shared-source-export-v1",
   "fixtureOnly": true,
-  "sourceSnapshot": "c5d469949a5d12f2b4cad2fb095a6cfa43a6b0e2",
+  "sourceSnapshot": "40753fe2e0e9cf61fc72e67720a15c379e710dbc",
   "coreSourceSnapshot": "source/shared-core-c8e824f",
   "mappedSourceRoot": "shared/service",
   "productionSourceBytesUnchanged": true,
@@ -39,8 +39,8 @@
     {
       "source": "prototypes/shared-lifeops/activities-client.mjs",
       "path": "shared/service/activities-client.mjs",
-      "bytes": 13752,
-      "sha256": "12ef8b8168bdc036769af4f87a6271dc5fde32c57b9b53ab1f3c7e6c50328ecf"
+      "bytes": 13763,
+      "sha256": "cddd573bd776c2229ab73801d6d774029fc2d608d5793c53af838a12e9a22170"
     },
     {
       "source": "prototypes/shared-lifeops/activity-commands.mjs",
@@ -321,14 +321,14 @@
     {
       "source": "prototypes/shared-lifeops/client-backup-ui.mjs",
       "path": "shared/service/client-backup-ui.mjs",
-      "bytes": 4496,
-      "sha256": "adaf54f88ed813eb1f70c7b9369cd56a0d1a3109c8bab6db65a97e449c2e3be3"
+      "bytes": 4945,
+      "sha256": "2b5c2432174fa0395fca4fc1c4c2c17fc3916014d977474280e6165109427ff2"
     },
     {
       "source": "prototypes/shared-lifeops/client-backup.mjs",
       "path": "shared/service/client-backup.mjs",
-      "bytes": 19642,
-      "sha256": "9c1522f697d49bb0e57b1144cc40c594842ecb33e275be17669226851e25179c"
+      "bytes": 20419,
+      "sha256": "2d381e19866a380bb8f0cfd6bf1a0d8f2157bfc014f7e1286f8f683842d459a5"
     },
     {
       "source": "prototypes/shared-lifeops/client-backup.test.mjs",
@@ -351,8 +351,8 @@
     {
       "source": "prototypes/shared-lifeops/client-recovery.mjs",
       "path": "shared/service/client-recovery.mjs",
-      "bytes": 9601,
-      "sha256": "0bd54af14e8b1d7f13def189e52673e4c1101cd56348921b80bf7f2f5ce761f1"
+      "bytes": 9819,
+      "sha256": "8495748ec0b36407dfcf9cc99e0c22250959489d6c37be1d900ec622cd76b4d1"
     },
     {
       "source": "prototypes/shared-lifeops/client-recovery.test.mjs",
@@ -363,8 +363,8 @@
     {
       "source": "prototypes/shared-lifeops/client.mjs",
       "path": "shared/service/client.mjs",
-      "bytes": 39413,
-      "sha256": "b6db94c08bcb033f013d5dd73a368892bba003a887e6a069a7fc843986580e0b"
+      "bytes": 40053,
+      "sha256": "4043a124406b91199423f5fd5effa065042385ce756ec8a605599f559cbff062"
     },
     {
       "source": "prototypes/shared-lifeops/command-error.mjs",
@@ -1551,8 +1551,8 @@
     {
       "source": "prototypes/shared-lifeops/index.html",
       "path": "shared/service/index.html",
-      "bytes": 16459,
-      "sha256": "99bc3234faf33163a29e3853e9c61f0468f0cfaec9d32b20311e4e1ed5fa8688"
+      "bytes": 16665,
+      "sha256": "b7aa25591154d79e298d506b56d5bc0d8b696e6a89036c9b9a4c6dce1b8bdf5a"
     },
     {
       "source": "prototypes/shared-lifeops/morning-http.test.mjs",
@@ -1707,8 +1707,8 @@
     {
       "source": "prototypes/shared-lifeops/server.mjs",
       "path": "shared/service/server.mjs",
-      "bytes": 23204,
-      "sha256": "81c30851fda4f8b7577f1fbe30704a019ffdba83e091e598df9c6064cca8f0f4"
+      "bytes": 23218,
+      "sha256": "3a6207a5a7d769abb38d4782c283eb9ad613dbb7b0229fef22d09823e0f52d61"
     },
     {
       "source": "prototypes/shared-lifeops/server.test.mjs",
@@ -1785,8 +1785,8 @@
     {
       "source": "prototypes/shared-lifeops/sw.js",
       "path": "shared/service/sw.js",
-      "bytes": 1801,
-      "sha256": "c746b3c89e32b0b2ffe102c0db651d999d60bdaa84bfcd20cbf70395632e5d2a"
+      "bytes": 1820,
+      "sha256": "90bb567957d0d79ced3c8ae44ce81ae034d56518e03388002c3c88e30b1a62e1"
     },
     {
       "source": "prototypes/shared-lifeops/task-completion.mjs",
@@ -1819,10 +1819,22 @@
       "sha256": "31d69ef7aba8139e65d94356226d64fd02c25b7c53a7f063918ec751f9b75b9f"
     },
     {
+      "source": "prototypes/shared-lifeops/task-drafts.mjs",
+      "path": "shared/service/task-drafts.mjs",
+      "bytes": 7004,
+      "sha256": "a99b00ef0fec3f3b0fc997a46396949daeb86db02237553dc1feda9433b34dee"
+    },
+    {
+      "source": "prototypes/shared-lifeops/task-drafts.test.mjs",
+      "path": "shared/service/task-drafts.test.mjs",
+      "bytes": 4687,
+      "sha256": "6dfc6837433c0d07d5269fd4532d483b621313621e6357a5f10bb5bbb7436675"
+    },
+    {
       "source": "prototypes/shared-lifeops/task-editor-ui.mjs",
       "path": "shared/service/task-editor-ui.mjs",
-      "bytes": 4817,
-      "sha256": "cc2ea4c60526c09fb83e47ac21341eb1febec4dc5e2a1125ca946987f71a8bd3"
+      "bytes": 10463,
+      "sha256": "30ef8a4b53e39b004de10ceaf426cf738df89fe8b4807d245ba029cc1053213e"
     },
     {
       "source": "prototypes/shared-lifeops/task-editor.mjs",
@@ -1964,8 +1976,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 4598,
-      "sha256": "31c96639e2795252bb8213b94726bcc5f0498d07cac1a6fcfa6f0a10cf3c5a0e"
+      "bytes": 4975,
+      "sha256": "5963036e36d13472e56b06bbb249cf24a1a282566e941855a972cf2d18406e70"
     },
     {
       "path": "access-activity.mjs",
@@ -1994,8 +2006,8 @@
     },
     {
       "path": "activities-client.mjs",
-      "bytes": 13752,
-      "sha256": "12ef8b8168bdc036769af4f87a6271dc5fde32c57b9b53ab1f3c7e6c50328ecf"
+      "bytes": 13763,
+      "sha256": "cddd573bd776c2229ab73801d6d774029fc2d608d5793c53af838a12e9a22170"
     },
     {
       "path": "activity-commands.mjs",
@@ -2229,13 +2241,13 @@
     },
     {
       "path": "client-backup-ui.mjs",
-      "bytes": 4496,
-      "sha256": "adaf54f88ed813eb1f70c7b9369cd56a0d1a3109c8bab6db65a97e449c2e3be3"
+      "bytes": 4945,
+      "sha256": "2b5c2432174fa0395fca4fc1c4c2c17fc3916014d977474280e6165109427ff2"
     },
     {
       "path": "client-backup.mjs",
-      "bytes": 19642,
-      "sha256": "9c1522f697d49bb0e57b1144cc40c594842ecb33e275be17669226851e25179c"
+      "bytes": 20419,
+      "sha256": "2d381e19866a380bb8f0cfd6bf1a0d8f2157bfc014f7e1286f8f683842d459a5"
     },
     {
       "path": "client-backup.test.mjs",
@@ -2254,8 +2266,8 @@
     },
     {
       "path": "client-recovery.mjs",
-      "bytes": 9601,
-      "sha256": "0bd54af14e8b1d7f13def189e52673e4c1101cd56348921b80bf7f2f5ce761f1"
+      "bytes": 9819,
+      "sha256": "8495748ec0b36407dfcf9cc99e0c22250959489d6c37be1d900ec622cd76b4d1"
     },
     {
       "path": "client-recovery.test.mjs",
@@ -2264,8 +2276,8 @@
     },
     {
       "path": "client.mjs",
-      "bytes": 39413,
-      "sha256": "b6db94c08bcb033f013d5dd73a368892bba003a887e6a069a7fc843986580e0b"
+      "bytes": 40053,
+      "sha256": "4043a124406b91199423f5fd5effa065042385ce756ec8a605599f559cbff062"
     },
     {
       "path": "command-error.mjs",
@@ -3439,8 +3451,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 16459,
-      "sha256": "99bc3234faf33163a29e3853e9c61f0468f0cfaec9d32b20311e4e1ed5fa8688"
+      "bytes": 16665,
+      "sha256": "b7aa25591154d79e298d506b56d5bc0d8b696e6a89036c9b9a4c6dce1b8bdf5a"
     },
     {
       "path": "licenses/yaml-LICENSE",
@@ -3574,8 +3586,8 @@
     },
     {
       "path": "server.mjs",
-      "bytes": 23204,
-      "sha256": "81c30851fda4f8b7577f1fbe30704a019ffdba83e091e598df9c6064cca8f0f4"
+      "bytes": 23218,
+      "sha256": "3a6207a5a7d769abb38d4782c283eb9ad613dbb7b0229fef22d09823e0f52d61"
     },
     {
       "path": "server.test.mjs",
@@ -3639,8 +3651,8 @@
     },
     {
       "path": "sw.js",
-      "bytes": 1801,
-      "sha256": "c746b3c89e32b0b2ffe102c0db651d999d60bdaa84bfcd20cbf70395632e5d2a"
+      "bytes": 1820,
+      "sha256": "90bb567957d0d79ced3c8ae44ce81ae034d56518e03388002c3c88e30b1a62e1"
     },
     {
       "path": "task-completion.mjs",
@@ -3668,9 +3680,19 @@
       "sha256": "31d69ef7aba8139e65d94356226d64fd02c25b7c53a7f063918ec751f9b75b9f"
     },
     {
+      "path": "task-drafts.mjs",
+      "bytes": 7004,
+      "sha256": "a99b00ef0fec3f3b0fc997a46396949daeb86db02237553dc1feda9433b34dee"
+    },
+    {
+      "path": "task-drafts.test.mjs",
+      "bytes": 4687,
+      "sha256": "6dfc6837433c0d07d5269fd4532d483b621313621e6357a5f10bb5bbb7436675"
+    },
+    {
       "path": "task-editor-ui.mjs",
-      "bytes": 4817,
-      "sha256": "cc2ea4c60526c09fb83e47ac21341eb1febec4dc5e2a1125ca946987f71a8bd3"
+      "bytes": 10463,
+      "sha256": "30ef8a4b53e39b004de10ceaf426cf738df89fe8b4807d245ba029cc1053213e"
     },
     {
       "path": "task-editor.mjs",
@@ -3697,5 +3719,7 @@
       "bytes": 2702,
       "sha256": "cb3d1dc08edde9324ace4a5f672d2849340079b01076ac8ce73f0d32f9192721"
     }
-  ]
+  ],
+  "priorSourceSnapshot": "c5d469949a5d12f2b4cad2fb095a6cfa43a6b0e2",
+  "changeScope": "R45: unfinished task forms, local backup/recovery and frontend atomic queue handoff; original core unchanged"
 }

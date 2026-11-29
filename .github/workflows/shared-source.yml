@@ -1,0 +1,24 @@
+name: Shared service source integrity
+on:
+  push:
+    branches: [dev, main]
+    paths: ['shared/service/**', 'scripts/verify-shared-source.mjs', '.github/workflows/shared-source.yml']
+  pull_request:
+    paths: ['shared/service/**', 'scripts/verify-shared-source.mjs', '.github/workflows/shared-source.yml']
+permissions:
+  contents: read
+concurrency:
+  group: shared-source-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  source-integrity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 25.9.0
+      - run: node scripts/verify-shared-source.mjs
