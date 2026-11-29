@@ -18,7 +18,7 @@ const here=dirname(fileURLToPath(import.meta.url)),runtime=join(here,'shared-nat
 const {startFictionalServer}=await import('./shared-native-runtime/prototypes/shared-lifeops/server.mjs');
 const {fixtureReply}=await import('./shared-native-runtime/prototypes/shared-lifeops/core-runtime/host.mjs');
 const {prepareSharedClientFixture}=await import(pathToFileURL(join(source,'scripts/prepare-shared-client-fixture.mjs')).href);
-const root=await realpath(await mkdtemp(join(process.env.RUNNER_TEMP,'native-shared-client-'))),hosts=[];let modelCalls=0,service,serviceOptions;
+const root=await realpath(await mkdtemp(join(process.env.RUNNER_TEMP,'native-shared-client-'))),hosts=[];let modelCalls=0,service,serviceOptions,serviceOrigin;
 const result={fixtureOnly:true,githubRunnerOnly:true,nativeVersion:process.env.LIFEOPS_QA_NATIVE_VERSION,candidateSha256:expected,checks:{},exits:[],strongExits:[],realProviderCalls:0,realAccounts:false,completed:false};
 async function until(check,label,timeout=40000){const start=Date.now();while(Date.now()-start<timeout){try{const value=await check();if(value)return value;}catch{}await wait(150);}throw Error('Timed out: '+label);}
 async function save(){await writeFile(join(root,'result.json'),JSON.stringify(result,null,2)+'\n');}
@@ -50,8 +50,8 @@ async function launch(host){
 async function frame(host,{connect=false,code,held=false}={}){
  const trustSettings=host.page.locator('.modal-container').filter({hasText:'Restricted mode'});
  if(await trustSettings.count())await trustSettings.locator('.modal-close-button').click();
- if(connect){await host.page.getByPlaceholder('本机或私网 HTTPS 虚构服务地址').fill(service.origin);await host.page.getByRole('button',{name:'连接虚构服务',exact:true}).click();}
- const found=await until(()=>host.page.frames().find(f=>f.url().startsWith(service.origin+'/?client=')),host.name+' shared iframe');
+ if(connect){await host.page.getByPlaceholder('本机或私网 HTTPS 虚构服务地址').fill(serviceOrigin);await host.page.getByRole('button',{name:'连接虚构服务',exact:true}).click();}
+ const found=await until(()=>host.page.frames().find(f=>f.url().startsWith(serviceOrigin+'/?client=')),host.name+' shared iframe');
  await found.waitForSelector('#access-status');
  if(code){await found.locator('#access-code').fill(code);await found.locator('#access-connect').click();if(held){await until(async()=>await found.locator('#access-code').inputValue()===''&&await found.locator('#access-connect').isEnabled(),'restored enrollment retained');}else await found.locator('#access-status').filter({hasText:'此入口已接入'}).waitFor();}
  host.frame=found;return found;
@@ -64,7 +64,7 @@ async function quit(host){
 }
 try{
  serviceOptions={folder:join(root,'service'),accessMode:'required',morningIntervalMs:0,coreRuntime:{bundleDirectory:join(runtime,'core'),fixtureResponses:({command})=>{modelCalls++;if(command.content?.includes('撤销'))return[fixtureReply('',[{id:'native-undo-latest',name:'undo_latest_operation',arguments:{}}]),fixtureReply('已按原账本撤销这份虚构新建。')];return[fixtureReply('',[{id:'native-held-period-create',name:'create_task',arguments:{title:'虚构原生期间任务',date:'2026-11-29',endDate:'2026-12-06',scheduleMode:'window',dueDate:'2026-12-07',dueTime:'17:30'}}])];}}};
- service=await startFictionalServer(serviceOptions);const port=new URL(service.origin).port;
+ service=await startFictionalServer(serviceOptions);serviceOrigin=service.origin;const port=new URL(serviceOrigin).port;
  const grants={a:await service.access.createLocalOwnerGrant({client:'mac-a',label:'虚构原生Mac A'}),b:await service.access.createLocalOwnerGrant({client:'mac-b',label:'虚构原生Mac B'})};
  const vaultA=join(root,'Fictional-Mac-A'),vaultB=join(root,'Fictional-Mac-B');
  await prepareSharedClientFixture({destination:vaultA,packageDirectory:candidate,client:'mac-a'});await prepareSharedClientFixture({destination:vaultB,packageDirectory:candidate,client:'mac-b'});
@@ -92,6 +92,6 @@ try{
  const c=await createHost('restored',restored),freshGrant=await service.access.createLocalOwnerGrant({client:'mac-a',label:'虚构恢复新接入'});await frame(c,{connect:true,code:freshGrant.code,held:true});await c.frame.locator('#recovery-open').click();await c.frame.locator('#recovery-originals').filter({hasText:'虚构原生离线原话'}).waitFor();await c.frame.locator('#recovery-confirm').click();await c.frame.locator('#connection').filter({hasText:'已连接'}).waitFor();
  const restoredQueue=join(restored,'.obsidian/plugins/lifeops-shared-fictional-lab/file-sync/State.json');await until(async()=>{const s=JSON.parse(await readFile(restoredQueue,'utf8'));return s.restoreReview?.status==='accepted'&&!s.pending.length&&s.receipts.some(r=>r.command.id===originalId);},'restored original reviewed receipt');assert.equal(service.store.snapshot().notes.find(n=>n.path==='离线纸鹤.md').version,1);checked('native-restored-copy-enrolls-new-device-and-reviews-before-original-replay');
  for(const h of [c,b,a])await quit(h);result.modelCalls=modelCalls;result.completed=true;await save();
-}catch(error){result.error=String(error.stack??error).replace(/[A-Za-z0-9_-]{43}/gu,'[redacted]').slice(0,12000);for(const h of hosts)try{if(h.page&&!h.page.isClosed()){await h.page.screenshot({path:join(root,'failure-'+h.name+'.png'),fullPage:true});(result.failureViews??=[]).push({host:h.name,frames:h.page.frames().map(f=>f.url()),body:(await h.page.locator('body').innerText()).slice(0,6000)});}}catch{}await save();throw error;}
+}catch(error){result.error=String(error.stack??error).replace(/[A-Za-z0-9_-]{43}/gu,'[redacted]').slice(0,12000);for(const h of hosts)try{if(h.page&&!h.page.isClosed()){await h.page.screenshot({path:join(root,'failure-'+h.name+'.png'),fullPage:true});(result.failureViews??=[]).push({host:h.name,frames:await Promise.all(h.page.frames().map(async f=>({url:f.url(),body:await f.locator('body').innerText({timeout:1500}).then(v=>v.slice(0,4000)).catch(()=>null)}))),body:(await h.page.locator('body').innerText()).slice(0,6000)});}}catch{}await save();throw error;}
 finally{for(const h of hosts){if(h.proc&&h.proc.exitCode===null&&h.proc.signalCode===null){h.proc.kill('SIGKILL');result.forcedCleanup=true;await h.exit.catch(()=>{});}}if(service)await service.close();await save();}
 console.log(JSON.stringify({fixtureOnly:true,root,checks:Object.keys(result.checks).length,normalExits:result.exits.length,strongExits:result.strongExits.length,completed:result.completed}));
