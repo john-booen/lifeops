@@ -148,6 +148,14 @@ try {
   await launch();
   if(process.env.LIFEOPS_QA_SCENARIO==='task_date_actions'){
     result.scenario='task_date_actions';result.releaseAcceptanceGranted=false;
+    // This focused scenario starts with the same new, unclaimed vault as
+    // the installer. Use its real setup button before exercising fact writes.
+    const writer=page.getByRole('button',{name:'这台负责处理',exact:true});
+    await writer.waitFor({state:'visible'});await writer.click();
+    await writer.waitFor({state:'detached'});
+    await page.waitForFunction(()=>app.plugins.getPlugin('lifeops-assistant').devices.execution.canWriteFacts
+      &&!app.plugins.getPlugin('lifeops-assistant').dataFoundationBootstrap);
+    result.writerSetupThroughActualButton=true;
     await page.evaluate(async()=>{await app.plugins.getPlugin('lifeops-assistant').activateView(true);});
     await (await import('./native-task-date-actions.mjs')).nativeTaskDateActions({page,root,result});await close();
     assert.equal(result.exits.length,1);assert(result.directNativeProcessVerified&&result.exits[0].code===0&&result.exits[0].signal===null);result.passed=true;
