@@ -7,7 +7,7 @@ import {tmpdir} from 'node:os';
 const here=dirname(fileURLToPath(import.meta.url)),root=join(here,'shared-native-runtime');
 export async function verifySharedNativeRuntime(){
  const proof=JSON.parse(await readFile(join(root,'PROVENANCE.json'),'utf8'));
- assert.equal(proof.fixtureOnly,true);assert.equal(proof.sourceArchiveSha256,'e773d62aafe72727e5e81be0f42279e553e3e4384d6e482a0674da4636183bdc');
+ assert.equal(proof.fixtureOnly,true);assert.equal(proof.sourceArchiveSha256,'b839306b86e9775d003eb68638cfe10bfa5ff29554d9f9a3bebef0569a9c97af');
  for(const row of proof.files){assert(!row.path.startsWith('/')&&!row.path.split('/').includes('..'));const bytes=await readFile(join(root,row.path));assert.equal(bytes.length,row.bytes);assert.equal(createHash('sha256').update(bytes).digest('hex'),row.sha256);}
  return{fixtureOnly:true,files:proof.files.length,coreSha256:proof.coreSha256,prototypeSource:proof.prototypeSource};
 }

@@ -1,7 +1,7 @@
 {
   "fixtureOnly": true,
-  "sourceArchiveSha256": "e773d62aafe72727e5e81be0f42279e553e3e4384d6e482a0674da4636183bdc",
-  "prototypeSource": "80da75e594d516a9feb1dfec0c07cd26c495656f",
+  "sourceArchiveSha256": "b839306b86e9775d003eb68638cfe10bfa5ff29554d9f9a3bebef0569a9c97af",
+  "prototypeSource": "c5d469949a5d12f2b4cad2fb095a6cfa43a6b0e2",
   "coreSource": "c8e824fc3a2d38b0a5e7b8767062615111f0d8ff",
   "coreSha256": "2b4544d68ddd9577af158d2e8944cf53a09c98e0a6381628cfaf85e9f0d74f17",
   "actualPersonalRecords": false,
@@ -74,8 +74,8 @@
     },
     {
       "path": "prototypes/shared-lifeops/activities-client.mjs",
-      "bytes": 13339,
-      "sha256": "f3c09e09f2ced177aa3b5352f74d08d78c8f86f8ac29f7caec05e1422e49e1ce"
+      "bytes": 13752,
+      "sha256": "12ef8b8168bdc036769af4f87a6271dc5fde32c57b9b53ab1f3c7e6c50328ecf"
     },
     {
       "path": "prototypes/shared-lifeops/activity-commands.mjs",
@@ -121,6 +121,11 @@
       "path": "prototypes/shared-lifeops/backup-age/seal.mjs",
       "bytes": 2504,
       "sha256": "7c438f6a220b6652d64f69e6cdc7635e55e4098c163117c0f1e75d7ccef84874"
+    },
+    {
+      "path": "prototypes/shared-lifeops/backup-cli.mjs",
+      "bytes": 3865,
+      "sha256": "6f505380debee2a4ea96beee7c6583b345fdf397eb7c22efff16cd1bf7dc6a9a"
     },
     {
       "path": "prototypes/shared-lifeops/backup-drive/google-http.mjs",
@@ -199,8 +204,8 @@
     },
     {
       "path": "prototypes/shared-lifeops/client.mjs",
-      "bytes": 39108,
-      "sha256": "614c5e34fd8e832d128c85ae7f1335b73f8ca4707a6cf6db7e0bad2f973a9023"
+      "bytes": 39413,
+      "sha256": "b6db94c08bcb033f013d5dd73a368892bba003a887e6a069a7fc843986580e0b"
     },
     {
       "path": "prototypes/shared-lifeops/command-error.mjs",
@@ -574,8 +579,8 @@
     },
     {
       "path": "prototypes/shared-lifeops/index.html",
-      "bytes": 16450,
-      "sha256": "28925221722c57eaff5bb4647cc5d00cd96c236d7ee43cd7c4138535a7fd0a02"
+      "bytes": 16459,
+      "sha256": "99bc3234faf33163a29e3853e9c61f0468f0cfaec9d32b20311e4e1ed5fa8688"
     },
     {
       "path": "prototypes/shared-lifeops/morning.mjs",
@@ -670,7 +675,7 @@
     {
       "path": "prototypes/shared-lifeops/sw.js",
       "bytes": 1801,
-      "sha256": "b787632836ffc0e2e31aa29336d1ddfdc4d324f02298c67fa1a2b43159c5a1e2"
+      "sha256": "c746b3c89e32b0b2ffe102c0db651d999d60bdaa84bfcd20cbf70395632e5d2a"
     },
     {
       "path": "prototypes/shared-lifeops/task-completion.mjs",
@@ -689,8 +694,8 @@
     },
     {
       "path": "prototypes/shared-lifeops/task-editor-ui.mjs",
-      "bytes": 4704,
-      "sha256": "19a0c598ec02ffba60149dd3dcb7508f6e1ccc0e12c3e114c264c4861e26364e"
+      "bytes": 4817,
+      "sha256": "cc2ea4c60526c09fb83e47ac21341eb1febec4dc5e2a1125ca946987f71a8bd3"
     },
     {
       "path": "prototypes/shared-lifeops/task-editor.mjs",
@@ -712,5 +717,7 @@
       "bytes": 2702,
       "sha256": "cb3d1dc08edde9324ace4a5f672d2849340079b01076ac8ce73f0d32f9192721"
     }
-  ]
+  ],
+  "priorSourceArchiveSha256": "e773d62aafe72727e5e81be0f42279e553e3e4384d6e482a0674da4636183bdc",
+  "scope": "Pinned production core, actual CLI and required runtime modules; not the complete 1192-file archive or configured Feishu/Drive"
 }
