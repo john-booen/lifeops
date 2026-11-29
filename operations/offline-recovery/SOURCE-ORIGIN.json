@@ -1,0 +1,75 @@
+{
+  "format": "lifeops-recovery-source-v1",
+  "originalPrivateCommit": "35b8d5cc2bea1a8fa7a364bf05e8315995dad014",
+  "privateHistoryImported": false,
+  "personalRecordsIncluded": false,
+  "originalBusinessAssertionsPreserved": true,
+  "files": [
+    {
+      "path": "operations/offline-recovery/files.mjs",
+      "originalSha256": "450625e4c4329b0ae4a0a0496a2ca3f3aa486fe67591be3b93946e341e2efa03",
+      "publicSha256": "450625e4c4329b0ae4a0a0496a2ca3f3aa486fe67591be3b93946e341e2efa03",
+      "originalChange": "none"
+    },
+    {
+      "path": "operations/offline-recovery/material.mjs",
+      "originalSha256": "85bbd48a90043e0985192e62db3cd6403b28b8dbde5ebd3ef9fee6cc2e864020",
+      "publicSha256": "12a6b9c8a4e0ff9902fc669eba2b1594a0141bc8b8d583ff11588bcbbecbac99",
+      "originalChange": "repository service import paths only"
+    },
+    {
+      "path": "operations/offline-recovery/owner.mjs",
+      "originalSha256": "29005a7331bbdb35470e568507d1493c65310c71dea04e84c0753c4f98918577",
+      "publicSha256": "fd5ae82569a5e8cf1e5d5e37c4ddb0fef770c6c6426e2f1b668fe607301e6fee",
+      "originalChange": "bounded receipt validation and optional pinned fictional SSH transport; original local restore retained"
+    },
+    {
+      "path": "operations/offline-recovery/pair.mjs",
+      "originalSha256": "91355cdc0ff2fedc3b2fecfcc72597731c3a5d9b538c4b4d6c08ec6871f4fb27",
+      "publicSha256": "6df8426f0830370f9f94921a83703942e66b9228b34bb96aea05956fa73f0339",
+      "originalChange": "repository service import paths only"
+    },
+    {
+      "path": "operations/offline-recovery/receive.mjs",
+      "originalSha256": "2cf52be1e276829e94c4765f15ee74415df2778aed441e45e634de47820b1d63",
+      "publicSha256": "438bd605d85e1a7bd8b1f4dca9d0606bf4e4c198d82b769bd3f4ba345d0981b8",
+      "originalChange": "repository service import paths only"
+    },
+    {
+      "path": "operations/offline-recovery/owner-cli.mjs",
+      "originalSha256": "d8cefc0a29b265d606598d3f41794ba91c27db8fd4b5ef4b7b2a6c8927617a8a",
+      "publicSha256": "ef905cca044d69808cc186c7f564d7ddf0fc9e8bc8d52e66a65c142390e63020",
+      "originalChange": "current complete-kit preflight and optional private SSH settings"
+    },
+    {
+      "path": "operations/offline-recovery/receiver-cli.mjs",
+      "originalSha256": "d25bbe8c59b91c823ee20e3129b21026ac081a6326d3fe9cf0f659f029b75bb2",
+      "publicSha256": "5494a99742e35c975218f380a4c0cb6b63c28a9100b606cb85107520de397228",
+      "originalChange": "current complete-kit preflight before private stdin"
+    },
+    {
+      "path": "operations/offline-recovery/recovery.test.mjs",
+      "originalSha256": "6409012c66275cd46b96e8f0a8f723299636d62d6caf148408388054c63615a4",
+      "publicSha256": "9208e1473e9de17ebdbf3ab7d93680a65101598e2a211946c37928b265b2d8ef",
+      "originalChange": "repository service import paths only"
+    },
+    {
+      "path": "operations/morning-watch/private-files.mjs",
+      "originalSha256": "ac42fec2b73e791f9eca38e6b55c620abe515183b8e159761697d2f859668edd",
+      "publicSha256": "ac42fec2b73e791f9eca38e6b55c620abe515183b8e159761697d2f859668edd",
+      "originalChange": "none"
+    }
+  ],
+  "addedFiles": [
+    {
+      "path": "operations/offline-recovery/kit-guard.mjs",
+      "sha256": "bb0b54295446258a96031d4bef12a8a2a0cd46994defe59b0c0ecf54262090f2",
+      "purpose": "current distribution binding or pinned fictional SSH; no change to original business/material assertions"
+    },
+    {
+      "path": "operations/offline-recovery/ssh-settings.mjs",
+      "sha256": "d5085043795108e7710baf4bf85bed1580eb57c210834ab9715dc821b2a69fc0",
+      "purpose": "current distribution binding or pinned fictional SSH; no change to original business/material assertions"
+    }
+  ]
+}
