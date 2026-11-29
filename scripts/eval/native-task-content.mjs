@@ -143,7 +143,10 @@ try {
   await packageFiles(candidate);
   assert.equal(createHash("sha256").update(await readFile(join(plugin, "main.js"))).digest("hex"), expected);
   await launch();
-  if (process.env.LIFEOPS_QA_SCENARIO === "devices") {
+  if (process.env.LIFEOPS_QA_SCENARIO === 'legacy_confirm_quit_probe') {
+    await (await import('./native-legacy-quit-probe.mjs')).nativeLegacyQuitProbe({getPage:()=>page,launch,close,root,result});
+    result.passed=true;
+  } else if (process.env.LIFEOPS_QA_SCENARIO === "devices") {
     result.scenario = "devices";
     let diagnosticTimer;try{await Promise.race([(await import("./native-device-batch.mjs")).exerciseNativeDeviceBatch({ getPage: () => page,
       root, vault, profile, candidate, rollback, dailyRollback: process.env.LIFEOPS_QA_PREVIOUS_DAILY,
