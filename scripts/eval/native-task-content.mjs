@@ -52,6 +52,15 @@ async function launch(profilePath = profile, vaultPath = vault) {
     } catch (error) { if (i === 149) throw error; await setTimeout(200); }
   }
   page.setDefaultTimeout(30_000);
+  page.on('dialog',async dialog=>{
+    // A dedicated once-listener owns the explicit task confirmation. All
+    // other dialogs retain the normal dismiss behaviour, including the old
+    // Electron before-unload prompt that would otherwise block native saving.
+    if(page.listenerCount('dialog')>1)return;
+    const row={type:dialog.type(),message:dialog.message().slice(0,500),phase:result.nativeClosePhase};
+    (result.ownedDefaultDialogs??=[]).push(row);
+    try{await dialog.dismiss();row.decision='dismiss';}catch(error){row.error=error.message;}
+  });
   page.on('pageerror',error=>{const rows=result.rendererErrors??=[];if(rows.length<60)rows.push({kind:'pageerror',message:error.message.slice(0,2500),phase:result.nativeClosePhase});});
   page.on('console',message=>{if(message.type()==='error'){const rows=result.rendererErrors??=[];if(rows.length<60)rows.push({kind:'console',message:message.text().slice(0,2500),phase:result.nativeClosePhase});}});
   await page.waitForFunction(v => typeof app !== "undefined" && app.vault?.adapter?.getBasePath?.() === v
