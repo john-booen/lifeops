@@ -72,6 +72,16 @@ describe('shared mode is local to a device and survives lost credentials safely'
     expect(await readSharedMode(a)).toMatchObject({config: {origin: 'http://127.0.0.1:1234'}});
     expect(await readSharedMode(b)).not.toHaveProperty('config');
   });
+  it('retains the restored HTTPS requirement after local credentials are lost or replaced', async () => {
+    const f = fixture(); f.values[SHARED_MODE_GUARD] = JSON.stringify({fixtureOnly: true, format: 1, client: 'mac-a', requireHttps: true});
+    const mode = await readSharedMode(f.app as never); expect(mode).toMatchObject({kind: 'shared', requireHttps: true});
+    if (mode.kind !== 'shared') throw Error('Expected protected shared mode');
+    await expect(mode.storage!.save({format: 1, client: 'mac-a', origin: 'http://127.0.0.1:1234'})).rejects.toThrow();
+    await mode.storage!.save({format: 1, client: 'mac-a', origin: 'https://fixture.test'});
+    expect(await readSharedMode(f.app as never)).toMatchObject({config: {requireHttps: true, origin: 'https://fixture.test'}});
+    f.storage.set(SHARED_MODE_KEY, {format: 1, client: 'mac-a', origin: 'http://127.0.0.1:1234'});
+    expect(await readSharedMode(f.app as never)).toMatchObject({kind: 'shared', error: expect.any(String), requireHttps: true});
+  });
 });
 
 it('the actual plugin startup keeps missing, damaged and revoked shared setups out of local processing', async () => {

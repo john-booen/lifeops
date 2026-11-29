@@ -29,8 +29,11 @@ Only `共享笔记/` participates in editable file synchronization. Other Markdo
 including an ordinary local diary, does not trigger that queue. Readable task and
 conversation exports live under `LifeOps虚构共享镜像`, with an atomic CURRENT pointer.
 The original file queue, recovery history checks and working-copy export remain.
-Import into a newly prepared existing-plugin vault is a separate acceptance item;
-the previous lab-only restore installer is deliberately not offered by this host.
+Working-copy import previews the exact backup and entire checksummed plugin
+package, then restores to a new protected existing-plugin vault without a device
+credential. A restored HTTPS requirement survives loss of app-local credentials.
+The restored file queue stays held until its original history is reviewed; the
+shared UI can review browser and native state together before resuming.
 
 Use `scripts/prepare-shared-client-fixture.mjs` to prepare a NEW isolated vault from
 the exact packaged candidate. Existing directories are refused, including empty

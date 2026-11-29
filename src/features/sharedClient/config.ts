@@ -12,7 +12,7 @@ export interface SharedConfig {
 export interface ConfigStorage { load(): unknown; save(value: SharedConfig): Promise<void> }
 export type SharedMode = { kind: "local" } | {
   kind: "shared"; client?: SharedConfig["client"]; config?: SharedConfig;
-  storage?: ConfigStorage; error?: string;
+  storage?: ConfigStorage; error?: string; requireHttps?: boolean;
 };
 
 function localStorageFor(app: App): ConfigStorage | undefined {
@@ -33,7 +33,7 @@ function localStorageFor(app: App): ConfigStorage | undefined {
 export function validateSharedConfig(value: unknown, client: SharedConfig["client"]): SharedConfig {
   const row = value as SharedConfig;
   if (row?.format !== 1 || row.client !== client ||
-      row.deviceToken !== undefined && !/^[A-Za-z0-9_-]{43}$/u.test(row.deviceToken) ||
+      row.deviceToken !== undefined && (typeof row.deviceToken !== "string" || !/^[A-Za-z0-9_-]{43}$/u.test(row.deviceToken)) ||
       row.requireHttps !== undefined && typeof row.requireHttps !== "boolean") throw Error("本机共享设置无效");
   const url = new URL(row.origin);
   const privateV4 = /^(10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3})$/u.test(url.hostname) && url.hostname.split(".").every(n => Number(n) <= 255);
@@ -48,20 +48,24 @@ export function validateSharedConfig(value: unknown, client: SharedConfig["clien
  * The separate credential-free guard survives lost app storage and prevents local fallback. */
 export async function readSharedMode(app: App): Promise<SharedMode> {
   try {
-    const storage = localStorageFor(app), saved = storage?.load();
+    const local = localStorageFor(app), saved = local?.load();
     const hasGuard = typeof app.vault.adapter.exists === "function" && await app.vault.adapter.exists(SHARED_MODE_GUARD);
     if (!hasGuard && saved == null) return { kind: "local" };
     if (!hasGuard) return { kind: "shared", error: "共享保护标记缺失；本机处理保持关闭，请核对原虚构库" };
     const guard = JSON.parse(await app.vault.adapter.read(SHARED_MODE_GUARD));
     if (guard?.fixtureOnly !== true || guard.format !== 1 || !["mac-a", "mac-b"].includes(guard.client) ||
+        guard.requireHttps !== undefined && typeof guard.requireHttps !== "boolean" ||
         await app.vault.adapter.read("FICTIONAL_LAB_ONLY") !== FICTIONAL_MARKER) {
       return { kind: "shared", error: "虚构库保护标记无效；本机处理保持关闭" };
     }
-    if (!storage) return { kind: "shared", error: "本机接入设置无法读取；原稿保留，本机处理保持关闭" };
+    if (!local) return { kind: "shared", error: "本机接入设置无法读取；原稿保留，本机处理保持关闭" };
     const client = guard.client as SharedConfig["client"];
-    if (saved == null) return { kind: "shared", client, storage };
-    try { return { kind: "shared", client, storage, config: validateSharedConfig(saved, client) }; }
-    catch { return { kind: "shared", client, storage, error: "本机接入设置需要重新核对；原稿保留，本机处理保持关闭" }; }
+    const requireHttps = guard.requireHttps === true;
+    const enforce = (value: unknown) => validateSharedConfig({...value as SharedConfig, ...(requireHttps ? {requireHttps: true} : {})}, client);
+    const storage: ConfigStorage = {load: () => local.load(), save: async value => local.save(enforce(value))};
+    if (saved == null) return { kind: "shared", client, storage, requireHttps };
+    try { return { kind: "shared", client, storage, requireHttps, config: enforce(saved) }; }
+    catch { return { kind: "shared", client, storage, requireHttps, error: "本机接入设置需要重新核对；原稿保留，本机处理保持关闭" }; }
   } catch {
     return { kind: "shared", error: "共享模式状态无法核对；本机处理保持关闭，请保留原库并反馈" };
   }

@@ -1,6 +1,7 @@
 import {Component,ItemView,Modal,TFile,TFolder,Notice,requestUrl} from 'obsidian';
 import * as nativeRuntime from './native-runtime.mjs';
-import {join} from 'node:path';
+import {readSharedClientPackage,prepareSharedClientStage,requireNewRestoreDestination} from './prepare-vault.mjs';
+import {join,resolve} from 'node:path';
 import {mkdir} from 'node:fs/promises';
 import {lstatSync} from 'node:fs';
 import {randomUUID,webcrypto} from 'node:crypto';
@@ -79,11 +80,23 @@ class WorkingRestoreReviewModal extends Modal {
     this.contentEl.empty();this.titleEl.setText('核对本机备份恢复');const status=this.contentEl.createEl('p',{text:'正在核对当前共享记录…'});
     try{const shown=await this.plugin.notes.inspectWorkingRestore();if(this.closed)return;status.setText('恢复稿保留在本机；'+shown.pending.length+'条正文/文件待发、'+shown.localEvents.length+'项文件操作、'+shown.blocked+'项冲突待另行核对。继续后按实际版本发送，过期请求不会覆盖当前稿。');
       for(const command of [...shown.pending.map(row=>row.command),...shown.localEvents]){const pre=this.contentEl.createEl('pre',{text:(command.path??'')+(command.toPath?' → '+command.toPath:'')+'\n'+(command.content??({renameNote:'改名',deleteNote:'删除'}[command.type]??'原冻结请求'))});pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto';}
-      const actions=this.contentEl.createDiv(),recheck=actions.createEl('button',{text:'重新核对'}),resume=actions.createEl('button',{text:'按当前核对继续同步'});recheck.onclick=()=>void this.onOpen();resume.onclick=async()=>{resume.disabled=true;recheck.disabled=true;try{await this.plugin.notes.resumeWorkingRestore(shown);await this.plugin.syncMirror();if(this.plugin.lastError)status.setText('核对已保存，本机原稿和待发保留；同步暂未完成：'+this.plugin.lastError);else{new Notice('恢复核对已保存，同步结果已更新');this.close();}}catch(error){status.setText(error.message+'。请重新核对后再继续。');}finally{recheck.disabled=false;}};
+      const actions=this.contentEl.createDiv(),recheck=actions.createEl('button',{text:'重新核对'}),resume=actions.createEl('button',{text:'按当前核对继续同步'});recheck.onclick=()=>void this.onOpen();resume.onclick=async()=>{resume.disabled=true;recheck.disabled=true;try{await this.plugin.notes.resumeWorkingRestore(shown);await this.plugin.syncMirror();if(this.plugin.lastError)status.setText('核对已保存，本机原稿和待发保留；同步暂未完成：'+this.plugin.lastError);else{new Notice('恢复核对已保存；共享入口点“同步”继续聊天');this.close();}}catch(error){status.setText(error.message+'。请重新核对后再继续。');}finally{recheck.disabled=false;}};
     }catch(error){if(!this.closed)status.setText(error.message);}
   }
   onClose(){this.closed=true;}
 }
+class WorkingBackupImportModal extends Modal {
+  constructor(plugin){super(plugin.app);this.plugin=plugin;}
+  onOpen(){
+    this.titleEl.setText('从工作副本备份恢复到新虚构库');this.contentEl.createEl('p',{text:'现有库保留。恢复到不存在的新目录；不带设备登录，核对恢复前不上传。'});
+    this.contentEl.createEl('label',{text:'备份JSON文件的完整路径'});const file=this.contentEl.createEl('input',{type:'text'});file.style.width='100%';this.contentEl.createEl('label',{text:'新虚构库目录的完整路径'});const folder=this.contentEl.createEl('input',{type:'text'});folder.style.width='100%';
+    const status=this.contentEl.createEl('p'),preview=this.contentEl.createEl('pre');preview.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto';const actions=this.contentEl.createDiv(),inspect=actions.createEl('button',{text:'预览备份'}),apply=actions.createEl('button',{text:'恢复到这个新目录'});apply.disabled=true;let shown;
+    file.oninput=folder.oninput=()=>{shown=null;apply.disabled=true;};inspect.onclick=async()=>{inspect.disabled=true;apply.disabled=true;try{const result=await this.plugin.inspectWorkingBackupFile(file.value,folder.value);if(this.closed)return;shown=result;status.setText((result.client==='mac-a'?'Mac A':'Mac B')+' · '+result.files+'个Markdown文件、'+result.pending+'条待发、'+result.localEvents+'项文件操作。目标：'+result.folder);preview.setText(result.paths.join('\n'));apply.disabled=false;}catch(error){status.setText(error.message);}finally{inspect.disabled=false;}};
+    apply.onclick=async()=>{if(!shown)return;for(const input of [file,folder,inspect,apply])input.disabled=true;try{const result=await this.plugin.restoreWorkingBackupFromFile(shown);status.setText('已恢复到 '+result.path+'。请打开新虚构库，接入后从“核对恢复并继续”核对；现有库未覆盖。');new Notice('独立工作副本已恢复，等待核对后继续');}catch(error){status.setText(error.message);shown=null;}finally{for(const input of [file,folder,inspect])input.disabled=false;}};
+  }
+  onClose(){this.closed=true;}
+}
+
 class RecoveredServiceConnectionModal extends Modal {
   constructor(plugin){super(plugin.app);this.plugin=plugin;}
   onOpen(){
@@ -171,6 +184,7 @@ export class SharedClientController extends Component {
       if(this.stopped){await this.notes.close();return;}
       this.addCommand({id:'sync-shared-fictional-mirror',name:'更新全虚构本地镜像',callback:()=>this.syncMirror()});
       this.addCommand({id:'review-fictional-note-sync',name:'核对共享笔记同步与冲突',callback:()=>new NotesStatusModal(this).open()});
+      this.addCommand({id:'restore-fictional-working-copy',name:'从工作副本备份恢复到新虚构库',callback:()=>new WorkingBackupImportModal(this).open()});
       this.addCommand({id:'backup-fictional-working-copy',name:'备份本机工作副本与待发',callback:()=>void this.exportWorkingBackup().then(result=>new Notice('工作副本备份已保存：'+result.path)).catch(error=>new Notice('备份未完成：'+error.message))});
       this.addCommand({id:'review-fictional-restored-copy',name:'核对备份恢复并继续同步',callback:()=>new WorkingRestoreReviewModal(this).open()});
       this.addCommand({id:'connect-fictional-recovered-service',name:'接入恢复后的虚构服务并核对',callback:()=>new RecoveredServiceConnectionModal(this).open()});
@@ -201,6 +215,23 @@ export class SharedClientController extends Component {
   async workingBackupTools(){return this.nativeRuntime.workingBackupTools;}
   async exportWorkingBackup(){
     const tools=await this.workingBackupTools(),backup=await this.notes.createWorkingBackup(),folder=join(this.vaultPath,'LifeOps虚构工作副本备份');await mkdir(folder,{recursive:true,mode:0o700});return tools.writeWorkingBackup(join(folder,'working-'+new Date().toISOString().replaceAll(':','-')+'-'+randomUUID()+'.json'),backup);
+  }
+  async inspectWorkingBackupFile(file,folder){
+    if(!file?.trim()||!folder?.trim())throw Error('请填写备份文件和新的独立目录');
+    const tools=await this.workingBackupTools(),backup=await tools.readWorkingBackupFile(resolve(file)),payload=tools.verifyWorkingBackup(backup),target=await requireNewRestoreDestination(folder);
+    const source=join(this.vaultPath,this.app.vault.configDir,'plugins',this.manifest.id),pkg=await readSharedClientPackage(source);
+    return {file:resolve(file),folder:target,sha256:backup.sha256,packageSha256:pkg.packageSha256,client:payload.client,files:payload.files.length,pending:payload.state.pending.length,localEvents:payload.state.localEvents.length,paths:payload.files.map(row=>row.path)};
+  }
+  async restoreWorkingBackupFromFile(shown){
+    if(this.stopped)throw Error('当前入口已关闭，原库保留');
+    const tools=await this.workingBackupTools(),backup=await tools.readWorkingBackupFile(shown.file);
+    if(backup.sha256!==shown.sha256)throw Error('预览后备份文件有变化，请重新预览');
+    await requireNewRestoreDestination(shown.folder);
+    const source=join(this.vaultPath,this.app.vault.configDir,'plugins',this.manifest.id),pkg=await readSharedClientPackage(source);
+    if(pkg.packageSha256!==shown.packageSha256)throw Error('预览后插件版本已变化，请重新预览');
+    if(this.stopped)throw Error('当前入口已关闭，原库保留');
+    const requireHttps=this.config.requireHttps===true||new URL(this.config.origin).protocol==='https:';
+    return tools.restoreWorkingBackup(shown.folder,backup,{prepare:(stage,client)=>prepareSharedClientStage({stage,client,packageSnapshot:pkg,requireHttps})});
   }
   async proxyBrowserRequest(request){
     const result=(status,data)=>({status,body:JSON.stringify(data)});
