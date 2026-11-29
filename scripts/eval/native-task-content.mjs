@@ -127,10 +127,14 @@ async function close() {
         const script='with timeout of 10 seconds\n tell application '+JSON.stringify(nativeApp)+' to quit\nend timeout';
         const quitting=spawn('/usr/bin/osascript',['-e',script],{stdio:['ignore','pipe','pipe']});let error='';
         quitting.stderr.on('data',bytes=>error+=bytes);quitting.once('error',reject);
-        quitting.once('exit',(code,signal)=>code===0&&signal===null?resolve():reject(Error('Native Quit Apple Event failed: '+error)));
+        quitting.once('exit',(code,signal)=>{
+          if(code===0&&signal===null)return resolve({cancelled:false});
+          if(code===1&&signal===null&&/User canceled\. \(-128\)/u.test(error))return resolve({cancelled:true});
+          reject(Error('Native Quit Apple Event failed: '+error));
+        });
       }),12000);
       const request={mainPid:proc.pid,requests:1};(result.nativeQuitRequests??=[]).push(request);
-      await normalQuit();
+      const firstQuit=await normalQuit();request.firstRequestCancelled=firstQuit.cancelled;
       if(proc.exitCode===null){
         // Obsidian can cancel the first application quit while saving. Its
         // own before-unload path awaits those promises, then closes the last
@@ -139,7 +143,7 @@ async function close() {
         if(!page.isClosed())await closePhase('saved-window-close',()=>page.waitForEvent('close',{timeout:8000}),9000);
         assert(browser.contexts().every(context=>context.pages().length===0),'A native window is still open; do not bypass its saving hooks');
         request.allWindowsClosedBeforeRepeat=true;await setTimeout(100);
-        if(proc.exitCode===null){request.requests=2;await normalQuit();}
+        if(proc.exitCode===null){request.requests=2;const finalQuit=await normalQuit();assert(!finalQuit.cancelled,'Final native Quit was cancelled after every saving window closed');}
       }
   }
   const timer = new AbortController();
