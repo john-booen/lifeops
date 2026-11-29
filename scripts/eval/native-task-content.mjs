@@ -97,8 +97,15 @@ async function close() {
       await setTimeout(100);
     }
     assert(settled,"Native fixture did not reach a stable committed WAL before close: "+JSON.stringify(lastSnapshot));
-    const session = await closePhase('browser-session',()=>browser.newBrowserCDPSession(),8000);
-    await closePhase('browser-close',()=>session.send("Browser.close").catch(error => { if (!error.message.includes("closed")) throw error; }),8000);
+    const canQuit=await closePhase('native-quit-capability',()=>page.evaluate(()=>typeof globalThis.electron?.remote?.app?.quit==='function'),8000);
+    assert(canQuit,'The fictional Obsidian native quit API is unavailable');
+    result.nativeQuitMethod='electron.remote.app.quit';
+    // The installed application's own Quit menu calls this API. Keep its
+    // before-quit/save hooks; a CDP Browser.close reply can hang on old Electron.
+    await closePhase('native-app-quit',()=>Promise.race([
+      page.evaluate(()=>globalThis.electron.remote.app.quit()).catch(error=>{if(!/closed|destroyed/iu.test(error.message))throw error;}),
+      exited
+    ]),8000);
   }
   const timer = new AbortController();
   try {
