@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { setTimeout } from "node:timers/promises";
+import { nativeTaskDateActions } from "./native-task-date-actions.mjs";
 
 export async function nativeTaskPeriodWindow({ getPage, root, result, candidate, dailyRollback, launch, close, packageFiles }) {
   const rollbackVersion = JSON.parse(await readFile(join(dailyRollback, "manifest.json"), "utf8")).version;
@@ -70,6 +71,7 @@ export async function nativeTaskPeriodWindow({ getPage, root, result, candidate,
   assert.deepEqual(rest, original); assert.equal(scheduleMode, "window"); assert.equal(endDate, fixture.newEnd);
   assert(saved.plan.capacity.periodCount >= 2); assert(saved.plan.workloadSummary.includes("未把全部估时计入今天"));
   result.checks.periodEditorPersistsWithoutChangingHardDeadline = true;
+  await nativeTaskDateActions({ page, root, result });
   await close(); await packageFiles(dailyRollback); await launch(); page = getPage();
   const legacy = await page.evaluate(async id => {
     const p = app.plugins.getPlugin("lifeops-assistant"); return { version: p.manifest.version, row: await p.store.getTask(id) };

@@ -490,6 +490,14 @@ describe("daily affairs controls", () => {
     host.renderCalendarDayDetail(root, "2026-12-20", [row]); root.all().find(el => el.tag === "button" && el.textContent === "明天")!.click();
     expect(host.controller.moveTasksToDate).toHaveBeenCalledExactlyOnceWith([row.id], "2027-01-01", {[row.id]: recordRevision(row)}); expect(host.controller.postponeTask).not.toHaveBeenCalled(); expect(confirm).not.toHaveBeenCalled();
   });
+  it("a tomorrow batch keeps the date shown before a confirmation dialog crosses midnight", () => {
+    vi.useFakeTimers({toFake: ["Date"]}); vi.setSystemTime(new Date(2026, 11, 31, 23, 59, 59));
+    const confirm = vi.fn((_message: string) => { vi.setSystemTime(new Date(2027, 0, 1, 0, 0, 2)); return true; }); vi.stubGlobal("window", {confirm});
+    const host = view(), root = new Element(), row = buildTaskFromInput({title: "虚构跨夜确认", date: "2026-12-20"}, new Date(), () => "midnight-batch"); host.taskFilter = "all";
+    host.controller.moveTasksToDate = vi.fn(async () => {}); host.controller.refreshViews = vi.fn(async () => {});
+    host.renderTasks(root, {...board, allActive: [row], tasks: [row]}); root.all().find(el => el.tag === "button" && el.textContent === "批量明天")!.click();
+    expect(host.controller.moveTasksToDate).toHaveBeenCalledExactlyOnceWith([row.id], "2027-01-01", {[row.id]: recordRevision(row)}); expect(confirm.mock.calls[0][0]).toContain("2027-01-01");
+  });
   it("offers a visible period view and labels the same existing task without rewriting it", () => {
     const host = view(), root = new Element(); host.taskFilter = "period";
     const row = { id: "fictional-window", title: "虚构期间归档", date: "2026-09-21", endDate: "2026-09-27", startTime: "16:15", endTime: "16:45", status: "active", project: "虚构", category: "work", repeatUnit: "none" };
