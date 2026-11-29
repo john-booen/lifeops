@@ -14,7 +14,7 @@ import { asksForTodayPriorities, formatHabitCompensationReply, formatTaskComplet
 import { asksForTodayCapacity, formatTodayCapacity, planCapacityEvidence } from "../features/tasks/capacityEvidence";
 import { completedTasksReply } from "../features/stats/completedTasksReply";
 import {taskSummaryReply} from '../features/stats/taskSummaryReply';
-import {taskReadBatchReply} from './taskReadBatchReply';
+import {taskReadBatchReply,priorityReadContinuationReply} from './taskReadBatchReply';
 import { bindTaskMoveDate } from "./taskMoveDate";
 import { weekendClarification } from "../features/tasks/weekendClarification";
 import { phoneInboxCall, phoneInboxRequest, phoneInboxToolDefinitions } from "../features/phoneInbox/agent";
@@ -608,6 +608,10 @@ export class AgentLoop {
         if(input.source==='text'&&!input.voiceBackground&&!state.receipts.size&&!state.confirmations.size
           &&!state.requestedTaskConfirmation&&!exactTitleEdits&&!requiredTool&&!state.errorCode
           &&!attestedHistoricalReads.length&&!this.needsHistoricalAnswer(input,state)){
+          if(state.toolCalls.every(call=>call.ok&&['list_tasks',LOAD_TOOLS.name].includes(call.name))){
+            const continued=priorityReadContinuationReply(messages,calls,results,formatDate(input.now));
+            if(continued&&await mayFinishRead(continued)){assertPolicy();this.host.assertReadOnlyReplyCurrent?.();return this.localAnswer(input,state,continued);}
+          }
           const reads=state.toolCalls.filter(call=>call.name!==LOAD_TOOLS.name);
           if(reads.length===calls.length&&reads.every(call=>call.ok)){
             const reply=taskReadBatchReply(calls,results,formatDate(input.now));

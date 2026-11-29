@@ -13,6 +13,7 @@ export function readCompletionMessages(messages: ChatMessage[], results: readonl
   return [...messages, ...results.map(result => ({ role: "tool" as const, tool_call_id: result.callId, content: result.output })),
     { role: "system", content: "只核对当前已读结果能否结束整句。必须调用verify_read_completion。"
       + "只有候选答复已根据核对结果完成全部只读要求、且没有剩余请求时，才选complete。只读要求可以包含数字、清单、指标定义或已有依据的解释建议。"
+      + "提醒若只要求剩余数量和重点任务，准确的数量与点名清单即可完成；不必另加状态分析、建议或改期邀请。只查到数量而未点名重点仍不完整。"
       + "用户还要求尚未执行的创建、修改、排程、其他领域查询，或候选尚未覆盖的解释建议时，选continue；不能以本次answerMode/directReply提示代替用户整句。"
       + "未来条件、举例和引用不构成写入授权；本核对不执行任何工具，不新增授权。不确定也选continue。"
       + "\n本轮用户原请求：\n" + request + "\n候选只读答复：\n" + answer }];

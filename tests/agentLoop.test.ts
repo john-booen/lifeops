@@ -1215,6 +1215,18 @@ describe("unified agent loop", () => {
     expect(result.text).toBe("今天还有 2 项未完成任务。先做：虚构优先原项、虚构次要原项。");expect(requests).toHaveLength(4);expect(await store.readPath(store.taskDbPath())).toBe(before);expect(result.confirmations).toEqual([]);expect(result.receipts).toEqual([]);
   });
 
+  it("retains the original priority count after the model switches its later factual read to narrative mode",async()=>{
+    const date=formatDate(now);for(const [i,title]of ["虚构首要","虚构次要","虚构第三项"].entries())await store.createTask({title,date,quadrant:i===0?"important-urgent":"important-not-urgent"});
+    responses.push(reply("",[tool("list_tasks",{date,answerMode:"counts",order:"priority",limit:2,directReply:true})]),readDone("continue"),reply("",[tool("list_tasks",{date,answerMode:"facts",order:"priority",limit:3,directReply:false})]),readDone(),new Error("Do not expand a completed factual reminder"));
+    const result=await new AgentLoop(host).run(input({message:"今天还有几项，提醒最要紧的两件。"}));expect(result.text).toBe("今天还有 3 项未完成任务。先做：虚构首要、虚构次要。");expect(requests).toHaveLength(4);expect(result.receipts).toEqual([]);
+  });
+
+  it("does not use a combined priority read to skip a remaining authorized creation",async()=>{
+    const date=formatDate(now);await store.createTask({title:"虚构重点原项",date});
+    responses.push(reply("",[tool("list_tasks",{date,answerMode:"counts",order:"priority",limit:2})]),readDone("continue"),reply("",[tool("list_tasks",{date,answerMode:"facts",order:"priority",limit:2,directReply:false})]),readDone("continue"),reply("",[tool("create_task",{title:"虚构仍须新增",date})]),reply("虚构新项已保存。"));
+    const result=await new AgentLoop(host).run(input({message:"告诉我今天还有几项和最重点两件，再新建虚构仍须新增。"}));expect((await store.readTaskDb()).tasks.some(t=>t.title==="虚构仍须新增")).toBe(true);expect(result.receipts).toHaveLength(1);
+  });
+
   it.each(["text", "voice"] as const)("reads the three status domains without a model for an overall status request (%s)", async source => {
     await store.createTask({ title: "虚构近期计划", date: formatDate(now) });
     await store.createTask({ title: "虚构较早计划", date: addDays(formatDate(now), -8) });
