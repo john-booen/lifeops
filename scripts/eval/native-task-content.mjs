@@ -156,6 +156,10 @@ try {
     await page.waitForFunction(()=>app.plugins.getPlugin('lifeops-assistant').devices.execution.canWriteFacts
       &&!app.plugins.getPlugin('lifeops-assistant').dataFoundationBootstrap);
     result.writerSetupThroughActualButton=true;
+    // Trusting a community plugin leaves the native Settings window open on
+    // 1.5.8. Close that normal startup surface rather than clicking through it.
+    if(await page.locator('.modal-container').count())await page.keyboard.press('Escape');
+    await page.locator('.modal-container').waitFor({state:'hidden'});
     await page.evaluate(async()=>{await app.plugins.getPlugin('lifeops-assistant').activateView(true);});
     await (await import('./native-task-date-actions.mjs')).nativeTaskDateActions({page,root,result});await close();
     assert.equal(result.exits.length,1);assert(result.directNativeProcessVerified&&result.exits[0].code===0&&result.exits[0].signal===null);result.passed=true;
