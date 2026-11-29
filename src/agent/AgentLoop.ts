@@ -16,6 +16,8 @@ import { completedTasksReply } from "../features/stats/completedTasksReply";
 import {taskSummaryReply} from '../features/stats/taskSummaryReply';
 import {taskReadBatchReply,priorityReadContinuationReply} from './taskReadBatchReply';
 import {priorityReadCompression,acceptPriorityReadCompression} from './priorityReadCompression';
+import {authorOriginalReply} from './authorOriginalReply';
+import {assertNoteUnderstandingReadResult} from '../noteUnderstandingSource';
 import { bindTaskMoveDate } from "./taskMoveDate";
 import { weekendClarification } from "../features/tasks/weekendClarification";
 import { phoneInboxCall, phoneInboxRequest, phoneInboxToolDefinitions } from "../features/phoneInbox/agent";
@@ -444,12 +446,13 @@ export class AgentLoop {
           : role === "fast" && input.source === "text" && (requiredTool || usesEvidence) ? "main" : role;
         const remainingTools = titlesSaved ? palette.filter(tool => tool.name !== "list_tasks" && tool.name !== "update_tasks") : palette;
         const availableTools = final ? [] : requiredTool === "query_vault" ? tools.filter(tool=>tool.name===requiredTool).map(memoryLookupTool) : requiredTool === "propose_task_plan" ? tools.filter(tool => tool.name === requiredTool) : remainingTools;
+        const authorReadReady=authorOriginalReply(messages,state.results);
         const lookupResolution = !final && !requiredTool && !input.voiceBackground && !exactTitleEdits && !taskListAnswer
           && !state.receipts.size && !state.confirmations.size ? taskLookupResolution(messages, state.results, availableTools, formatDate(input.now), state.requestedTaskConfirmation) : undefined;
         let response = lookupResolution?.force ? resolvedTaskLookup(await this.callModel(input,state,"main",
           lookupResolution.messages,[lookupResolution.tool],false,false,lookupResolution.tool.name),lookupResolution) : await this.callModel(input, state, responseRole, messages, availableTools, final,
           requiredTool !== "propose_task_plan" && requiredTool !== "query_vault" && !state.taskContentCalls?.size && !exactTitleEdits && !taskListAnswer && !lookupResolution
-          && !this.needsHistoricalAnswer(input, state)&&!attestedHistoricalReads.length&&!state.requestedTaskConfirmation, requiredTool, titlesSaved || required?.name === "propose_task_plan" && required.retry ? { reasoning: "disabled", finite: true } : {});
+          && !this.needsHistoricalAnswer(input, state)&&!attestedHistoricalReads.length&&!state.requestedTaskConfirmation&&!authorReadReady, requiredTool, titlesSaved || required?.name === "propose_task_plan" && required.retry ? { reasoning: "disabled", finite: true } : {});
         assertPolicy();
         if (!response.toolCalls.length && lookupResolution && !lookupResolution.force) response = resolvedTaskLookup(await this.callModel(input, state, "main",
           lookupResolution.messages, [lookupResolution.tool], false, false, lookupResolution.tool.name), lookupResolution);
@@ -493,6 +496,16 @@ export class AgentLoop {
             const readResults=await this.executeRegular(input,state,reads);assertPolicy();
             for(const call of reads)messages.push({role:'tool',tool_call_id:call.id!,content:readResults.find(result=>result.callId===call.id)?.output??'本轮原文尚未取得，不作事实结论。'});
           }
+          if(input.source==='text'&&!input.voiceBackground&&!state.receipts.size&&!state.confirmations.size&&!state.errorCode){
+            const original=authorOriginalReply(messages,state.results);
+            if(original){
+              await assertNoteUnderstandingReadResult(original.sourceOutput,this.host.store);assertPolicy();this.host.assertReadOnlyReplyCurrent?.();
+              let checked:AiChatResult|undefined;
+              try{checked=await this.callModel(input,state,'main',readCompletionMessages(messages,[],input.message,original.reply),[READ_COMPLETION_TOOL],false,false,READ_COMPLETION_TOOL.name,{reasoning:'disabled',finite:true});}catch{assertProviderActive(input.signal);assertPolicy();}
+              await assertNoteUnderstandingReadResult(original.sourceOutput,this.host.store);assertPolicy();this.host.assertReadOnlyReplyCurrent?.();
+              if(checked&&readCompletionConfirmed(checked))return this.localAnswer(input,state,original.reply);
+            }
+          }
           if (this.needsHistoricalAnswer(input, state) && !state.textOnlyAnswerAttempted) {
             await this.finishHistoricalAnswer(input, state, messages);
           } else if (this.needsHistoricalAnswer(input, state)) {
@@ -506,6 +519,7 @@ export class AgentLoop {
             const plan=priorityReadCompression(messages,input.message,state.text);
             if(plan)try{const compact=await this.callModel(input,state,'main',plan.messages,[],true,false,undefined,{reasoning:'disabled',finite:true});assertPolicy();this.host.assertReadOnlyReplyCurrent?.();state.text=acceptPriorityReadCompression(plan,compact)??state.text;}catch{assertProviderActive(input.signal);assertPolicy();}
           }
+          if(authorReadReady&&!this.needsHistoricalAnswer(input,state))input.onText?.(state.text);
           if (!final && !state.receipts.size && !state.spokenWrites.size && !state.confirmations.size && state.text.trim()) input.onVoiceText?.(state.text);
           break;
         }
