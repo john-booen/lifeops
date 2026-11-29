@@ -120,6 +120,15 @@ async function close() {
     assert(settled,"Native fixture did not reach a stable committed WAL before close: "+JSON.stringify(lastSnapshot));
     const canQuit=await closePhase('native-quit-capability',()=>page.evaluate(()=>typeof globalThis.electron?.remote?.app?.quit==='function'),8000);
     assert(canQuit,'The fictional Obsidian native quit API is unavailable');
+    if(process.env.LIFEOPS_QA_SCENARIO==='legacy_async_apple_quit_probe'){
+      result.nativeQuitMethod='native-apple-event-quit';
+      await closePhase('native-apple-event-quit',()=>new Promise((resolve,reject)=>{
+        const script='with timeout of 10 seconds\n tell application '+JSON.stringify(nativeApp)+' to quit\nend timeout';
+        const quitting=spawn('/usr/bin/osascript',['-e',script],{stdio:['ignore','pipe','pipe']});let error='';
+        quitting.stderr.on('data',bytes=>error+=bytes);quitting.once('error',reject);
+        quitting.once('exit',(code,signal)=>code===0&&signal===null?resolve():reject(Error('Native Quit Apple Event failed: '+error)));
+      }),12000);
+    }else{
     result.nativeQuitMethod='electron.remote.app.quit';
     // The installed application's own Quit menu calls this API. Keep its
     // before-quit/save hooks; a CDP Browser.close reply can hang on old Electron.
@@ -127,6 +136,7 @@ async function close() {
       page.evaluate(()=>globalThis.electron.remote.app.quit()).catch(error=>{if(!/closed|destroyed/iu.test(error.message))throw error;}),
       exited
     ]),8000);
+    }
   }
   const timer = new AbortController();
   try {
@@ -143,7 +153,9 @@ try {
   await packageFiles(candidate);
   assert.equal(createHash("sha256").update(await readFile(join(plugin, "main.js"))).digest("hex"), expected);
   await launch();
-  if (process.env.LIFEOPS_QA_SCENARIO === 'legacy_confirm_quit_probe') {
+  if (['legacy_async_remote_quit_probe','legacy_async_apple_quit_probe'].includes(process.env.LIFEOPS_QA_SCENARIO)) {
+    await (await import('./native-async-quit-probe.mjs')).nativeAsyncQuitProbe({getPage:()=>page,close,root,result});result.passed=true;
+  } else if (process.env.LIFEOPS_QA_SCENARIO === 'legacy_confirm_quit_probe') {
     await (await import('./native-legacy-quit-probe.mjs')).nativeLegacyQuitProbe({getPage:()=>page,launch,close,root,result});
     result.passed=true;
   } else if (process.env.LIFEOPS_QA_SCENARIO === "devices") {
