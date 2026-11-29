@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderTodayCard } from "../src/panel/todayCard";
 import type { TodayCardData } from "../src/features/today/model";
+import { buildTaskFromInput } from "../src/vaultApi";
+import { recordRevision } from "../src/operationIdentity";
 
 const notices = vi.hoisted(() => [] as string[]);
 vi.mock("obsidian", () => ({
@@ -18,7 +20,7 @@ class EventSurface {
   }
   emit(type: string, event: any = {}) { this.listeners[type]?.slice().forEach(handler => handler(event)); }
 }
-afterEach(() => { notices.length = 0; vi.unstubAllGlobals(); });
+afterEach(() => { notices.length = 0; vi.unstubAllGlobals(); vi.useRealTimers(); });
 
 // Exercise production renderers and their handlers, replacing only the host DOM.
 // Native details/keyboard defaults and physical layout are covered by browser QA.
@@ -33,7 +35,7 @@ class Element extends EventSurface {
   value = "";
   textContent = "";
   parent: Element | null = null;
-  onclick?: () => unknown;
+  onclick?: (event?: any) => unknown;
   style: Record<string, string> = {};
   clientTop = 0;
   clientHeight = 700;
@@ -87,7 +89,7 @@ class Element extends EventSurface {
     });
   }
   focus() { this.ownerDocument.activeElement = this; }
-  click() { if (!this.disabled) return this.onclick?.(); }
+  click() { if (!this.disabled) return this.onclick?.({target: this, currentTarget: this, stopPropagation() {}, preventDefault() {}}); }
 }
 
 class CardElement extends Element {
@@ -456,6 +458,38 @@ describe("daily suggestion controls", () => {
 });
 
 describe("daily affairs controls", () => {
+  it("moves overdue and future selections to the real tomorrow together, preserving each span and showing the original deadline", async () => {
+    vi.useFakeTimers({toFake: ["Date"]}); vi.setSystemTime(new Date(2026, 11, 31, 12));
+    const confirm = vi.fn((_message: string) => true); vi.stubGlobal("window", {confirm});
+    const host = view(), root = new Element(); host.taskFilter = "all";
+    const first = buildTaskFromInput({title: "虚构同名周任务", date: "2026-12-20", endDate: "2026-12-26", scheduleMode: "window", dueDate: "2026-12-25", dueTime: "17:30"}, new Date(), () => "first");
+    const second = buildTaskFromInput({title: "虚构同名周任务", date: "2027-01-10", endDate: "2027-01-15", scheduleMode: "window", dueDate: "2027-01-20"}, new Date(), () => "second");
+    host.controller.postponeTasks = vi.fn(async () => {}); host.controller.moveTasksToDate = vi.fn(async () => {}); host.controller.refreshViews = vi.fn(async () => {});
+    host.renderTasks(root, {...board, date: "2026-12-31", allActive: [first, second], tasks: [first, second]});
+    root.all().find(el => el.tag === "button" && el.textContent === "批量明天")!.click();
+    expect(host.controller.moveTasksToDate).toHaveBeenCalledExactlyOnceWith([first.id, second.id], "2027-01-01", {[first.id]: recordRevision(first), [second.id]: recordRevision(second)});
+    expect(host.controller.postponeTasks).not.toHaveBeenCalled();
+    expect(confirm).toHaveBeenCalledOnce(); expect(confirm.mock.calls[0][0]).toContain("2027-01-01");
+    expect(confirm.mock.calls[0][0]).toContain("2026-12-25 17:30");
+    expect(confirm.mock.calls[0][0]).toContain("2027-01-07");
+  });
+  it("cancelling a tomorrow batch dispatches no operation and reports no successful save", async () => {
+    const confirm = vi.fn((_message: string) => false); vi.stubGlobal("window", {confirm});
+    const host = view(), root = new Element(); host.taskFilter = "all";
+    const row = buildTaskFromInput({title: "虚构待安排", date: "2026-12-20"}, new Date(), () => "cancelled");
+    host.controller.moveTasksToDate = vi.fn(async () => {}); host.controller.postponeTasks = vi.fn(async () => {});
+    host.renderTasks(root, {...board, allActive: [row], tasks: [row]});
+    root.all().find(el => el.tag === "button" && el.textContent === "批量明天")!.click();
+    await Promise.resolve(); expect(host.controller.moveTasksToDate).not.toHaveBeenCalled(); expect(host.controller.postponeTasks).not.toHaveBeenCalled(); expect(notices).toEqual([]);
+  });
+  it("the calendar tomorrow button uses the real current date rather than the selected old calendar day", () => {
+    vi.useFakeTimers({toFake: ["Date"]}); vi.setSystemTime(new Date(2026, 11, 31, 12));
+    const confirm = vi.fn((_message: string) => true); vi.stubGlobal("window", {confirm});
+    const host = view(), root = new Element(), row = buildTaskFromInput({title: "虚构旧日历任务", date: "2026-12-20", dueDate: "2027-01-20"}, new Date(), () => "calendar-old");
+    host.controller.moveTasksToDate = vi.fn(async () => {}); host.controller.postponeTask = vi.fn(async () => {}); host.controller.refreshViews = vi.fn(async () => {});
+    host.renderCalendarDayDetail(root, "2026-12-20", [row]); root.all().find(el => el.tag === "button" && el.textContent === "明天")!.click();
+    expect(host.controller.moveTasksToDate).toHaveBeenCalledExactlyOnceWith([row.id], "2027-01-01", {[row.id]: recordRevision(row)}); expect(host.controller.postponeTask).not.toHaveBeenCalled(); expect(confirm).not.toHaveBeenCalled();
+  });
   it("offers a visible period view and labels the same existing task without rewriting it", () => {
     const host = view(), root = new Element(); host.taskFilter = "period";
     const row = { id: "fictional-window", title: "虚构期间归档", date: "2026-09-21", endDate: "2026-09-27", startTime: "16:15", endTime: "16:45", status: "active", project: "虚构", category: "work", repeatUnit: "none" };

@@ -1,4 +1,5 @@
 import { ItemView, Notice, setIcon, WorkspaceLeaf } from "obsidian";
+import { moveTasksTomorrow } from "../features/tasks/moveActions";
 import { LifeOpsAgentVisual, type AgentVisualActivity } from "./agentVisual";
 import { BailianRealtimeClient } from "../bailianRealtime";
 import { BailianRealtimeTtsClient } from "../bailianTtsRealtime";
@@ -162,6 +163,7 @@ export interface LifeOpsViewController {
   deleteTask(taskId: string): Promise<void>;
   postponeTask(taskId: string, days: number): Promise<void>;
   postponeTasks(taskIds: string[], days: number): Promise<void>;
+  moveTasksToDate(taskIds: string[], date: string, expectedRevisions?: Record<string, string>): Promise<void>;
   skipRepeatedTask(taskId: string): Promise<void>;
   moveTaskToDate(taskId: string, date: string): Promise<void>;
   duplicateTaskToDate(taskId: string, date: string): Promise<void>;
@@ -587,8 +589,7 @@ const statusBarPanel = {
       const activeTasks = tasks.filter((task) => task.status === "active");
       if (activeTasks.length > 0 && this.taskFilter !== "completed" && this.taskFilter !== "completed-all") {
         this.smallAddButton(headerActions, "批量明天", () => {
-          if (!window.confirm(`将当前筛选下 ${activeTasks.length} 个进行中任务全部延后一天？`)) return;
-          void this.run("任务已批量延后", () => this.controller.postponeTasks(activeTasks.map((task) => task.id), 1));
+          moveTasksTomorrow(this, activeTasks, true);
         });
       }
       if (this.taskFilter === "today") {
@@ -963,7 +964,7 @@ const statusBarPanel = {
         this.calendarTaskButton(rowActions, "详情", () => this.controller.openTaskActionsModal(task));
         if (task.status === "active") {
           this.calendarTaskButton(rowActions, "完成", () => this.run("任务已完成", () => this.controller.completeTask(task.id)));
-          this.calendarTaskButton(rowActions, "明天", () => this.run("任务已延后", () => this.controller.postponeTask(task.id, 1)));
+          this.calendarTaskButton(rowActions, "明天", () => moveTasksTomorrow(this, [task], false));
           if (task.repeatUnit !== "none") {
             this.calendarTaskButton(rowActions, "跳过", () => this.run("已跳过本次", () => this.controller.skipRepeatedTask(task.id)));
           }

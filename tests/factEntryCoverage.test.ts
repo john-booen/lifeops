@@ -14,7 +14,7 @@ const serviceSources = [
   .map((path) => ts.createSourceFile(path, readFileSync(resolve(path), "utf8"), ts.ScriptTarget.Latest, true));
 const factMethods = new Set([
   "recordHabitStatus", "appendHealthEntry", "appendCalendarNote", "recordClassifiedInput", "recordHabit", "clearHabitCheckin",
-  "createTask", "updateTaskDetails", "deleteTask", "postponeTask", "postponeTasks", "skipRepeatedTask", "moveTaskToDate",
+  "createTask", "updateTaskDetails", "deleteTask", "postponeTask", "postponeTasks", "skipRepeatedTask", "moveTaskToDate", "moveTasksToDate",
   "duplicateTaskToDate", "moveTaskOrder", "createHabit", "updateHabitDetails", "deleteHabit", "completeTask", "completeTaskAndLog",
   "abandonTask", "moveTaskToQuadrant", "acceptPunishments", "createDailyReview", "createTradingReview", "appendMemoryNote",
   "writePersonalMemories", "upsertPersonalMemory", "reviewPersonalMemory", "resetGatewayInbox", "writeWorkflowDraft", "writePersonalMemoryReview"
@@ -44,7 +44,7 @@ describe("first-party action entry coverage", () => {
   });
   it("routes every task and habit panel action through the local Runtime boundary", () => {
     const names = ["recordHabit", "recordHabitStatus", "clearHabitCheckin", "createTask", "updateTask", "deleteTask", "postponeTask", "postponeTasks",
-      "skipRepeatedTask", "moveTaskToDate", "duplicateTaskToDate", "moveTaskOrder", "createHabit", "updateHabit", "deleteHabit",
+      "skipRepeatedTask", "moveTaskToDate", "moveTasksToDate", "duplicateTaskToDate", "moveTaskOrder", "createHabit", "updateHabit", "deleteHabit",
       "completeTask", "completeTaskAndLog", "abandonTask", "moveTaskToQuadrant"];
     for (const name of names) expect(calls(actionImplementation(name)).some(call => call.expression.getText() === "this.saveLocalOperation"), name).toBe(true);
     expect(actionImplementation("openTaskEditModal").getText()).toContain("recordRevision(task)");

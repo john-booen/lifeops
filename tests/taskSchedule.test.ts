@@ -85,6 +85,31 @@ beforeEach(async () => {
 });
 afterEach(async () => { await rm(root, { recursive: true, force: true }); });
 describe("task scheduling canonical disk persistence", () => {
+  it.each(["single", "batch"] as const)("%s postponement rejects non-integer days without changing either task file", async kind => {
+    const task = await store.createTask({title: "虚构保留日期", date: "2026-11-23", dueDate: "2026-11-27"});
+    const before = await Promise.all([store.taskDbPath(), store.taskMirrorPath()].map(path => vault.bytes(path)));
+    for (const days of [Number.NaN, Number.POSITIVE_INFINITY, 1.5]) {
+      vault.writes.length = 0;
+      await expect(kind === "single" ? store.postponeTask(task.id, days) : store.postponeTasks([task.id], days)).rejects.toThrow("整数天数");
+      expect(await Promise.all([store.taskDbPath(), store.taskMirrorPath()].map(path => vault.bytes(path)))).toEqual(before); expect(vault.writes).toEqual([]);
+    }
+  });
+  it.each(["single", "batch"] as const)("%s postponement shifts the week plan across a month while keeping its independent deadline", async kind => {
+    const task = await store.createTask({ title: "虚构一周内核对", date: "2026-11-23", endDate: "2026-11-29", scheduleMode: "window", dueDate: "2026-11-27", dueTime: "17:30", note: "虚构原有备注" });
+    const unrelated = await store.getTask("old");
+    if (kind === "single") await store.postponeTask(task.id, 7);
+    else await store.postponeTasks([task.id, task.id], 7);
+    const fresh = new LifeOpsStore({ vault } as unknown as App, structuredClone(DEFAULT_SETTINGS));
+    expect(await fresh.getTask(task.id)).toMatchObject({ date: "2026-11-30", endDate: "2026-12-06", scheduleMode: "window", dueDate: "2026-11-27", dueTime: "17:30", note: "虚构原有备注" });
+    expect(parseVaultTasks(await vault.bytes(store.taskMirrorPath())).find(row => row.id === task.id)).toMatchObject({ date: "2026-11-30", endDate: "2026-12-06", dueDate: "2026-11-27", dueTime: "17:30" });
+    expect(await fresh.getTask("old")).toEqual(unrelated);
+  });
+  it.each(["single", "batch"] as const)("%s postponement preserves the hard deadline of a fixed overnight plan across leap day", async kind => {
+    const task = await store.createTask({ title: "虚构跨夜安排", date: "2028-02-28", endDate: "2028-02-29", scheduleMode: "fixed", startTime: "22:00", endTime: "09:00", dueDate: "2028-03-01", dueTime: "12:00" });
+    if (kind === "single") await store.postponeTask(task.id, 2);
+    else await store.postponeTasks([task.id], 2);
+    expect(await store.getTask(task.id)).toMatchObject({ date: "2028-03-01", endDate: "2028-03-02", startTime: "22:00", endTime: "09:00", dueDate: "2028-03-01", dueTime: "12:00" });
+  });
   it("saves the interval in JSON and Markdown, reloads and preserves old records", async () => {
     const created = await store.createTask({ title: "上午安排", date: day, startTime: "09:00", endTime: "12:00", dueDate: "2026-10-10", dueTime: "17:00" });
     const fresh = new LifeOpsStore({ vault } as unknown as App, structuredClone(DEFAULT_SETTINGS));

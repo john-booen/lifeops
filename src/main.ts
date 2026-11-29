@@ -1263,6 +1263,10 @@ export default class LifeOpsPlugin extends Plugin {
     return taskService.postponeTasks.call(this.localOperationHost(), taskIds, days);
   }
 
+  async moveTasksToDate(taskIds: string[], date: string, expectedRevisions?: Record<string, string>): Promise<void> {
+    return taskService.moveTasksToDate.call(this.localOperationHost(), taskIds, date, expectedRevisions);
+  }
+
   async skipRepeatedTask(taskId: string): Promise<void> {
     return taskService.skipRepeatedTask.call(this.localOperationHost(), taskId);
   }

@@ -106,7 +106,7 @@ const legacyUserOperations = new Set([
   "set_project_next_step", "project_job_archive", "undo_latest_operation", "external_vault_index", "respond_proactive_candidate",
   "generate_workflow_catalog", "generate_workflow_draft", "generate_memory_review", "generated_period_summary", "generated_createTradingReview",
   "local_createTask", "local_updateTask", "local_updateTaskDetails", "local_deleteTask", "local_completeTask", "local_completeTaskAndLog",
-  "local_postponeTask", "local_postponeTasks", "local_skipRepeatedTask", "local_moveTaskToDate", "local_duplicateTaskToDate", "local_moveTaskOrder",
+  "local_postponeTask", "local_postponeTasks", "local_skipRepeatedTask", "local_moveTaskToDate", "local_moveTasksToDate", "local_duplicateTaskToDate", "local_moveTaskOrder",
   "local_abandonTask", "local_moveTaskToQuadrant", "local_addJournalPlanTask", "local_createHabit", "local_updateHabit", "local_updateHabitDetails",
   "local_deleteHabit", "local_recordHabit", "local_recordHabitStatus", "local_clearHabitCheckin", "local_acceptPunishments",
   "local_appendHealthEntry", "local_recordClassifiedInput", "local_update_trade", "local_record_trade", "local_trade_review_task",

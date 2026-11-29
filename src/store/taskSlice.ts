@@ -16,17 +16,12 @@ import { automaticHabitProgress } from "../features/habits/tradeProgress";
 import { isHealthHabitSource } from "../features/health/habitSources";
 import { advanceCompensationDebt } from "../features/habits/compensationDebt";
 import { isVaultPathExcluded } from "../privacy";
-import { shiftTaskDates, taskCompletionDay, isTaskWindow } from "../taskSchedule";
+import { shiftTaskDates, taskPlanOnDate, taskCompletionDay, isTaskWindow } from "../taskSchedule";
+import { assertRecordRevision } from "../operationIdentity";
 
 type StoreConstructor = { prototype: object };
 
-function shiftedPlanEndDate(task: LifeOpsTask, newDate: string): string {
-  if (!task.endDate) return "";
-  if (!normalizeJournalDate(newDate) || normalizeJournalDate(task.date) !== task.date
-    || normalizeJournalDate(task.endDate) !== task.endDate) throw new Error("请先确认跨天安排的日期。");
-  const utcDay = (value: string) => { const [y, m, d] = value.split("-").map(Number); return Date.UTC(y, m - 1, d); };
-  return addDays(normalizeJournalDate(newDate), (utcDay(task.endDate) - utcDay(task.date)) / 86400000);
-}
+const shiftedPlanEndDate = (task: LifeOpsTask, date: string) => taskPlanOnDate(task, normalizeJournalDate(date)).endDate;
 
 export interface TaskSliceApi {
   createTask(input: LifeOpsTaskInput): Promise<LifeOpsTask>;
@@ -38,6 +33,7 @@ export interface TaskSliceApi {
   postponeTasks(taskIds: string[], days: number): Promise<void>;
   skipRepeatedTask(taskId: string): Promise<void>;
   moveTaskToDate(taskId: string, date: string): Promise<void>;
+  moveTasksToDate(taskIds: string[], date: string, expectedRevisions?: Record<string, string>): Promise<void>;
   duplicateTaskToDate(taskId: string, date: string): Promise<void>;
   updateTaskDetails(taskId: string, input: LifeOpsTaskInput): Promise<void>;
   moveTaskOrder(taskId: string, direction: "up" | "down"): Promise<void>;
@@ -127,13 +123,10 @@ async postponeTasks(this: StoreHost, taskIds: string[], days: number): Promise<v
     const now = new Date().toISOString();
     db.tasks = db.tasks.map((task) => {
       if (!ids.has(task.id) || task.status !== "active") return task;
-      const baseDate = task.date || todayString();
       changed = true;
       return {
         ...task,
-        date: addDays(baseDate, days),
-        endDate: task.endDate ? addDays(task.endDate, days) : "",
-        dueDate: task.dueDate ? addDays(task.dueDate, days) : "",
+        ...shiftTaskDates(task, days),
         updatedAt: now
       };
     });
@@ -174,6 +167,29 @@ async moveTaskToDate(this: StoreHost, taskId: string, date: string): Promise<voi
       date: value,
       endDate: shiftedPlanEndDate(task, value)
     }));
+  },
+
+async moveTasksToDate(this: StoreHost, taskIds: string[], date: string, expectedRevisions?: Record<string, string>): Promise<void> {
+    const ids = [...new Set(taskIds)];
+    if (ids.length === 0) return;
+    if (expectedRevisions && (Object.keys(expectedRevisions).length !== ids.length || ids.some(id => !expectedRevisions[id]))) {
+      throw new Error("请完整核对所选任务版本。");
+    }
+    const db = await this.readTaskDb(), plans = new Map<string, { date: string; endDate: string }>();
+    let changed = false;
+    for (const id of ids) {
+      const task = db.tasks.find(row => row.id === id);
+      if (!task || task.status !== "active") throw new Error("所选任务已变化，请刷新后重新安排。");
+      assertRecordRevision(task, expectedRevisions?.[id]);
+      const plan = taskPlanOnDate(task, date);
+      plans.set(id, plan);
+      if (task.date !== plan.date || (task.endDate ?? "") !== plan.endDate) changed = true;
+    }
+    if (!changed) return;
+    const updatedAt = new Date().toISOString();
+    db.tasks = db.tasks.map(task => plans.has(task.id) ? { ...task, ...plans.get(task.id)!, updatedAt } : task);
+    await this.writeTaskDb(db);
+    await this.writeTaskMirror(db.tasks);
   },
 
 async duplicateTaskToDate(this: StoreHost, taskId: string, date: string): Promise<void> {
