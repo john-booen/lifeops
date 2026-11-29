@@ -4,20 +4,20 @@ on:
   workflow_dispatch:
     inputs:
       native_task_content:
-        description: Run fictional native task-edit QA on remote desktops
+        description: Run isolated native or shared-Linux QA without source/model full jobs
         type: boolean
         default: false
       native_scenario:
-        description: Native fictional scenario to exercise
+        description: Isolated fictional platform scenario to exercise
         type: choice
         default: task_content
-        options: [task_content, devices, task_date_actions]
+        options: [task_content, devices, task_date_actions, shared_client, shared_linux]
       candidate_ref:
         description: Exact accepted candidate source commit
         type: string
         default: ""
       expected_main_sha256:
-        description: Expected locally sealed main.js SHA-256
+        description: Expected plugin main.js SHA-256; shared_linux uses the sealed runtime archive SHA-256
         type: string
         default: ""
   pull_request:
@@ -127,7 +127,7 @@ jobs:
         run: node scripts/ci-evidence.mjs --reuse "$RUNNER_TEMP/source-ci-evidence" "$GITHUB_SHA"
 
   native-task-content:
-    if: github.event_name == 'workflow_dispatch' && inputs.native_task_content
+    if: github.event_name == 'workflow_dispatch' && inputs.native_task_content && inputs.native_scenario != 'shared_client' && inputs.native_scenario != 'shared_linux'
     runs-on: macos-15-intel
     timeout-minutes: 20
     strategy:
@@ -204,3 +204,101 @@ jobs:
             ${{ runner.temp }}/native-task-content-*/*.png
             ${{ runner.temp }}/native-task-content-*/*.log
           if-no-files-found: warn
+
+  native-shared-client:
+    if: github.event_name == 'workflow_dispatch' && inputs.native_task_content && inputs.native_scenario == 'shared_client'
+    runs-on: macos-15-intel
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: 1.5.8
+            asset: Obsidian-1.5.8-universal.dmg
+            digest: ''
+          - version: 1.12.7
+            asset: Obsidian-1.12.7.dmg
+            digest: 3b85c13b4ce55512e86e170a7cd2a494e2db695ac888c0601e153cb85b77881b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.candidate_ref }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: harness
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 25.9.0
+      - name: Prepare exact candidate and synthetic UI runtime
+        working-directory: candidate
+        env:
+          EXPECTED_MAIN_SHA: ${{ inputs.expected_main_sha256 }}
+        run: |
+          npm ci --ignore-scripts --no-audit
+          ln -s "$GITHUB_WORKSPACE/candidate/node_modules" "$GITHUB_WORKSPACE/harness/node_modules"
+          node esbuild.config.mjs production --outfile "$RUNNER_TEMP/shared-main.js"
+          echo "$EXPECTED_MAIN_SHA  $RUNNER_TEMP/shared-main.js" | shasum -a 256 --check
+          node scripts/prepare-plugin-package.mjs --bundle "$RUNNER_TEMP/shared-main.js" --output "$RUNNER_TEMP/shared-package"
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --prefix "$RUNNER_TEMP/automation" --ignore-scripts --no-audit --no-fund playwright@1.65.1
+      - name: Prepare official isolated Obsidian
+        env:
+          APP_VERSION: ${{ matrix.version }}
+          APP_ASSET: ${{ matrix.asset }}
+          APP_DIGEST: ${{ matrix.digest }}
+        run: |
+          curl --fail --location --retry 2 "https://github.com/obsidianmd/obsidian-releases/releases/download/v$APP_VERSION/$APP_ASSET" --output "$RUNNER_TEMP/Obsidian.dmg"
+          if [ -n "$APP_DIGEST" ]; then echo "$APP_DIGEST  $RUNNER_TEMP/Obsidian.dmg" | shasum -a 256 --check; fi
+          hdiutil attach -readonly -nobrowse -mountpoint "$RUNNER_TEMP/ObsidianMount" "$RUNNER_TEMP/Obsidian.dmg"
+          test "$(/usr/libexec/PlistBuddy -c Print:CFBundleShortVersionString "$RUNNER_TEMP/ObsidianMount/Obsidian.app/Contents/Info.plist")" = "$APP_VERSION"
+      - name: Actual native shared UI, strong exit, review and restore
+        env:
+          TZ: Asia/Shanghai
+          LIFEOPS_QA_SOURCE: ${{ github.workspace }}/candidate
+          LIFEOPS_QA_PACKAGE: ${{ runner.temp }}/shared-package
+          LIFEOPS_NATIVE_APP: ${{ runner.temp }}/ObsidianMount/Obsidian.app
+          LIFEOPS_QA_AUTOMATION_PACKAGE: ${{ runner.temp }}/automation/package.json
+          LIFEOPS_QA_EXPECTED_SHA: ${{ inputs.expected_main_sha256 }}
+          LIFEOPS_QA_NATIVE_VERSION: ${{ matrix.version }}
+        run: node harness/scripts/eval/native-shared-client.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shared-client-native-${{ matrix.version }}
+          path: |
+            ${{ runner.temp }}/native-shared-client-*/result.json
+            ${{ runner.temp }}/native-shared-client-*/*.png
+            ${{ runner.temp }}/native-shared-client-*/*-stderr.log
+            ${{ runner.temp }}/native-shared-client-*/*-stdout.log
+          if-no-files-found: warn
+          retention-days: 30
+
+  shared-linux-systemd:
+    if: github.event_name == 'workflow_dispatch' && inputs.native_task_content && inputs.native_scenario == 'shared_linux'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 25.9.0
+      - name: Prepare locked runtime dependencies
+        run: npm ci --ignore-scripts --no-audit
+      - name: Actual production CLI, systemd crash and independent restore
+        env:
+          EXPECTED_RUNTIME_SHA: ${{ inputs.expected_main_sha256 }}
+        run: |
+          sudo env LIFEOPS_QA_EXPECTED_RUNTIME_SHA="$EXPECTED_RUNTIME_SHA" "$(command -v node)" scripts/eval/shared-linux-systemd.mjs --fictional "$RUNNER_TEMP/lifeops-linux-systemd/result.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shared-linux-systemd
+          path: |
+            ${{ runner.temp }}/lifeops-linux-systemd/result.json
+            ${{ runner.temp }}/lifeops-linux-systemd/result.log
+          if-no-files-found: error
+          retention-days: 30

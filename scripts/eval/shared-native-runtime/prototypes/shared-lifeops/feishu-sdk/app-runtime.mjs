@@ -1,0 +1,22 @@
+import{isConsumedPairingMessage}from'./pairing-protocol.mjs';
+import{lstat}from'node:fs/promises';import{join,dirname}from'node:path';import{createHash}from'node:crypto';
+import{FictionalFeishuQueue}from'../feishu-fictional/queue.mjs';import{fictionalCoreExecutor}from'../feishu-fictional/ingress.mjs';import{fictionalNotificationReady,startFictionalNotificationPump}from'../feishu-fictional/notifications.mjs';
+import{authorizeReminderEvent}from'../feishu-fictional/reminder-actions.mjs';import{authorizeFormEvent}from'../feishu-fictional/reminder-forms.mjs';import{validatePlatformDeliveryState}from'../feishu-fictional/delivery-receipt.mjs';
+import{createFictionalSdkDispatcher,authorizeCardEvent}from'./trial.mjs';import{configuredAppConfiguration,configuredAppSecret}from'./app-settings.mjs';import{configuredIdentity,configuredCanonicalPairs,normalizeConfiguredEvent}from'./app-identity.mjs';
+import{retainFictionalSdkBinding}from'./runtime-binding.mjs';import{createConfiguredAppTransport}from'./app-transport.mjs';import{createConfiguredAppClient,closeConfiguredAppClient,sendConfiguredAppReply}from'./app-client.mjs';
+const check=(v,m)=>{if(!v)throw Error(m);};
+export async function startConfiguredFeishuRuntime(service,input,{appSecret,signingKey,now=()=>new Date(),pollMs=60000,schedule=fn=>setImmediate(fn)}={}){
+ const c=configuredAppConfiguration(input);configuredAppSecret(c,appSecret);check(Buffer.isBuffer(signingKey)&&signingKey.length===32,'Configured app needs a 32-byte signing key');const key=Buffer.from(signingKey),pairs=configuredCanonicalPairs(c),identity=configuredIdentity(c),paired=(a,b)=>pairs.some(p=>p.actorId===a&&p.chatId===b),folder=join(dirname(service.store.folder),'Queue');let queue,transport,client,pump,closed=false,closing;
+ const execute=fictionalCoreExecutor(service,{authorizeCard:event=>authorizeCardEvent(event,key),authorizeReminder:event=>authorizeReminderEvent(event,key),authorizeForm:event=>authorizeFormEvent(event,key),now});
+ try{
+  let create=false;try{await lstat(folder);}catch(error){if(error.code==='ENOENT')create=true;else throw error;}
+  queue=await FictionalFeishuQueue.open({folder,create,fixtureOnly:true,monthlyApiBudget:c.monthlyApiBudget,now,notificationReady:fictionalNotificationReady(service,now),notificationPolicy:()=>service.store.snapshot().morningPolicy,
+   execute:(event,conversationId)=>{check(paired(event.actorId,event.chatId),'Retained request is outside configured app pairs');return execute(event,conversationId);},push:envelope=>sendConfiguredAppReply(client,envelope,{signingKey:key,now:new Date(now()),getProgress:()=>queue.deliveryProgress(envelope.id),saveProgress:progress=>queue.recordDeliveryProgress(envelope.id,progress)})});
+  const state=queue.inspect();check(state.events.every(row=>paired(row.event.actorId,row.event.chatId))&&state.notifications.every(row=>paired(row.target.actorId,row.target.chatId)),'Retained app queue contains another sender/chat');
+  await retainFictionalSdkBinding(folder,{fixtureOnly:true,format:c.pairingReceipt?4:3,pairs,signingKeySha256:createHash('sha256').update(key).digest('hex'),platformIdentitySha256:identity});validatePlatformDeliveryState(state,identity,{fragmented:true});
+  transport=createConfiguredAppTransport(c,appSecret,queue);client=createConfiguredAppClient(c,appSecret,transport.httpInstance);
+  const actors=Object.fromEntries(pairs.map(pair=>[pair.actorId,{client:'phone'}])),{dispatcher}=createFictionalSdkDispatcher({queue,actors,signingKey:key,now,authorizeSource:paired,ignoreMessage:data=>isConsumedPairingMessage(data,c),normalizeData:data=>{check(!JSON.stringify(data).includes(appSecret),'App credential cannot enter a retained event');return normalizeConfiguredEvent(data,c);},schedule:fn=>schedule(()=>{if(!closed)fn();})});
+  await transport.connect(dispatcher);pump=startFictionalNotificationPump({service,queue,target:pairs[0],intervalMs:pollMs});await pump.ready.catch(()=>{});
+  return{fixtureOnly:true,queue,status:()=>({...transport.status(),pending:queue.inspect().events.filter(row=>row.status!=='delivered').length,lastWorkerFailure:pump.lastFailure}),tick:()=>pump.tick(),close(){return closing??=(async()=>{closed=true;transport.close();await pump.close();await queue.close();closeConfiguredAppClient(client);key.fill(0);})();}};
+ }catch(error){closed=true;transport?.close();await pump?.close();await queue?.close();closeConfiguredAppClient(client);key.fill(0);throw error;}
+}
