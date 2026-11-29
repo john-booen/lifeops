@@ -1227,6 +1227,12 @@ describe("unified agent loop", () => {
     const result=await new AgentLoop(host).run(input({message:"告诉我今天还有几项和最重点两件，再新建虚构仍须新增。"}));expect((await store.readTaskDb()).tasks.some(t=>t.title==="虚构仍须新增")).toBe(true);expect(result.receipts).toHaveLength(1);
   });
 
+  it.each(["valid","missing-title","forged-write"])("bounds a verbose priority read without dispatching a write or losing its checked facts (%s)",async mode=>{
+    const date=formatDate(now);await store.createTask({title:"虚构重点一",date,quadrant:"important-urgent"});await store.createTask({title:"虚构重点二",date,quadrant:"important-not-urgent"});const long="今天还有2项，虚构重点一、虚构重点二。"+"额外状态分析。".repeat(40);
+    responses.push(reply("",[tool("list_tasks",{date,answerMode:"continue",order:"priority",limit:2,directReply:false})]),reply(long),mode==="forged-write"?reply("今天还有2项，虚构重点一、虚构重点二。",[tool("create_task",{title:"虚构不得派发"})]):reply(mode==="missing-title"?"今天还有2项，只先做虚构重点一。":"今天还有2项，先做虚构重点一、虚构重点二。"));
+    const before=await store.readPath(store.taskDbPath()),result=await new AgentLoop(host).run(input({message:"提醒今天还剩几项和最要紧的两件。"}));expect(result.text).toBe(mode==="valid"?"今天还有2项，先做虚构重点一、虚构重点二。":long);expect(await store.readPath(store.taskDbPath())).toBe(before);expect(result.receipts).toEqual([]);expect(toolChoices.at(-1)).toBe("none");
+  });
+
   it.each(["text", "voice"] as const)("reads the three status domains without a model for an overall status request (%s)", async source => {
     await store.createTask({ title: "虚构近期计划", date: formatDate(now) });
     await store.createTask({ title: "虚构较早计划", date: addDays(formatDate(now), -8) });
