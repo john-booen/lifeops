@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile,mkdir,readdir,lstat,realpath,unlink} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {resolve,join,dirname,relative,isAbsolute} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {verifyRuntime} from './shared-service/verify-runtime.mjs';
+import {serviceUnit} from './shared-service/systemd.mjs';
+
+const repo=resolve(dirname(fileURLToPath(import.meta.url)),'..'),sha=b=>createHash('sha256').update(b).digest('hex');
+assert(process.argv.length===5&&process.argv[2]==='--fictional'&&process.argv[3]==='--out'&&isAbsolute(process.argv[4]),'Use --fictional --out /absolute/new-directory');
+const output=resolve(process.argv[4]);assert(!output.startsWith(repo+'/shared/')&&!output.startsWith(repo+'/scripts/'));
+assert(['linux','darwin'].includes(process.platform)&&['x64','arm64'].includes(process.arch));
+execFileSync(process.execPath,[join(repo,'scripts/verify-shared-source.mjs')],{stdio:'pipe'});
+const source=JSON.parse(await readFile(join(repo,'shared/service/SOURCE-ORIGIN.json'))),coreRoot=join(repo,'scripts/eval/shared-native-runtime/core'),core=JSON.parse(await readFile(join(coreRoot,'manifest.json')));
+assert.equal(source.sourceSnapshot,'aa1cd33ca6859a97408110645c2ee02615e7fc5e');assert.equal(core.coreCommit,'c8e824fc3a2d38b0a5e7b8767062615111f0d8ff');assert.equal(core.sha256,'2b4544d68ddd9577af158d2e8944cf53a09c98e0a6381628cfaf85e9f0d74f17');
+const coreFiles=await readdir(coreRoot);assert.equal(coreFiles.length,7);
+const provenance=JSON.parse(await readFile(join(repo,'scripts/eval/shared-native-runtime/PROVENANCE.json')));assert.equal(provenance.coreSource,core.coreCommit);
+for(const file of coreFiles){const pinned=provenance.files.find(r=>r.path==='core/'+file);assert(pinned);assert.equal(sha(await readFile(join(coreRoot,file))),pinned.sha256);}
+// Preflight everything above before creating the new destination. Existing directories are refused.
+await mkdir(output,{mode:0o700});
+const copied=[];
+async function put(path,bytes,{sourcePath,sourceSha256}={}){const file=join(output,path);await mkdir(dirname(file),{recursive:true});await writeFile(file,bytes,{flag:'wx',mode:0o644});if(sourcePath)copied.push({path,source:sourcePath,sha256:sourceSha256});}
+for(const row of source.sourceFiles){const prefix='shared/service/',name=row.path.slice(prefix.length);assert(row.path.startsWith(prefix)&&!name.startsWith('/')&&!name.split('/').includes('..'));if(name.startsWith('fixtures/')||/\.(test|integration)\.mjs$/u.test(name))continue;const bytes=await readFile(join(repo,row.path));assert.equal(sha(bytes),row.publicSha256??row.sha256);assert(!row.publicSha256,'Production source must not use a test transport override');await put('prototypes/shared-lifeops/'+name,bytes,{sourcePath:row.path,sourceSha256:row.sha256});}
+for(const name of coreFiles)await put('core/'+name,await readFile(join(coreRoot,name)),{sourcePath:'scripts/eval/shared-native-runtime/core/'+name,sourceSha256:sha(await readFile(join(coreRoot,name)))});
+await put('LICENSE',await readFile(join(repo,'LICENSE')));await put('licenses/yaml-LICENSE',await readFile(join(repo,'shared/service/licenses/yaml-LICENSE')));
+for(const part of ['core-runtime','feishu-sdk'])execFileSync('npm',['ci','--prefix',join(output,'prototypes/shared-lifeops',part),'--ignore-scripts','--no-audit','--no-fund','--userconfig=/dev/null','--registry=https://registry.npmjs.org'],{stdio:'pipe',timeout:180000});
+// Flatten only dependency links whose targets are inside this new runtime.
+async function flatten(folder){for(const name of await readdir(folder)){const file=join(folder,name),s=await lstat(file);if(s.isSymbolicLink()){const target=await realpath(file);assert(target.startsWith(output+'/'),'Dependency link escapes runtime');const targetStat=await lstat(target);assert(targetStat.isFile());const bytes=await readFile(target);await unlink(file);await writeFile(file,bytes,{flag:'wx',mode:targetStat.mode&0o777});}else if(s.isDirectory())await flatten(file);}}
+await flatten(output);
+for(const row of copied)assert.equal(sha(await readFile(join(output,row.path))),row.sha256,'Dependency install changed source bytes');
+const dep=async(path)=>(JSON.parse(await readFile(join(output,'prototypes/shared-lifeops',path,'package.json')))).version;
+const dependencies={yaml:await dep('core-runtime/node_modules/yaml'),esbuild:await dep('core-runtime/node_modules/esbuild'),feishuSdk:await dep('feishu-sdk/node_modules/@larksuiteoapi/node-sdk')};assert.deepEqual(dependencies,{yaml:'2.9.1',esbuild:'0.28.1',feishuSdk:'1.77.0'});
+await put('verify-runtime.mjs',await readFile(join(repo,'scripts/shared-service/verify-runtime.mjs')));
+await put('lifeops.service.example',serviceUnit({node:'/usr/bin/node',code:'/opt/lifeops',data:'/var/lib/lifeops',user:'lifeops'}));
+await put('README.md',`# LifeOps shared service distribution\n\nFictional data only. Built for ${process.platform}/${process.arch} with Node ${process.version}. Core source ${core.coreCommit}; shared source ${source.sourceSnapshot}. No personal records, login settings or decryption identities are included.\n\nRun \`node verify-runtime.mjs\` before use. In a new private data parent, run:\n\n\`node /ABS/RUNTIME/prototypes/shared-lifeops/server.mjs --fictional --core-bundle /ABS/RUNTIME/core --data-dir /ABS/PRIVATE/Core --owner-vault /ABS/NEW_OWNER --port 18777\`\n\nOn normal restart omit owner-vault. Enrollment credentials remain in the private owner directory. Existing fictional data can be used only by its exact core/protocol; do not point this entry at an ordinary vault.\n\nThe complete packaged UI includes task draft recovery. Unsubmitted browser originals stay on that browser; download its local backup before moving devices. Server backups and local browser originals are separate.\n\n\`lifeops.service.example\` is a template, not an installed service. Use a dedicated unprivileged user, immutable code and private writable data; verify the absolute Node path. Provision the owner first as that user. Private model/Feishu/backup/TLS settings remain under the private data directory. For remote access keep the original private HTTPS and device-authentication guards. Purchasing or configuring real providers requires the corresponding owner decision.\n\nRestore with the original \`prototypes/shared-lifeops/backup-cli.mjs\` and the included core. Use a new directory, independently read back, then provision a fresh owner; do not copy old device credentials. Encrypted backup additionally needs the owner's verified age tool configuration; the service only holds the public recipient, never the decryption identity. No real accounts or cloud service have been set up by this package.\n`);
+const files=[];async function collect(folder){for(const name of(await readdir(folder)).sort()){const path=join(folder,name),s=await lstat(path);assert(!s.isSymbolicLink());if(s.isDirectory())await collect(path);else{assert(s.isFile()&&s.nlink===1);const bytes=await readFile(path);files.push({path:relative(output,path),bytes:bytes.length,sha256:sha(bytes)});}}}await collect(output);
+const manifest={format:'lifeops-fictional-service-distribution-v1',fixtureOnly:true,platform:process.platform,arch:process.arch,nodeVersion:process.version,repositoryCommit:execFileSync('git',['-C',repo,'rev-parse','HEAD'],{encoding:'utf8'}).trim(),serviceSource:source.sourceSnapshot,coreSource:core.coreCommit,coreSha256:core.sha256,sourceManifestSha256:sha(await readFile(join(repo,'shared/service/SOURCE-ORIGIN.json'))),sourceFiles:copied,dependencies,files:files.sort((a,b)=>a.path.localeCompare(b.path)),newCoreBuilds:0,personalRecordsIncluded:false,credentialsIncluded:false};
+await writeFile(join(output,'DISTRIBUTION.json'),JSON.stringify(manifest,null,2)+'\n',{flag:'wx'});await verifyRuntime(output);
+console.log(JSON.stringify({fixtureOnly:true,output,platform:process.platform,arch:process.arch,files:files.length,productionSourceFiles:copied.length,dependencies,newCoreBuilds:0,verified:true}));

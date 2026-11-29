@@ -1,0 +1,60 @@
+name: Shared service Linux distribution
+on:
+  push:
+    branches: [dev]
+    paths:
+      - scripts/package-shared-service.mjs
+      - scripts/shared-service/**
+      - scripts/eval/shared-distribution*.mjs
+      - .github/workflows/shared-distribution.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: shared-distribution-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  linux-x64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 25.9.0
+      - name: Targeted package guards
+        run: node --test scripts/shared-service/distribution.test.mjs
+      - name: Build complete native Linux package
+        env:
+          DIST: ${{ runner.temp }}/lifeops-shared-runtime
+          EVIDENCE: ${{ runner.temp }}/lifeops-distribution-evidence
+        run: |
+          set -euo pipefail
+          mkdir -p "$EVIDENCE"
+          node scripts/package-shared-service.mjs --fictional --out "$DIST" > "$EVIDENCE/package-result.json"
+          cp "$DIST/DISTRIBUTION.json" "$EVIDENCE/DISTRIBUTION.json"
+          tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -czf "$EVIDENCE/lifeops-shared-linux-x64.tar.gz" -C "$DIST" .
+          sha256sum "$EVIDENCE/lifeops-shared-linux-x64.tar.gz" > "$EVIDENCE/SHA256SUMS.txt"
+      - name: Actual packaged CLI and independent restore
+        env:
+          DIST: ${{ runner.temp }}/lifeops-shared-runtime
+          EVIDENCE: ${{ runner.temp }}/lifeops-distribution-evidence
+        run: node scripts/eval/shared-distribution-smoke.mjs --fictional "$DIST" "$EVIDENCE/cli-smoke.json"
+      - name: Actual systemd install, kill and restore
+        env:
+          DIST: ${{ runner.temp }}/lifeops-shared-runtime
+          EVIDENCE: ${{ runner.temp }}/lifeops-distribution-evidence
+        run: |
+          set -euo pipefail
+          node_bin="$(command -v node)"
+          manifest_sha="$(sha256sum "$DIST/DISTRIBUTION.json" | cut -d' ' -f1)"
+          sudo env LIFEOPS_DIST_EXPECTED_MANIFEST_SHA="$manifest_sha" "$node_bin" scripts/eval/shared-distribution-systemd.mjs --fictional "$EVIDENCE/systemd.json" "$DIST"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shared-service-linux-x64
+          path: ${{ runner.temp }}/lifeops-distribution-evidence
+          retention-days: 14
+          if-no-files-found: error
