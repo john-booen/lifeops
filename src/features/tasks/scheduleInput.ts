@@ -13,7 +13,7 @@ function clock(value:unknown):string {
   return `${hour[1].padStart(2,'0')}:${hour[2]==='半'?'30':(hour[3]??'0').padStart(2,'0')}`;
 }
 /** One parser for chat, form and frozen creation cards; plan and hard due stay independent. */
-export function taskScheduleInput(input:Record<string,unknown>,options:{baseDate?:string;reminderClock?:string}={}):Fields {
+export function taskScheduleInput(input:Record<string,unknown>,options:{baseDate?:string;reminderClock?:string;bindReminderPoint?:boolean}={}):Fields {
   const row=newTaskScheduleInput(input),result:Fields={date:'',time:''};
   for(const key of ['date','endDate'] as const){
     if(row[key]===undefined)continue;if(typeof row[key]!=='string')throw Error('计划日期须为文字，没有保存任务。');
@@ -25,6 +25,7 @@ export function taskScheduleInput(input:Record<string,unknown>,options:{baseDate
   for(const key of ['startTime','endTime'] as const){if(row[key]===undefined)continue;if(typeof row[key]!=='string')throw Error('计划时刻须为文字，没有保存任务。');result[key]=row[key].trim();}
   if(row.estimateMin!==undefined){if(typeof row.estimateMin!=='number')throw Error('估计时长须为分钟数。');result.estimateMin=row.estimateMin;}
   if(!result.time&&result.endTime&&!result.startTime&&!result.endDate&&row.estimateMin===undefined&&(row.time===undefined||row.time==='')&&options.reminderClock===result.endTime){result.time=result.endTime;delete result.endTime;}
+  if(options.bindReminderPoint&&options.reminderClock){result.time=options.reminderClock;result.scheduleMode='fixed';delete result.startTime;delete result.endTime;delete result.endDate;}
   Object.assign(result,taskDeadlineInput(row,undefined,options.baseDate));
   validateTaskSchedule({...result,date:result.date??'',time:result.time??'',endDate:result.endDate??''});return result;
 }
