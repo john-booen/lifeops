@@ -80,7 +80,7 @@ export function taskPlanDraft(args: Record<string, unknown>,userMessage=''): Arr
     if(Array.isArray(args.tasks)&&args.tasks.length===1)task.title=explicitScheduledTaskTitle(task.title,userMessage,true);
     if(Array.isArray(args.tasks)&&args.tasks.length===1){
       const reminderClock=explicitReminderClock(stripTaskWaitSuffix(userMessage));
-      if(reminderClock){const schedule=taskScheduleInput(task,{reminderClock});task.time=schedule.time;if(schedule.endTime===undefined)delete task.endTime;}
+      if(reminderClock){const schedule=taskScheduleInput(task,{reminderClock,bindReminderPoint:true});for(const key of [...TASK_PLAN_FIELDS,'estimateMin'] as const)delete task[key];Object.assign(task,schedule);}
     }
     if (task.date) {
       const date = normalizeJournalDate(task.date);

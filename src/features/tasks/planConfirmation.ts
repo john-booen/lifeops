@@ -39,7 +39,7 @@ export async function bindTaskPlanConfirmation(store: StoreHost, batch: ToolCall
     for (const call of frozen) {
       if(call.name==='create_task'){
         if(typeof call.arguments.title!=='string'||!call.arguments.title.trim())throw Error('新任务缺少具体标题，尚未保存。');
-        const schedule=taskScheduleInput(call.arguments,{baseDate,reminderClock:explicitReminderClock(stripTaskWaitSuffix(userMessage))});
+        const schedule=taskScheduleInput(call.arguments,{baseDate,reminderClock:explicitReminderClock(stripTaskWaitSuffix(userMessage)),bindReminderPoint:true});
         const other=Object.fromEntries(Object.entries(call.arguments).filter(([key])=>!['date','time','endDate','startTime','endTime','scheduleMode','dueDate','dueTime','estimateMin'].includes(key)));
         call.arguments={...other,...schedule};
         const task=buildTaskFromInput({title:call.arguments.title as string,...call.arguments},instant);
