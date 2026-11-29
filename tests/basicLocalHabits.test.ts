@@ -11,7 +11,7 @@ import type { StoreHost } from "../src/store/settingsSlice";
 import type { HabitDefinition, HabitInput, LifeOpsTask, LifeOpsTaskQuadrant } from "../src/types";
 
 vi.mock("obsidian", () => ({
-  App: class {}, Notice: class {}, TFile: class {}, TFolder: class {}, ItemView: class {}, WorkspaceLeaf: class {},
+  App: class {}, Notice: class {}, TFile: class {}, TFolder: class {}, ItemView: class {}, WorkspaceLeaf: class {}, Modal: class {},
   setIcon: vi.fn(), normalizePath: (path: string) => path.replace(/\\/g, "/").replace(/\/{2,}/g, "/")
 }));
 const { LifeOpsStore } = await import("../src/store");
