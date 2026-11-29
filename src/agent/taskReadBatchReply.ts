@@ -11,12 +11,12 @@ export function priorityReadContinuationReply(messages:readonly ChatMessage[],ca
  if(calls.length!==1||calls[0].name!=='list_tasks')return;
  const result=results.find(row=>row.callId===calls[0].id);if(!result?.success||result.receipt||result.actions.length)return;
  try{
-  const facts=JSON.parse(result.output);if(facts.order!=='priority'||facts.projection==='counts'||facts.status!=='active'||facts.query||facts.dueStatus||!Array.isArray(facts.tasks))return;
+  const facts=JSON.parse(result.output);if(facts.order!=='priority'||facts.projection==='counts'||facts.status!=='active'||facts.query||facts.dueStatus||facts.offset||!Array.isArray(facts.tasks))return;
   const outputs=new Map(messages.filter(m=>m.role==='tool').map(m=>[m.tool_call_id,m.content]));
   for(const message of messages)for(const call of message.tool_calls??[]){
    if(call.function.name!=='list_tasks'||!outputs.has(call.id))continue;
    const args=JSON.parse(call.function.arguments),count=JSON.parse(outputs.get(call.id)!);
-   if(args.answerMode!=='counts'||args.order!=='priority'||!Number.isSafeInteger(args.limit)||args.limit<1||args.limit>30
+   if(args.answerMode!=='counts'||args.order!=='priority'||args.offset||!Number.isSafeInteger(args.limit)||args.limit<1||args.limit>30
     ||count.projection!=='counts'||count.date!==facts.date||count.status!=='active'||count.query||count.dueStatus||count.scope!==facts.scope||facts.tasks.length<Math.min(args.limit,facts.count))continue;
    return formatTaskListReply(JSON.stringify({...facts,tasks:facts.tasks.slice(0,args.limit)}),today);
   }

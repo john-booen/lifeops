@@ -15,6 +15,7 @@ import { asksForTodayCapacity, formatTodayCapacity, planCapacityEvidence } from 
 import { completedTasksReply } from "../features/stats/completedTasksReply";
 import {taskSummaryReply} from '../features/stats/taskSummaryReply';
 import {taskReadBatchReply,priorityReadContinuationReply} from './taskReadBatchReply';
+import {priorityReadCompression,acceptPriorityReadCompression} from './priorityReadCompression';
 import { bindTaskMoveDate } from "./taskMoveDate";
 import { weekendClarification } from "../features/tasks/weekendClarification";
 import { phoneInboxCall, phoneInboxRequest, phoneInboxToolDefinitions } from "../features/phoneInbox/agent";
@@ -499,6 +500,11 @@ export class AgentLoop {
           }
           if (taskListAnswer && !state.receipts.size && !state.confirmations.size) {
             state.text = taskListAnswer; input.onText?.(state.text);
+          }
+          if(input.source==='text'&&!input.voiceBackground&&!state.receipts.size&&!state.confirmations.size&&!state.requestedTaskConfirmation
+            &&state.toolCalls.length&&state.toolCalls.every(call=>call.ok&&call.name==='list_tasks')){
+            const plan=priorityReadCompression(messages,input.message,state.text);
+            if(plan)try{const compact=await this.callModel(input,state,'main',plan.messages,[],true,false,undefined,{reasoning:'disabled',finite:true});assertPolicy();this.host.assertReadOnlyReplyCurrent?.();state.text=acceptPriorityReadCompression(plan,compact)??state.text;}catch{assertProviderActive(input.signal);assertPolicy();}
           }
           if (!final && !state.receipts.size && !state.spokenWrites.size && !state.confirmations.size && state.text.trim()) input.onVoiceText?.(state.text);
           break;
