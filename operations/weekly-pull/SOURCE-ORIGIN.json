@@ -1,0 +1,57 @@
+{
+  "format": "lifeops-weekly-source-v1",
+  "originalPrivateCommit": "e0b88deb6e5022aae6af9b9a22cd709a160092bc",
+  "privateHistoryImported": false,
+  "businessAssertionsPreserved": true,
+  "files": [
+    {
+      "path": "operations/weekly-pull/weekly.mjs",
+      "originalSha256": "96a0a31437d71cfdc323face80bfd14f13500ab2cbb22339009dfab175cf041f",
+      "publicSha256": "dcdf470dd201cf4ac16aff1a204d7318463a8f72098f3460967adc9028e122fb",
+      "change": "repository service imports and complete-kit CLI preflight; original business logic and assertions retained"
+    },
+    {
+      "path": "operations/weekly-pull/source-receipts.mjs",
+      "originalSha256": "e3e06f1e6aad88ec20a89efee576394d90896e455adcb054ce9c7a80724e360f",
+      "publicSha256": "3175ef7acbc2a484c67aa378738193b14c3e76709a589a218c084502c050585c",
+      "change": "repository service imports and complete-kit CLI preflight; original business logic and assertions retained"
+    },
+    {
+      "path": "operations/weekly-pull/ssh.mjs",
+      "originalSha256": "ad628552b10e67f01ede3572d154428c6e4ec7c4929a85b228214d5a360a7c3a",
+      "publicSha256": "ad628552b10e67f01ede3572d154428c6e4ec7c4929a85b228214d5a360a7c3a",
+      "change": "repository service import paths only"
+    },
+    {
+      "path": "operations/weekly-pull/weekly.test.mjs",
+      "originalSha256": "0120459f52526eefb2ba7f3cfcc326dcd10a624db8d3a084396ad64c0190a5b0",
+      "publicSha256": "c1f446fb45b17f02f048eb4ce5473668554e2885c742283900f7f8ce356fc2fb",
+      "change": "repository service import paths only"
+    },
+    {
+      "path": "operations/weekly-pull/external.test.mjs",
+      "originalSha256": "96a1342123d74631a33db64600999fa7e18d86ec249abdde02cc3c49b1805088",
+      "publicSha256": "eff449ef9a52abb3ab7322956f9b19e3b888683ccc40b22adf7dcfaf48fea82b",
+      "change": "repository service import paths only"
+    },
+    {
+      "path": "operations/weekly-pull/ssh-fixture-boot.mjs",
+      "originalSha256": "2eb19bb508c121aec41ecafa0af7da59ea1bd0e2442bcbf21b3cb5d7bfa8e995",
+      "publicSha256": "2eb19bb508c121aec41ecafa0af7da59ea1bd0e2442bcbf21b3cb5d7bfa8e995",
+      "change": "repository imports and explicit packaged core path only; all original assertions retained"
+    },
+    {
+      "path": "operations/weekly-pull/ssh-fixture-driver.mjs",
+      "originalSha256": "e2bdfcea35362787886a2973380552929913b33271764cd26a2238198830c555",
+      "publicSha256": "49fd7d8506c9fb30fcd1892c673e55201abc9b1419e11ac8a72c7299bb796f6f",
+      "change": "repository imports, explicit packaged core and current completed-week fixture date; original business assertions retained"
+    }
+  ],
+  "integrationHarness": {
+    "originalPrivatePath": "operations/weekly-pull/ssh-integration.mjs",
+    "publicPath": "scripts/eval/current-weekly-pull.mjs",
+    "change": "explicit separately verified native kits and tool paths; source/protocol/launchd/kill/restore assertions retained; temporary identities removed after failure as well as success",
+    "originalSha256": "ff5565c735a1d7f6c7bde7d5d00824a405e9f98c1a7b3a94329a6a8c5e4a4d31",
+    "publicSha256": "db002f23104f91e69e2d0fa7503e0b573d33bde042ec5142eada9854b75e82e3"
+  }
+}
