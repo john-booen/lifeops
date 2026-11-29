@@ -17,6 +17,10 @@ export async function nativeAsyncQuitProbe({getPage,close,root,result}){
    else throw Error('Native workspace quit event has no saving-promise API');
   });
  },path);
+ await page.evaluate(()=>{const button=document.createElement('button');button.id='lifeops-async-quit-gesture';button.type='button';button.textContent='全虚构退出保存诊断';button.style.cssText='position:fixed;top:24px;left:24px;z-index:2147483647';button.onclick=()=>{globalThis.__nativeAsyncQuitGesture=true;};document.body.append(button);});
+ await page.click('#lifeops-async-quit-gesture',{timeout:5000});
+ assert(await page.evaluate(()=>globalThis.__nativeAsyncQuitGesture===true));result.actualGestureBeforeQuit=true;
+ await page.evaluate(()=>document.getElementById('lifeops-async-quit-gesture').remove());
  try{
   await close();assert.equal(result.exits.length,1);assert(result.exits.every(e=>e.code===0&&e.signal===null));
  }finally{
