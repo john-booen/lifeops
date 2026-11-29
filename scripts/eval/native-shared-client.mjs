@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {openSync,closeSync} from 'node:fs';
-import {mkdtemp,mkdir,readFile,writeFile,readdir,rm,realpath} from 'node:fs/promises';
+import {mkdtemp,mkdir,readFile,writeFile,readdir,rm,realpath,stat} from 'node:fs/promises';
 import {createHash,randomBytes} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {join,dirname} from 'node:path';
@@ -48,6 +48,8 @@ async function launch(host){
  await page.evaluate(()=>app.plugins.getPlugin('lifeops-assistant').activateView(true));
 }
 async function frame(host,{connect=false,code,held=false}={}){
+ const trustSettings=host.page.locator('.modal-container').filter({hasText:'Restricted mode'});
+ if(await trustSettings.count())await trustSettings.locator('.modal-close-button').click();
  if(connect){await host.page.getByPlaceholder('本机或私网 HTTPS 虚构服务地址').fill(service.origin);await host.page.getByRole('button',{name:'连接虚构服务',exact:true}).click();}
  const found=await until(()=>host.page.frames().find(f=>f.url().startsWith(service.origin+'/?client=')),host.name+' shared iframe');
  await found.waitForSelector('#access-status');
@@ -85,7 +87,7 @@ try{
  const backup=await until(async()=>{const dir=join(vaultA,'LifeOps虚构工作副本备份'),names=await readdir(dir);return names.find(n=>n.endsWith('.json'))?join(dir,names.find(n=>n.endsWith('.json'))):null;},'native working backup exported');
  await a.page.evaluate(()=>app.commands.executeCommandById('lifeops-assistant:restore-fictional-working-copy'));
  const modal=a.page.locator('.modal-container .modal').last(),inputs=modal.locator('input[type=text]'),restored=join(root,'Fictional-Restored');await inputs.nth(0).fill(backup);await inputs.nth(1).fill(restored);await modal.getByRole('button',{name:'预览备份',exact:true}).click();await modal.getByRole('button',{name:'恢复到这个新目录',exact:true}).click();await modal.getByText(/已恢复到/).waitFor();assert.equal(await readFile(join(restored,'共享笔记/离线纸鹤.md'),'utf8'),draft);checked('actual-native-backup-preview-and-restore-into-new-existing-plugin-vault');await a.page.screenshot({path:join(root,'shared-restored.png'),fullPage:true});
- const killedPid=a.proc.pid;a.proc.kill('SIGKILL');const killed=await a.exit;assert.equal(killed.signal,'SIGKILL');result.strongExits.push({host:a.name,...killed});await wait(600);await launch(a);await frame(a);const after=JSON.parse(await readFile(queuePath,'utf8'));assert.equal(after.pending.find(r=>r.command.path==='离线纸鹤.md').command.id,originalId);checked('actual-native-main-sigkill-reopen-keeps-original-pending-id');
+ const nativeUserData=await a.page.evaluate(()=>globalThis.electron.remote.app.getPath('userData'));const settingFile=join(nativeUserData,'lifeops-shared-client',createHash('sha256').update(vaultA).digest('hex')+'.json');assert.equal((await stat(settingFile)).mode&0o777,0o600);checked('native-device-settings-are-durable-outside-the-vault');const killedPid=a.proc.pid;a.proc.kill('SIGKILL');const killed=await a.exit;assert.equal(killed.signal,'SIGKILL');result.strongExits.push({host:a.name,...killed});await wait(600);await launch(a);await frame(a);const after=JSON.parse(await readFile(queuePath,'utf8'));assert.equal(after.pending.find(r=>r.command.path==='离线纸鹤.md').command.id,originalId);checked('actual-native-main-sigkill-reopen-keeps-original-pending-id');
  service=await startFictionalServer({...serviceOptions,port:Number(port)});await until(()=>service.store.snapshot().notes?.some(n=>n.path==='离线纸鹤.md'),'original pending acknowledged after service restart',45000);assert.equal(service.store.snapshot().notes.find(n=>n.path==='离线纸鹤.md').version,1);checked('native-offline-original-delivered-once-after-restart');
  const c=await createHost('restored',restored),freshGrant=await service.access.createLocalOwnerGrant({client:'mac-a',label:'虚构恢复新接入'});await frame(c,{connect:true,code:freshGrant.code,held:true});await c.frame.locator('#recovery-open').click();await c.frame.locator('#recovery-originals').filter({hasText:'虚构原生离线原话'}).waitFor();await c.frame.locator('#recovery-confirm').click();await c.frame.locator('#connection').filter({hasText:'已连接'}).waitFor();
  const restoredQueue=join(restored,'.obsidian/plugins/lifeops-shared-fictional-lab/file-sync/State.json');await until(async()=>{const s=JSON.parse(await readFile(restoredQueue,'utf8'));return s.restoreReview?.status==='accepted'&&!s.pending.length&&s.receipts.some(r=>r.command.id===originalId);},'restored original reviewed receipt');assert.equal(service.store.snapshot().notes.find(n=>n.path==='离线纸鹤.md').version,1);checked('native-restored-copy-enrolls-new-device-and-reviews-before-original-replay');
