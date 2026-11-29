@@ -140,3 +140,6 @@ it('repairs a prose-only promise into a real complete card without giving the dr
 it('keeps a conceptual question about confirmation cards read-only rather than inventing a tool call',async()=>{
  let n=0;request.mockImplementation(async()=>{n++;const json={choices:[{index:0,finish_reason:'stop',message:{role:'assistant',content:'确认卡用于核对待执行的任务安排。',tool_calls:[]}}]};return{status:200,json,text:JSON.stringify(json)};});const before=await facts(),r=await run('确认卡是什么？只解释功能。');expect(n).toBe(2);expect(r.actions).toEqual([]);expect(await facts()).toEqual(before);expect(r.reply).toContain('确认卡用于核对');
 });
+it.each([{input:'明天下午3点提醒我给虚构青色样本贴标签，等我确认后再保存。',reminder:true},{input:'明天下午3点前做完给虚构青色样本贴标签，等我确认后再保存。',reminder:false}])('keeps a pure plan reminder clock distinct from an explicit finish target: $reminder',async({input,reminder})=>{
+ const before=await facts();calls=[tool('propose_task_plan',{tasks:[{title:'给虚构青色样本贴标签',date:'明天',endTime:'15:00'}]})];const r=await run(input);expect(r.actions).toHaveLength(1);expect(await facts()).toEqual(before);expect(r.actions[0].content.includes('希望 15:00 前完成')).toBe(!reminder);await plugin.executeAgentAction(r.actions[0]);const row=(await store.readTaskDb()).tasks[0];expect(row.time).toBe(reminder?'15:00':'');expect(row.endTime??'').toBe(reminder?'':'15:00');expect(row.dueDate??'').toBe('');
+});

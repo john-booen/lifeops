@@ -6,7 +6,9 @@ import type { ProjectJobArguments } from "./projectJobRepository";
 import type { StoreHost } from "./store/settingsSlice";
 import { isTaskWindow } from "./taskSchedule";
 import type {AiToolCall} from './ai';
-import {explicitScheduledTaskTitle} from './taskReference';
+import {explicitScheduledTaskTitle,explicitReminderClock} from './taskReference';
+import {taskScheduleInput} from './features/tasks/scheduleInput';
+import {stripTaskWaitSuffix} from './features/tasks/creationPolicy';
 
 export function taskPlanCompletionCalls(args:Record<string,unknown>,id:string):AiToolCall[]{
   if(args.completeTasks===undefined)return[];
@@ -76,6 +78,10 @@ export function taskPlanDraft(args: Record<string, unknown>,userMessage=''): Arr
     if (typeof item.title !== 'string' || !item.title.trim()) throw Error('每项安排须有具体任务名称。');
     const task = structuredClone(item) as Partial<ProjectJobArguments> & {title:string};
     if(Array.isArray(args.tasks)&&args.tasks.length===1)task.title=explicitScheduledTaskTitle(task.title,userMessage,true);
+    if(Array.isArray(args.tasks)&&args.tasks.length===1){
+      const reminderClock=explicitReminderClock(stripTaskWaitSuffix(userMessage));
+      if(reminderClock){const schedule=taskScheduleInput(task,{reminderClock});task.time=schedule.time;if(schedule.endTime===undefined)delete task.endTime;}
+    }
     if (task.date) {
       const date = normalizeJournalDate(task.date);
       if (!date) throw Error("草案包含无法识别的日期，请先核对。");
