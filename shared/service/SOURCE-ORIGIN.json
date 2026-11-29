@@ -1,7 +1,7 @@
 {
   "format": "lifeops-shared-source-export-v1",
   "fixtureOnly": true,
-  "sourceSnapshot": "40753fe2e0e9cf61fc72e67720a15c379e710dbc",
+  "sourceSnapshot": "aa1cd33ca6859a97408110645c2ee02615e7fc5e",
   "coreSourceSnapshot": "source/shared-core-c8e824f",
   "mappedSourceRoot": "shared/service",
   "productionSourceBytesUnchanged": true,
@@ -1833,8 +1833,8 @@
     {
       "source": "prototypes/shared-lifeops/task-editor-ui.mjs",
       "path": "shared/service/task-editor-ui.mjs",
-      "bytes": 10463,
-      "sha256": "30ef8a4b53e39b004de10ceaf426cf738df89fe8b4807d245ba029cc1053213e"
+      "bytes": 10469,
+      "sha256": "567b91a1ac628a854e6b27ab218b1861d804c1ce3156a23772cffe56a53a3866"
     },
     {
       "source": "prototypes/shared-lifeops/task-editor.mjs",
@@ -1976,8 +1976,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 4975,
-      "sha256": "5963036e36d13472e56b06bbb249cf24a1a282566e941855a972cf2d18406e70"
+      "bytes": 5123,
+      "sha256": "35225d176bbccea566383adddeca78ebc34bfb13bff56119db59a246a60859b9"
     },
     {
       "path": "access-activity.mjs",
@@ -3691,8 +3691,8 @@
     },
     {
       "path": "task-editor-ui.mjs",
-      "bytes": 10463,
-      "sha256": "30ef8a4b53e39b004de10ceaf426cf738df89fe8b4807d245ba029cc1053213e"
+      "bytes": 10469,
+      "sha256": "567b91a1ac628a854e6b27ab218b1861d804c1ce3156a23772cffe56a53a3866"
     },
     {
       "path": "task-editor.mjs",
@@ -3721,5 +3721,5 @@
     }
   ],
   "priorSourceSnapshot": "c5d469949a5d12f2b4cad2fb095a6cfa43a6b0e2",
-  "changeScope": "R45: unfinished task forms, local backup/recovery and frontend atomic queue handoff; original core unchanged"
+  "changeScope": "R45: unfinished task forms, local backup/recovery and frontend atomic queue handoff; original core unchanged; current record Edit starts from current version while preserving older draft originals"
 }

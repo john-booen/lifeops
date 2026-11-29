@@ -57,9 +57,9 @@ All `*.test.mjs` files can be run with Node's test runner and bounded concurrenc
 
 Historical 0.5.133/135/137 code fixtures are readable text modules. `PINNED.json` retains their original gzip audit hashes and pins every extracted file. The fixture loader verifies the original core/migration/form fingerprints before materializing a new temporary bundle; migration/Undo assertions remain unchanged.
 
-Unsubmitted task creation/edit forms now retain the original context, edited fields, period and independent hard deadline across reload, offline use and local backup/restore. Explicit submission atomically transfers the exact draft to its stable queue ID; conflicting tabs retain both originals. The original target/version is not silently rebound.
+Unsubmitted task creation/edit forms now retain the original context, edited fields, period and independent hard deadline across reload, offline use and local backup/restore. Explicit submission atomically transfers the exact draft to its stable queue ID; conflicting tabs retain both originals. The original target/version is not silently rebound. Opening Edit on the current record starts from that current version when only stale drafts remain; those original drafts stay available separately.
 
-`SOURCE-ORIGIN.json` records the R45 source export (`40753fe`, following R43) and the mapping to this directory. Production module bytes are preserved. Internal planning notes, personal records, private Git history and binary fixture containers are not imported. Public documentation and fixture-loading transport are recorded separately from the original private-package acceptance.
+`SOURCE-ORIGIN.json` records the R45 source export (`aa1cd33`, following R43) and the mapping to this directory. Production module bytes are preserved. Internal planning notes, personal records, private Git history and binary fixture containers are not imported. Public documentation and fixture-loading transport are recorded separately from the original private-package acceptance.
 
 ## License
 
