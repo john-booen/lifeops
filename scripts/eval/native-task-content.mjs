@@ -52,12 +52,24 @@ async function launch(profilePath = profile, vaultPath = vault) {
     } catch (error) { if (i === 149) throw error; await setTimeout(200); }
   }
   page.setDefaultTimeout(30_000);
+  page.on('pageerror',error=>{const rows=result.rendererErrors??=[];if(rows.length<60)rows.push({kind:'pageerror',message:error.message.slice(0,2500),phase:result.nativeClosePhase});});
+  page.on('console',message=>{if(message.type()==='error'){const rows=result.rendererErrors??=[];if(rows.length<60)rows.push({kind:'console',message:message.text().slice(0,2500),phase:result.nativeClosePhase});}});
   await page.waitForFunction(v => typeof app !== "undefined" && app.vault?.adapter?.getBasePath?.() === v
     && (!!app.plugins?.getPlugin?.("lifeops-assistant")?.store || /信任仓库作者并启用插件|Trust author and enable plugins/.test(document.body.innerText)), vaultPath);
   const trust = page.getByText(/^(?:信任仓库作者并启用插件|Trust author and enable plugins)$/);
   if (await trust.count()) await trust.click();
   await page.waitForFunction(() => !!app.plugins?.getPlugin("lifeops-assistant")?.store && app.workspace.layoutReady
     && !app.plugins.getPlugin("lifeops-assistant").dataFoundationBootstrap);
+  await page.evaluate(()=>{
+    globalThis.__nativeQuitObservation=[];
+    app.workspace.on('quit',event=>{
+      const row={keys:Object.keys(event),promises:[],at:Date.now()};globalThis.__nativeQuitObservation.push(row);
+      for(const [index,promise]of(event.promises??[]).entries()){
+        const item={index,state:'pending',adapter:promise===app.vault.adapter.promise};row.promises.push(item);
+        Promise.resolve(promise).then(()=>{item.state='resolved';},error=>{item.state='rejected';item.error=String(error?.stack??error).slice(0,2000);});
+      }
+    });
+  });
 }
 async function closePhase(name,run,ms=35000){
   result.nativeClosePhase=name;
@@ -110,7 +122,11 @@ async function close() {
   const timer = new AbortController();
   try {
     result.nativeClosePhase='process-exit';
-    const exit = await Promise.race([exited, setTimeout(20_000, undefined, { signal: timer.signal }).then(() => { throw Error("Fixture did not close"); })]);
+    const exit = await Promise.race([exited, setTimeout(20_000, undefined, { signal: timer.signal }).then(async () => {
+      result.quitObservation=await closePhase('quit-observer',()=>page.evaluate(()=>({events:globalThis.__nativeQuitObservation,quitting:globalThis.electron.ipcRenderer.sendSync('is-quitting'),beforeUnload:typeof window.onbeforeunload,windows:globalThis.electron.remote.BrowserWindow.getAllWindows().map(w=>({id:w.id,title:w.getTitle(),visible:w.isVisible(),destroyed:w.isDestroyed()})),remotePid:globalThis.electron.remote.getGlobal('process').pid})),3000).catch(error=>({error:error.message}));
+      result.launchedPid=proc.pid;
+      throw Error("Fixture did not close: "+JSON.stringify(result.quitObservation));
+    })]);
     assert.equal(exit.code, 0); result.exits.push(exit);
   } finally { timer.abort(); }
 }
