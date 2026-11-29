@@ -7,8 +7,11 @@ It does not authorize a real installation, account, migration or writer switch.
 bootstrap, journals, inboxes, AI or reminder schedules. A credential-free sticky
 guard keeps a shared vault out of local processing even when device settings are
 lost or corrupt. Ordinary vaults keep the existing startup. Shared credentials use
-Obsidian's app-local vault storage (with the existing vault-scoped fallback on old
-supported versions), never normal synced plugin `data.json` or business exports.
+atomic device-only plugin settings under the native Electron profile, with
+file/directory flush and readback before acknowledgement. A matching old app-local
+record is adopted once. Environments without the native bridge retain the
+vault-scoped app-local adapter; native Macs do not rely on browser-cache survival.
+Credentials never enter normal synced plugin `data.json` or business exports.
 
 `mount.ts` registers the existing LifeOps view and commands. The connection screen
 and `controller.mjs` keep a failed or offline service in shared mode. The embedded

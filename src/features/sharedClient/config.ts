@@ -1,5 +1,6 @@
 import type { App } from "obsidian";
 import { fileRevision } from "../../operationIdentity";
+import { durableSharedClientStorage } from "./device-storage.mjs";
 
 export const SHARED_MODE_KEY = "lifeops.shared.client.local.v1";
 export const SHARED_MODE_GUARD = ".lifeops-shared-client-mode-v1";
@@ -10,7 +11,7 @@ export interface SharedConfig {
   requireHttps?: boolean;
   previousConnection?: { origin: string; deviceToken?: string };
 }
-export interface ConfigStorage { load(): unknown; save(value: SharedConfig): Promise<void> }
+export interface ConfigStorage { load(): unknown | Promise<unknown>; save(value: SharedConfig): Promise<void> }
 export type SharedMode = { kind: "local" } | {
   kind: "shared"; client?: SharedConfig["client"]; config?: SharedConfig;
   storage?: ConfigStorage; error?: string; requireHttps?: boolean; instanceId?: string;
@@ -29,6 +30,14 @@ function localStorageFor(app: App): ConfigStorage | undefined {
     load: () => { const value = localStorage.getItem(key); return value === null ? null : JSON.parse(value); },
     save: async value => { localStorage.setItem(key, JSON.stringify(value)); }
   };
+}
+
+function nativeStorageFor(app: App): ConfigStorage | undefined {
+  const bridge = (globalThis as typeof globalThis & {electron?: {remote?: {app?: {getPath?: (name: string) => string}}}}).electron;
+  const userData = bridge?.remote?.app?.getPath?.("userData");
+  const vault = (app.vault.adapter as {getBasePath?: () => string}).getBasePath?.();
+  if (!userData || !vault) return;
+  return durableSharedClientStorage(userData, vault);
 }
 
 export function validateSharedConfig(value: unknown, client: SharedConfig["client"]): SharedConfig {
@@ -50,7 +59,11 @@ export function validateSharedConfig(value: unknown, client: SharedConfig["clien
  * The separate credential-free guard survives lost app storage and prevents local fallback. */
 export async function readSharedMode(app: App): Promise<SharedMode> {
   try {
-    const local = localStorageFor(app), saved = local?.load();
+    const cache = localStorageFor(app), native = nativeStorageFor(app), local = native ?? cache;
+    let saved = await local?.load(), fromCache = false;
+    // Adopt an existing matching app-local record once; all new native saves are
+    // atomic and flushed to device-only plugin settings before acknowledging.
+    if (saved == null && native && cache) { saved = await cache.load(); fromCache = saved != null; }
     const hasGuard = typeof app.vault.adapter.exists === "function" && await app.vault.adapter.exists(SHARED_MODE_GUARD);
     if (!hasGuard && saved == null) return { kind: "local" };
     if (!hasGuard) return { kind: "shared", error: "共享保护标记缺失；本机处理保持关闭，请核对原虚构库" };
@@ -71,7 +84,11 @@ export async function readSharedMode(app: App): Promise<SharedMode> {
     };
     const storage: ConfigStorage = {load: () => local.load(), save: async value => local.save(enforce(value))};
     if (saved == null || instanceId && (saved as SharedConfig)?.instanceId !== instanceId) return { kind: "shared", client, storage, requireHttps, instanceId };
-    try { return { kind: "shared", client, storage, requireHttps, instanceId, config: enforce(saved) }; }
+    try {
+      const config = enforce(saved);
+      if (native && fromCache) await native.save(config);
+      return { kind: "shared", client, storage, requireHttps, instanceId, config };
+    }
     catch { return { kind: "shared", client, storage, requireHttps, instanceId, error: "本机接入设置需要重新核对；原稿保留，本机处理保持关闭" }; }
   } catch {
     return { kind: "shared", error: "共享模式状态无法核对；本机处理保持关闭，请保留原库并反馈" };
