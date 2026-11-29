@@ -41,15 +41,13 @@ export async function runAgentTurn(this: AgentTurnHost, message: string, history
   let historyRevision: string | undefined;
   let lastQuery: VaultQueryRead | undefined;
   const queryScopes: SummaryQueryScope[] = [];
+  const assertTurnCurrent=()=>{assertProviderActive(request.signal);if(this.unloaded||(this.store as unknown as StoreHost)!==store||this.finiteProviderRevision('classification')!==entry.revision)throw new DOMException('本轮读取已停止。','AbortError');};
   const loop = new AgentLoop({
     settings, store,
     onRecoveredSummaryScopes: scopes => {queryScopes.push(...scopes);},
     currentQuerySelections:()=>summaryQuerySelections(store,queryScopes),
-    assertReadOnlyReplyCurrent: () => {
-      assertProviderActive(request.signal);
-      if (this.unloaded || (this.store as unknown as StoreHost) !== store
-        || this.finiteProviderRevision("classification") !== entry.revision) throw new DOMException("本轮读取已停止。", "AbortError");
-    },
+    assertReadOnlyReplyCurrent: assertTurnCurrent,
+    assertReadResultCurrent: async output=>{assertTurnCurrent();const read=lastQuery;if(!read||read.text!==output)throw Error('本轮原文读取已失效，请重新读取。');await read.assertSourcesCurrent();assertTurnCurrent();if(lastQuery!==read)throw Error('本轮原文读取已变化，请重新读取。');},
     onContext: ({ memories }) => { if (memories) historyRevision = personalMemoryContextRevision(memories); },
     aiForRole: role => {
       const selected = settingsForAgentModel(settings, role);
