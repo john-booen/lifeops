@@ -39,6 +39,21 @@ export async function nativeTaskSubject(page, root, result) {
       p.store.path(p.settings.folders.aiReports, 'Operations', 'operation-ledger.json')].map(path => p.store.readPath(path)));
   });
   try {
+    const readiness = await page.evaluate(async () => {
+      const p=app.plugins.getPlugin('lifeops-assistant'),h=globalThis.__taskSubject;
+      const activity=()=>{const s=globalThis[Symbol.for('lifeops.fact-operation-state.v1')];return{sourceTimers:p.sourceChangeTimers?.size??0,bootstrap:Boolean(p.dataFoundationBootstrap),writer:Boolean(s?.activeWrites?.has(app.vault)),lock:Boolean(s?.locks?.has(app.vault))};};
+      const initial=activity(),first=await h.facts(),deadline=Date.now()+15000;
+      let previous=first,stable=0,polls=0;const changed=new Set();
+      while(stable<2){
+        if(Date.now()>=deadline)throw Error('Task subject fixture did not finish preparing its baseline');
+        await new Promise(resolve=>setTimeout(resolve,100));polls++;
+        const next=await h.facts(),busy=Object.values(activity()).some(Boolean);
+        next.forEach((value,index)=>{if(value!==previous[index])changed.add(index);});
+        stable=!busy&&JSON.stringify(next)===JSON.stringify(previous)?stable+1:0;previous=next;
+      }
+      return{initial,final:activity(),polls,idleChangedFiles:[...changed],initialFileLengths:first.map(v=>v?.length??null),readyFileLengths:previous.map(v=>v?.length??null)};
+    });
+    result.voiceTaskSubjectBaseline=readiness;
     const preview = await page.evaluate(async () => {
       const p = app.plugins.getPlugin('lifeops-assistant'), h = globalThis.__taskSubject;
       const view = app.workspace.getLeavesOfType('lifeops-assistant-view')[0].view;
@@ -51,9 +66,14 @@ export async function nativeTaskSubject(page, root, result) {
       try { view.setAgentInput('挪到2026年11月29日周日，周六我有事。'); await view.sendAgentMessage(); }
       finally { p.submitAgentMessageStream = h.submit; }
       const response = h.response; h.action = view.pendingAgentActions[0];
-      return {unchanged: JSON.stringify(before) === JSON.stringify(await h.facts()), pending: response.actions.length,
-        action: h.action, receipts: h.receipts, fullHistory: h.requests[0].some(row => row.role === 'assistant' && row.content === h.list)};
+      const after=await h.facts();
+      return {unchanged: JSON.stringify(before) === JSON.stringify(after), pending: response.actions.length,
+        action: h.action, receipts: h.receipts, fullHistory: h.requests[0].some(row => row.role === 'assistant' && row.content === h.list),
+        changedFiles:after.flatMap((value,index)=>value===before[index]?[]:[index]),beforeFileLengths:before.map(v=>v?.length??null),afterFileLengths:after.map(v=>v?.length??null),
+        historyAssistants:h.requests[0].filter(row=>row.role==='assistant').map(row=>row.content.slice(0,400))};
     });
+    result.voiceTaskSubjectPreview=preview;
+    await writeFile(join(root,'voice-task-subject-preview.json'),JSON.stringify({readiness,preview},null,2));
     assert(preview.unchanged && preview.fullHistory); assert.equal(preview.pending, 1); assert.deepEqual(preview.receipts, []);
     assert.equal(preview.action.type, 'tool_batch'); assert.equal(preview.action.toolBatch[0].arguments.updates.length, 4);
     const toggle = page.getByRole('button', {name: '查看待确认动作', exact: true});
