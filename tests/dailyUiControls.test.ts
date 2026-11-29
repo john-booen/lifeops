@@ -5,8 +5,10 @@ import { buildTaskFromInput } from "../src/vaultApi";
 import { recordRevision } from "../src/operationIdentity";
 
 const notices = vi.hoisted(() => [] as string[]);
+const openedModals=vi.hoisted(()=>[] as any[]);
 vi.mock("obsidian", () => ({
-  Notice: class { constructor(message: string) { notices.push(message); } }, ItemView: class {}, WorkspaceLeaf: class {}, Modal: class {},
+  Notice: class { constructor(message: string) { notices.push(message); } }, ItemView: class {}, WorkspaceLeaf: class {},
+  Modal:class {contentEl=new Element();open(){openedModals.push(this);(this as any).onOpen();}close(){(this as any).onClose();}},
   setIcon: vi.fn()
 }));
 const { LifeOpsView } = await import("../src/lifeOpsView");
@@ -20,7 +22,7 @@ class EventSurface {
   }
   emit(type: string, event: any = {}) { this.listeners[type]?.slice().forEach(handler => handler(event)); }
 }
-afterEach(() => { notices.length = 0; vi.unstubAllGlobals(); vi.useRealTimers(); });
+afterEach(() => { notices.length = 0;openedModals.length=0; vi.unstubAllGlobals(); vi.useRealTimers(); });
 
 // Exercise production renderers and their handlers, replacing only the host DOM.
 // Native details/keyboard defaults and physical layout are covered by browser QA.
@@ -64,6 +66,7 @@ class Element extends EventSurface {
   setAttr(name: string, value: string) { this.setAttribute(name, value); }
   getAttribute(name: string) { return this.attributes[name] ?? null; }
   toggleClass(name: string, on: boolean) { if (on) this.classes.add(name); else this.classes.delete(name); }
+  addClass(...names:string[]){for(const name of names)this.classes.add(name);}
   empty() { this.children.forEach(child => child.parent = null); this.children = []; }
   all(): Element[] { return [this, ...this.children.flatMap(child => child.all())]; }
   contains(element: Element | null) { return !!element && this.all().includes(element); }
@@ -467,11 +470,13 @@ describe("daily affairs controls", () => {
     host.controller.postponeTasks = vi.fn(async () => {}); host.controller.moveTasksToDate = vi.fn(async () => {}); host.controller.refreshViews = vi.fn(async () => {});
     host.renderTasks(root, {...board, date: "2026-12-31", allActive: [first, second], tasks: [first, second]});
     root.all().find(el => el.tag === "button" && el.textContent === "批量明天")!.click();
+    expect(host.controller.moveTasksToDate).not.toHaveBeenCalled();expect(openedModals).toHaveLength(1);
+    const modal=openedModals[0],preview=modal.contentEl.querySelector('.lifeops-task-move-preview').textContent;
+    modal.contentEl.all().find((el:Element)=>el.tag==='button'&&el.textContent==='确认改期')!.click();
     expect(host.controller.moveTasksToDate).toHaveBeenCalledExactlyOnceWith([first.id, second.id], "2027-01-01", {[first.id]: recordRevision(first), [second.id]: recordRevision(second)});
     expect(host.controller.postponeTasks).not.toHaveBeenCalled();
-    expect(confirm).toHaveBeenCalledOnce(); expect(confirm.mock.calls[0][0]).toContain("2027-01-01");
-    expect(confirm.mock.calls[0][0]).toContain("2026-12-25 17:30");
-    expect(confirm.mock.calls[0][0]).toContain("2027-01-07");
+    expect(confirm).not.toHaveBeenCalled();expect(preview).toContain("2027-01-01");
+    expect(preview).toContain("2026-12-25 17:30");expect(preview).toContain("2027-01-07");
   });
   it("cancelling a tomorrow batch dispatches no operation and reports no successful save", async () => {
     const confirm = vi.fn((_message: string) => false); vi.stubGlobal("window", {confirm});
@@ -480,6 +485,7 @@ describe("daily affairs controls", () => {
     host.controller.moveTasksToDate = vi.fn(async () => {}); host.controller.postponeTasks = vi.fn(async () => {});
     host.renderTasks(root, {...board, allActive: [row], tasks: [row]});
     root.all().find(el => el.tag === "button" && el.textContent === "批量明天")!.click();
+    openedModals[0].contentEl.all().find((el:Element)=>el.tag==='button'&&el.textContent==='取消')!.click();
     await Promise.resolve(); expect(host.controller.moveTasksToDate).not.toHaveBeenCalled(); expect(host.controller.postponeTasks).not.toHaveBeenCalled(); expect(notices).toEqual([]);
   });
   it("the calendar tomorrow button uses the real current date rather than the selected old calendar day", () => {
@@ -492,11 +498,13 @@ describe("daily affairs controls", () => {
   });
   it("a tomorrow batch keeps the date shown before a confirmation dialog crosses midnight", () => {
     vi.useFakeTimers({toFake: ["Date"]}); vi.setSystemTime(new Date(2026, 11, 31, 23, 59, 59));
-    const confirm = vi.fn((_message: string) => { vi.setSystemTime(new Date(2027, 0, 1, 0, 0, 2)); return true; }); vi.stubGlobal("window", {confirm});
+    const confirm=vi.fn();vi.stubGlobal("window",{confirm});
     const host = view(), root = new Element(), row = buildTaskFromInput({title: "虚构跨夜确认", date: "2026-12-20"}, new Date(), () => "midnight-batch"); host.taskFilter = "all";
     host.controller.moveTasksToDate = vi.fn(async () => {}); host.controller.refreshViews = vi.fn(async () => {});
     host.renderTasks(root, {...board, allActive: [row], tasks: [row]}); root.all().find(el => el.tag === "button" && el.textContent === "批量明天")!.click();
-    expect(host.controller.moveTasksToDate).toHaveBeenCalledExactlyOnceWith([row.id], "2027-01-01", {[row.id]: recordRevision(row)}); expect(confirm.mock.calls[0][0]).toContain("2027-01-01");
+    const modal=openedModals[0],preview=modal.contentEl.querySelector('.lifeops-task-move-preview').textContent;
+    vi.setSystemTime(new Date(2027,0,1,0,0,2));modal.contentEl.all().find((el:Element)=>el.tag==='button'&&el.textContent==='确认改期')!.click();
+    expect(host.controller.moveTasksToDate).toHaveBeenCalledExactlyOnceWith([row.id], "2027-01-01", {[row.id]: recordRevision(row)});expect(preview).toContain("2027-01-01");expect(confirm).not.toHaveBeenCalled();
   });
   it("offers a visible period view and labels the same existing task without rewriting it", () => {
     const host = view(), root = new Element(); host.taskFilter = "period";

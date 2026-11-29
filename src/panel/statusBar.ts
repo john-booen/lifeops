@@ -177,6 +177,7 @@ export interface LifeOpsViewController {
 }
 type ViewConstructor = { prototype: object };
 interface ViewHost {
+  app:import("obsidian").App;
   [key: string]: any;
   contentEl: HTMLElement;
   controller: LifeOpsViewController;

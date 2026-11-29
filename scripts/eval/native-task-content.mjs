@@ -37,11 +37,10 @@ async function packageFiles(path) {
 }
 async function launch(profilePath = profile, vaultPath = vault) {
   await rm(join(profilePath, "DevToolsActivePort"), { force: true });
-  const fd = openSync(join(root, "app.log"), "a", 0o600);
-  proc = spawn("/usr/bin/open", ["-g", "-j", "-n", "-W", "-a", nativeApp,
-    "--stdout", join(root, "native-stdout.log"), "--stderr", join(root, "native-stderr.log"),
-    "--args", "--remote-debugging-port=0", "--user-data-dir=" + profilePath, "--no-first-run", "--no-sandbox"],
-    { stdio: ["ignore", fd, fd] }); closeSync(fd);
+  const outFd=openSync(join(root,'native-stdout.log'),'a',0o600),errFd=openSync(join(root,'native-stderr.log'),'a',0o600);
+  proc=spawn(join(nativeApp,'Contents/MacOS/Obsidian'),['--remote-debugging-port=0','--user-data-dir='+profilePath,'--no-first-run','--no-sandbox'],{stdio:['ignore',outFd,errFd]});
+  closeSync(outFd);closeSync(errFd);
+  await writeFile(join(root,'app.log'),JSON.stringify({launcher:'direct-native-executable',pid:proc.pid})+'\n',{flag:'a',mode:0o600});
   exited = new Promise((resolve, reject) => { proc.once("error", reject); proc.once("exit", (code, signal) => resolve({ code, signal })); });
   for (let i = 0; i < 150; i++) {
     assert.equal(proc.exitCode, null, "Fixture launcher exited during startup");
@@ -52,27 +51,58 @@ async function launch(profilePath = profile, vaultPath = vault) {
     } catch (error) { if (i === 149) throw error; await setTimeout(200); }
   }
   page.setDefaultTimeout(30_000);
+  page.on('dialog',async dialog=>{
+    // A dedicated once-listener owns the explicit task confirmation. All
+    // other dialogs retain the normal dismiss behaviour, including the old
+    // Electron before-unload prompt that would otherwise block native saving.
+    if(page.listenerCount('dialog')>1)return;
+    const row={type:dialog.type(),message:dialog.message().slice(0,500),phase:result.nativeClosePhase};
+    (result.ownedDefaultDialogs??=[]).push(row);
+    try{await dialog.dismiss();row.decision='dismiss';}catch(error){row.error=error.message;}
+  });
+  page.on('pageerror',error=>{const rows=result.rendererErrors??=[];if(rows.length<60)rows.push({kind:'pageerror',message:error.message.slice(0,2500),phase:result.nativeClosePhase});});
+  page.on('console',message=>{if(message.type()==='error'){const rows=result.rendererErrors??=[];if(rows.length<60)rows.push({kind:'console',message:message.text().slice(0,2500),phase:result.nativeClosePhase});}});
   await page.waitForFunction(v => typeof app !== "undefined" && app.vault?.adapter?.getBasePath?.() === v
     && (!!app.plugins?.getPlugin?.("lifeops-assistant")?.store || /信任仓库作者并启用插件|Trust author and enable plugins/.test(document.body.innerText)), vaultPath);
   const trust = page.getByText(/^(?:信任仓库作者并启用插件|Trust author and enable plugins)$/);
   if (await trust.count()) await trust.click();
   await page.waitForFunction(() => !!app.plugins?.getPlugin("lifeops-assistant")?.store && app.workspace.layoutReady
     && !app.plugins.getPlugin("lifeops-assistant").dataFoundationBootstrap);
+  const actualMainPid=await page.evaluate(()=>globalThis.electron.remote.getGlobal('process').pid);
+  assert.equal(actualMainPid,proc.pid,'Must observe the actual native main process, not an open -W wrapper');
+  (result.nativeMainProcessPids??=[]).push(actualMainPid);result.directNativeProcessVerified=true;
+  await page.evaluate(()=>{
+    globalThis.__nativeQuitObservation=[];
+    app.workspace.on('quit',event=>{
+      const row={keys:Object.keys(event),promises:[],at:Date.now()};globalThis.__nativeQuitObservation.push(row);
+      for(const [index,promise]of(event.promises??[]).entries()){
+        const item={index,state:'pending',adapter:promise===app.vault.adapter.promise};row.promises.push(item);
+        Promise.resolve(promise).then(()=>{item.state='resolved';},error=>{item.state='rejected';item.error=String(error?.stack??error).slice(0,2000);});
+      }
+    });
+  });
+}
+async function closePhase(name,run,ms=35000){
+  result.nativeClosePhase=name;
+  (result.nativeCloseTrace??=[]).push({phase:name,normalExits:result.exits.length});
+  const timer=new AbortController();
+  try{return await Promise.race([run(),setTimeout(ms,undefined,{signal:timer.signal}).then(()=>{throw Error('Native close phase exceeded'+ms+'ms: '+name);})]);}
+  finally{timer.abort();}
 }
 async function close() {
   if (!proc || proc.exitCode !== null) return;
   if (browser) {
-    if (page && !page.isClosed()) await page.waitForFunction(() => {
+    if (page && !page.isClosed()) await closePhase('idle-readiness',()=>page.waitForFunction(() => {
       const p = app.plugins?.getPlugin("lifeops-assistant"), state = globalThis[Symbol.for("lifeops.fact-operation-state.v1")];
       return !p?.dataFoundationBootstrap && !p?.activeProviderRequests?.size && !state?.locks?.has(app.vault)
         && !state?.activeWrites?.has(app.vault) && !p?.sourceChangeTimers?.size;
-    }, null, { timeout: 30_000 });
+    }, null, { timeout: 30_000 }));
     // A Vault event can arrive after the first idle snapshot. Wait for a
     // stable, settled on-disk WAL as well before closing or copying a vault.
     const deadline = Date.now() + 30_000;
-    let prior, stableAt = 0, settled = false;
+    let prior, stableAt = 0, settled = false, lastSnapshot;
     while (Date.now() < deadline) {
-      const snapshot = await page.evaluate(async () => {
+      const snapshot = await closePhase('wal-read',()=>page.evaluate(async () => {
         const p=app.plugins.getPlugin("lifeops-assistant"),state=globalThis[Symbol.for("lifeops.fact-operation-state.v1")];
         const path=p.settings.folders.aiReports+"/Operations/write-recovery.json";
         let raw=null;
@@ -80,20 +110,35 @@ async function close() {
         return {idle:!p.dataFoundationBootstrap&&!p.activeProviderRequests.size&&!state?.locks?.has(app.vault)
           &&!state?.activeWrites?.has(app.vault)&&!p.sourceChangeTimers.size,
           pending:raw!==null&&JSON.parse(raw).status==='pending',raw};
-      });
+      }),8000);
+      const w=snapshot.raw===null?null:JSON.parse(snapshot.raw);lastSnapshot={idle:snapshot.idle,pending:snapshot.pending,rawLength:snapshot.raw?.length,wal:w&&{status:w.status,operationId:w.operationId,auditStatus:w.auditStatus,purpose:w.purpose,entryPaths:w.entries?.map(e=>e.path),ledgerUndoKind:w.ledgerUndo?.kind,rollbackRequired:w.rollbackRequired}};
+      result.nativeCloseSnapshot=lastSnapshot;
       if(snapshot.idle&&!snapshot.pending){
         if(snapshot.raw!==prior){prior=snapshot.raw;stableAt=Date.now();}
         else if(stableAt&&Date.now()-stableAt>=500){settled=true;break;}
       }else{prior=undefined;stableAt=0;}
       await setTimeout(100);
     }
-    assert(settled,"Native fixture did not reach a stable committed WAL before close");
-    const session = await browser.newBrowserCDPSession();
-    await session.send("Browser.close").catch(error => { if (!error.message.includes("closed")) throw error; });
+    assert(settled,"Native fixture did not reach a stable committed WAL before close: "+JSON.stringify(lastSnapshot));
+    const canQuit=await closePhase('native-quit-capability',()=>page.evaluate(()=>typeof globalThis.electron?.remote?.app?.quit==='function'),8000);
+    assert(canQuit,'The fictional Obsidian native quit API is unavailable');
+    (result.nativeQuitRequests??=[]).push({mainPid:proc.pid,requests:1});
+    result.nativeQuitMethod='electron.remote.app.quit';
+    // The installed application's own Quit menu calls this API. Keep its
+    // before-quit/save hooks; a CDP Browser.close reply can hang on old Electron.
+    await closePhase('native-app-quit',()=>Promise.race([
+      page.evaluate(()=>globalThis.electron.remote.app.quit()).catch(error=>{if(!/closed|destroyed/iu.test(error.message))throw error;}),
+      exited
+    ]),8000);
   }
   const timer = new AbortController();
   try {
-    const exit = await Promise.race([exited, setTimeout(20_000, undefined, { signal: timer.signal }).then(() => { throw Error("Fixture did not close"); })]);
+    result.nativeClosePhase='process-exit';
+    const exit = await Promise.race([exited, setTimeout(20_000, undefined, { signal: timer.signal }).then(async () => {
+      result.quitObservation=await closePhase('quit-observer',()=>page.evaluate(()=>({events:globalThis.__nativeQuitObservation,quitting:globalThis.electron.ipcRenderer.sendSync('is-quitting'),beforeUnload:typeof window.onbeforeunload,windows:globalThis.electron.remote.BrowserWindow.getAllWindows().map(w=>({id:w.id,title:w.getTitle(),visible:w.isVisible(),destroyed:w.isDestroyed()})),remotePid:globalThis.electron.remote.getGlobal('process').pid})),3000).catch(error=>({error:error.message}));
+      result.launchedPid=proc.pid;
+      throw Error("Fixture did not close: "+JSON.stringify(result.quitObservation));
+    })]);
     assert.equal(exit.code, 0); result.exits.push(exit);
   } finally { timer.abort(); }
 }
@@ -101,11 +146,16 @@ try {
   await packageFiles(candidate);
   assert.equal(createHash("sha256").update(await readFile(join(plugin, "main.js"))).digest("hex"), expected);
   await launch();
-  if (process.env.LIFEOPS_QA_SCENARIO === "devices") {
+  if(process.env.LIFEOPS_QA_SCENARIO==='task_date_actions'){
+    result.scenario='task_date_actions';result.releaseAcceptanceGranted=false;
+    await page.evaluate(async()=>{await app.plugins.getPlugin('lifeops-assistant').activateView(true);});
+    await (await import('./native-task-date-actions.mjs')).nativeTaskDateActions({page,root,result});await close();
+    assert.equal(result.exits.length,1);assert(result.directNativeProcessVerified&&result.exits[0].code===0&&result.exits[0].signal===null);result.passed=true;
+  }else if (process.env.LIFEOPS_QA_SCENARIO === "devices") {
     result.scenario = "devices";
-    await (await import("./native-device-batch.mjs")).exerciseNativeDeviceBatch({ getPage: () => page,
+    let diagnosticTimer;try{await Promise.race([(await import("./native-device-batch.mjs")).exerciseNativeDeviceBatch({ getPage: () => page,
       root, vault, profile, candidate, rollback, dailyRollback: process.env.LIFEOPS_QA_PREVIOUS_DAILY,
-      expected, result, launch, close, packageFiles });
+      expected, result, launch, close, packageFiles }),new Promise((_,reject)=>{diagnosticTimer=globalThis.setTimeout(()=>reject(Error('Native device QA exceeded8min at '+(result.nativeDateActionPhase??'before-date-actions'))),480000);})]);}finally{globalThis.clearTimeout(diagnosticTimer);}
   } else {
   await page.waitForFunction(async sha => {
     const p = app.plugins.getPlugin("lifeops-assistant");
@@ -190,10 +240,12 @@ try {
   }
 } catch (error) {
   result.error = error.message; result.passed = false;
-  if (page && !page.isClosed()) await page.screenshot({ path: join(root, "failure.png") }).catch(() => {});
+  if (page && !page.isClosed()) await Promise.race([page.screenshot({ path: join(root, "failure.png"),timeout:5000 }),setTimeout(5500)]).catch(() => {});
   throw error;
 } finally {
-  await close().catch(error => { result.closeError = error.message; result.passed = false; });
+  const cleanupTimer=new AbortController();
+  try{await Promise.race([close(),setTimeout(45000,undefined,{signal:cleanupTimer.signal}).then(()=>{throw Error("Failure cleanup exceeded45s");})]).catch(error => { result.closeError = error.message; result.passed = false; });}finally{cleanupTimer.abort();}
+  if(!result.passed&&proc&&proc.exitCode===null){proc.kill("SIGKILL");result.forcedFailureCleanup=true;}
   await writeFile(join(root, "result.json"), JSON.stringify(result, null, 2) + "\n");
   console.log(JSON.stringify(result));
   if (!result.passed) process.exitCode = 1;

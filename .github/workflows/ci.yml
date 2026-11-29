@@ -11,7 +11,7 @@ on:
         description: Native fictional scenario to exercise
         type: choice
         default: task_content
-        options: [task_content, devices]
+        options: [task_content, devices, task_date_actions]
       candidate_ref:
         description: Exact accepted candidate source commit
         type: string
