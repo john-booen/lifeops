@@ -37,11 +37,10 @@ async function packageFiles(path) {
 }
 async function launch(profilePath = profile, vaultPath = vault) {
   await rm(join(profilePath, "DevToolsActivePort"), { force: true });
-  const fd = openSync(join(root, "app.log"), "a", 0o600);
-  proc = spawn("/usr/bin/open", ["-g", "-j", "-n", "-W", "-a", nativeApp,
-    "--stdout", join(root, "native-stdout.log"), "--stderr", join(root, "native-stderr.log"),
-    "--args", "--remote-debugging-port=0", "--user-data-dir=" + profilePath, "--no-first-run", "--no-sandbox"],
-    { stdio: ["ignore", fd, fd] }); closeSync(fd);
+  const outFd=openSync(join(root,'native-stdout.log'),'a',0o600),errFd=openSync(join(root,'native-stderr.log'),'a',0o600);
+  proc=spawn(join(nativeApp,'Contents/MacOS/Obsidian'),['--remote-debugging-port=0','--user-data-dir='+profilePath,'--no-first-run','--no-sandbox'],{stdio:['ignore',outFd,errFd]});
+  closeSync(outFd);closeSync(errFd);
+  await writeFile(join(root,'app.log'),JSON.stringify({launcher:'direct-native-executable',pid:proc.pid})+'\n',{flag:'a',mode:0o600});
   exited = new Promise((resolve, reject) => { proc.once("error", reject); proc.once("exit", (code, signal) => resolve({ code, signal })); });
   for (let i = 0; i < 150; i++) {
     assert.equal(proc.exitCode, null, "Fixture launcher exited during startup");
@@ -69,6 +68,9 @@ async function launch(profilePath = profile, vaultPath = vault) {
   if (await trust.count()) await trust.click();
   await page.waitForFunction(() => !!app.plugins?.getPlugin("lifeops-assistant")?.store && app.workspace.layoutReady
     && !app.plugins.getPlugin("lifeops-assistant").dataFoundationBootstrap);
+  const actualMainPid=await page.evaluate(()=>globalThis.electron.remote.getGlobal('process').pid);
+  assert.equal(actualMainPid,proc.pid,'Must observe the actual native main process, not an open -W wrapper');
+  (result.nativeMainProcessPids??=[]).push(actualMainPid);result.directNativeProcessVerified=true;
   await page.evaluate(()=>{
     globalThis.__nativeQuitObservation=[];
     app.workspace.on('quit',event=>{
@@ -120,13 +122,25 @@ async function close() {
     assert(settled,"Native fixture did not reach a stable committed WAL before close: "+JSON.stringify(lastSnapshot));
     const canQuit=await closePhase('native-quit-capability',()=>page.evaluate(()=>typeof globalThis.electron?.remote?.app?.quit==='function'),8000);
     assert(canQuit,'The fictional Obsidian native quit API is unavailable');
-    result.nativeQuitMethod='electron.remote.app.quit';
-    // The installed application's own Quit menu calls this API. Keep its
-    // before-quit/save hooks; a CDP Browser.close reply can hang on old Electron.
-    await closePhase('native-app-quit',()=>Promise.race([
-      page.evaluate(()=>globalThis.electron.remote.app.quit()).catch(error=>{if(!/closed|destroyed/iu.test(error.message))throw error;}),
-      exited
-    ]),8000);
+      result.nativeQuitMethod='native-apple-event-after-saved-windows';
+      const normalQuit=()=>closePhase('native-apple-event-quit',()=>new Promise((resolve,reject)=>{
+        const script='with timeout of 10 seconds\n tell application '+JSON.stringify(nativeApp)+' to quit\nend timeout';
+        const quitting=spawn('/usr/bin/osascript',['-e',script],{stdio:['ignore','pipe','pipe']});let error='';
+        quitting.stderr.on('data',bytes=>error+=bytes);quitting.once('error',reject);
+        quitting.once('exit',(code,signal)=>code===0&&signal===null?resolve():reject(Error('Native Quit Apple Event failed: '+error)));
+      }),12000);
+      const request={mainPid:proc.pid,requests:1};(result.nativeQuitRequests??=[]).push(request);
+      await normalQuit();
+      if(proc.exitCode===null){
+        // Obsidian can cancel the first application quit while saving. Its
+        // own before-unload path awaits those promises, then closes the last
+        // window. Only after every window has closed may another normal Quit
+        // finish the resident macOS process; never bypass a saving callback.
+        if(!page.isClosed())await closePhase('saved-window-close',()=>page.waitForEvent('close',{timeout:8000}),9000);
+        assert(browser.contexts().every(context=>context.pages().length===0),'A native window is still open; do not bypass its saving hooks');
+        request.allWindowsClosedBeforeRepeat=true;await setTimeout(100);
+        if(proc.exitCode===null){request.requests=2;await normalQuit();}
+      }
   }
   const timer = new AbortController();
   try {
