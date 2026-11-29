@@ -26,8 +26,9 @@ async function clickDialog(page,locator,accept){
 }
 
 /** Actual buttons and original Runtime, only inside the existing remote fictional native runner. */
-export async function nativeTaskDateActions({page,root,result}){
+async function runDateActions({page,root,result}){
  assert(process.env.GITHUB_ACTIONS==='true'&&process.env.RUNNER_OS==='macOS','Native date QA is remote macOS only');
+ result.nativeDateActionPhase='seed';console.log(JSON.stringify({nativeDateActionPhase:result.nativeDateActionPhase}));
  await quiet(page);
  const seed=await page.evaluate(async()=>{
   const p=app.plugins.getPlugin('lifeops-assistant'),v=app.workspace.getLeavesOfType('lifeops-assistant-view')[0].view,day=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('sv-SE');};
@@ -37,32 +38,42 @@ export async function nativeTaskDateActions({page,root,result}){
   const c=await p.store.createTask({title:'虚构日期未选原件',date:day(0),note:'虚构未选原备注'});held.ids=[a.id,b.id,c.id];return{a,b,c};
  });
  await quiet(page);const baseline=await snapshot(page),evidence={seed};result.dateActionRecovery=[await recovery(page,'seed')];
+ result.nativeDateActionPhase='single-postpone';console.log(JSON.stringify({nativeDateActionPhase:result.nativeDateActionPhase}));
  // These are the same first-party entries used by the task-action day offset.
  await page.evaluate(id=>app.plugins.getPlugin('lifeops-assistant').postponeTask(id,3),seed.a.id);await quiet(page);let after=await snapshot(page);
  assert.equal(after.targets[0].date,shift(seed.a.date,3));assert.equal(after.targets[0].endDate,shift(seed.a.endDate,3));assert.equal(after.targets[0].dueDate,seed.a.dueDate);assert.equal(after.targets[0].dueTime,seed.a.dueTime);assert.deepEqual(after.tasks.filter(r=>r.id!==seed.a.id),baseline.tasks.filter(r=>r.id!==seed.a.id));
  await undo(page,operation(baseline,after,'local_postponeTask'),baseline);result.dateActionRecovery.push(await recovery(page,'singleUndo'));result.checks.nativeSinglePostponeKeepsIndependentDeadline=true;
+ result.nativeDateActionPhase='batch-postpone';console.log(JSON.stringify({nativeDateActionPhase:result.nativeDateActionPhase}));
  let before=await snapshot(page);await page.evaluate(ids=>app.plugins.getPlugin('lifeops-assistant').postponeTasks(ids,2),[seed.a.id,seed.b.id]);await quiet(page);after=await snapshot(page);
  for(const original of[seed.a,seed.b]){const row=after.tasks.find(r=>r.id===original.id);assert.equal(row.date,shift(original.date,2));assert.equal(row.endDate,shift(original.endDate,2));assert.equal(row.dueDate,original.dueDate);assert.equal(row.dueTime,original.dueTime);}
  await undo(page,operation(before,after,'local_postponeTasks'),before);result.dateActionRecovery.push(await recovery(page,'batchUndo'));result.checks.nativeBatchPostponeKeepsIndependentDeadline=true;
  await page.evaluate(async()=>{const p=app.plugins.getPlugin('lifeops-assistant'),v=app.workspace.getLeavesOfType('lifeops-assistant-view')[0].view;await v.navigateSteward('affairs');v.mode='tasks';v.taskFilter='all';v.taskSearch='虚构批量明天样本';await v.render();});await quiet(page);
+ result.nativeDateActionPhase='tomorrow-cancel';console.log(JSON.stringify({nativeDateActionPhase:result.nativeDateActionPhase}));
  const button=page.getByRole('button',{name:'批量明天',exact:true});await button.waitFor();
  await page.evaluate(async()=>{const p=app.plugins.getPlugin('lifeops-assistant'),path=p.store.path(p.settings.folders.aiReports,'Operations','operation-ledger.json');globalThis.__nativeDateActions.beforeCancel=await Promise.all([p.store.taskDbPath(),p.store.taskMirrorPath(),path].map(x=>p.store.readPath(x)));});
  const cancelledText=await clickDialog(page,button,false);await quiet(page);
  assert(await page.evaluate(async()=>{const p=app.plugins.getPlugin('lifeops-assistant'),path=p.store.path(p.settings.folders.aiReports,'Operations','operation-ledger.json'),now=await Promise.all([p.store.taskDbPath(),p.store.taskMirrorPath(),path].map(x=>p.store.readPath(x)));return JSON.stringify(now)===JSON.stringify(globalThis.__nativeDateActions.beforeCancel);}));
  result.checks.nativeTomorrowCancelLeavesTasksMirrorAndLedgerUntouched=true;
+ result.nativeDateActionPhase='tomorrow-save';console.log(JSON.stringify({nativeDateActionPhase:result.nativeDateActionPhase}));
  before=await snapshot(page);const priorTomorrow=await tomorrow(page),message=await clickDialog(page,button,true),target=message.match(/明天（(\d{4}-\d{2}-\d{2})）/u)?.[1];assert(target);assert([priorTomorrow,await tomorrow(page)].includes(target));assert(message.includes(seed.a.dueDate)&&message.includes('必须截止'));
  await quiet(page);after=await snapshot(page);const id=operation(before,after,'local_moveTasksToDate');
  for(const original of[seed.a,seed.b]){const row=after.tasks.find(r=>r.id===original.id),span=original.id===seed.a.id?6:1;assert.equal(row.date,target);assert.equal(row.endDate,shift(target,span));assert.equal(row.dueDate,original.dueDate);assert.equal(row.dueTime,original.dueTime);assert.equal(row.startTime,original.startTime);assert.equal(row.endTime,original.endTime);}
  assert.deepEqual(after.tasks.filter(r=>![seed.a.id,seed.b.id].includes(r.id)),before.tasks.filter(r=>![seed.a.id,seed.b.id].includes(r.id)));
  await page.screenshot({path:join(root,'native-tomorrow-batch-result.png')});result.checks.nativeTomorrowBatchPreservesSpansDeadlineAndOneOperation=true;
  evidence.batch={message,target,operationId:id,tasks:after.targets};await undo(page,id,before);result.dateActionRecovery.push(await recovery(page,'tomorrowUndo'));result.checks.nativeTomorrowBatchUndoRestoresEverySelectedTask=true;
+ result.nativeDateActionPhase='calendar';console.log(JSON.stringify({nativeDateActionPhase:result.nativeDateActionPhase}));
  await page.evaluate(async date=>{const p=app.plugins.getPlugin('lifeops-assistant'),v=app.workspace.getLeavesOfType('lifeops-assistant-view')[0].view;v.mode='calendar';v.calendarMode='month';v.calendarDate=date;v.selectedCalendarDate=date;v.taskSearch='';await v.render();},seed.a.date);await quiet(page);
  const calendar=page.locator('.lifeops-calendar-detail');assert((await calendar.innerText()).includes(seed.a.title));before=await snapshot(page);
  const priorCalendarTomorrow=await tomorrow(page),calendarMessage=await clickDialog(page,calendar.locator('.lifeops-calendar-detail-task').filter({has:page.getByText(seed.a.title,{exact:true})}).getByRole('button',{name:'明天',exact:true}),true),calendarTarget=calendarMessage.match(/明天（(\d{4}-\d{2}-\d{2})）/u)?.[1];assert(calendarTarget);assert([priorCalendarTomorrow,await tomorrow(page)].includes(calendarTarget));await quiet(page);after=await snapshot(page);
  assert.equal(after.targets[0].date,calendarTarget);assert.equal(after.targets[0].endDate,shift(calendarTarget,6));assert.equal(after.targets[0].dueDate,seed.a.dueDate);assert.deepEqual(after.tasks.filter(r=>r.id!==seed.a.id),before.tasks.filter(r=>r.id!==seed.a.id));
  await undo(page,operation(before,after,'local_moveTasksToDate'),before);result.dateActionRecovery.push(await recovery(page,'calendarUndo'));result.checks.nativeCalendarTomorrowUsesCurrentDayAndOriginalUndo=true;
  evidence.calendar={message:calendarMessage,target:calendarTarget};evidence.cancelledText=cancelledText;
+ result.nativeDateActionPhase='cleanup';console.log(JSON.stringify({nativeDateActionPhase:result.nativeDateActionPhase}));
  const cleaned=await page.evaluate(async()=>{const p=app.plugins.getPlugin('lifeops-assistant'),v=app.workspace.getLeavesOfType('lifeops-assistant-view')[0].view,f=globalThis.__nativeDateActions,db=await p.store.readTaskDb(),tasks=db.tasks.filter(r=>!f.ids.includes(r.id));await p.store.writeTaskDb({...db,tasks});await p.store.writeTaskMirror(tasks);Object.assign(v,f.view);await v.render();const before=f.before;delete globalThis.__nativeDateActions;return{before,after:(await p.store.readTaskDb({readOnly:true})).tasks};});
  assert.deepEqual(cleaned.after,cleaned.before);result.checks.nativeDateActionsCleanupPreservesAllOriginalTasks=true;result.dateActionRecovery.push(await recovery(page,'cleanup'));
  await writeFile(join(root,'native-task-date-actions.json'),JSON.stringify(evidence,null,2));
+}
+
+export async function nativeTaskDateActions(args){
+ let timer;try{return await Promise.race([runDateActions(args),new Promise((_,reject)=>{timer=globalThis.setTimeout(()=>reject(Error('Native date actions exceeded120s at '+args.result.nativeDateActionPhase)),120000);})]);}finally{globalThis.clearTimeout(timer);}
 }

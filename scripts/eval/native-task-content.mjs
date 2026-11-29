@@ -104,9 +104,9 @@ try {
   await launch();
   if (process.env.LIFEOPS_QA_SCENARIO === "devices") {
     result.scenario = "devices";
-    await (await import("./native-device-batch.mjs")).exerciseNativeDeviceBatch({ getPage: () => page,
+    let diagnosticTimer;try{await Promise.race([(await import("./native-device-batch.mjs")).exerciseNativeDeviceBatch({ getPage: () => page,
       root, vault, profile, candidate, rollback, dailyRollback: process.env.LIFEOPS_QA_PREVIOUS_DAILY,
-      expected, result, launch, close, packageFiles });
+      expected, result, launch, close, packageFiles }),new Promise((_,reject)=>{diagnosticTimer=globalThis.setTimeout(()=>reject(Error('Native device QA exceeded8min at '+(result.nativeDateActionPhase??'before-date-actions'))),480000);})]);}finally{globalThis.clearTimeout(diagnosticTimer);}
   } else {
   await page.waitForFunction(async sha => {
     const p = app.plugins.getPlugin("lifeops-assistant");
@@ -191,10 +191,12 @@ try {
   }
 } catch (error) {
   result.error = error.message; result.passed = false;
-  if (page && !page.isClosed()) await page.screenshot({ path: join(root, "failure.png") }).catch(() => {});
+  if (page && !page.isClosed()) await Promise.race([page.screenshot({ path: join(root, "failure.png"),timeout:5000 }),setTimeout(5500)]).catch(() => {});
   throw error;
 } finally {
-  await close().catch(error => { result.closeError = error.message; result.passed = false; });
+  const cleanupTimer=new AbortController();
+  try{await Promise.race([close(),setTimeout(45000,undefined,{signal:cleanupTimer.signal}).then(()=>{throw Error("Failure cleanup exceeded45s");})]).catch(error => { result.closeError = error.message; result.passed = false; });}finally{cleanupTimer.abort();}
+  if(!result.passed&&proc&&proc.exitCode===null){proc.kill("SIGKILL");result.forcedFailureCleanup=true;}
   await writeFile(join(root, "result.json"), JSON.stringify(result, null, 2) + "\n");
   console.log(JSON.stringify(result));
   if (!result.passed) process.exitCode = 1;
