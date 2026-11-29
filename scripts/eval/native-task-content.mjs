@@ -70,7 +70,7 @@ async function close() {
     // A Vault event can arrive after the first idle snapshot. Wait for a
     // stable, settled on-disk WAL as well before closing or copying a vault.
     const deadline = Date.now() + 30_000;
-    let prior, stableAt = 0, settled = false;
+    let prior, stableAt = 0, settled = false, lastSnapshot;
     while (Date.now() < deadline) {
       const snapshot = await page.evaluate(async () => {
         const p=app.plugins.getPlugin("lifeops-assistant"),state=globalThis[Symbol.for("lifeops.fact-operation-state.v1")];
@@ -81,13 +81,14 @@ async function close() {
           &&!state?.activeWrites?.has(app.vault)&&!p.sourceChangeTimers.size,
           pending:raw!==null&&JSON.parse(raw).status==='pending',raw};
       });
+      const w=snapshot.raw===null?null:JSON.parse(snapshot.raw);lastSnapshot={idle:snapshot.idle,pending:snapshot.pending,rawLength:snapshot.raw?.length,wal:w&&{status:w.status,operationId:w.operationId,auditStatus:w.auditStatus,purpose:w.purpose,entryPaths:w.entries?.map(e=>e.path),ledgerUndoKind:w.ledgerUndo?.kind,rollbackRequired:w.rollbackRequired}};
       if(snapshot.idle&&!snapshot.pending){
         if(snapshot.raw!==prior){prior=snapshot.raw;stableAt=Date.now();}
         else if(stableAt&&Date.now()-stableAt>=500){settled=true;break;}
       }else{prior=undefined;stableAt=0;}
       await setTimeout(100);
     }
-    assert(settled,"Native fixture did not reach a stable committed WAL before close");
+    assert(settled,"Native fixture did not reach a stable committed WAL before close: "+JSON.stringify(lastSnapshot));
     const session = await browser.newBrowserCDPSession();
     await session.send("Browser.close").catch(error => { if (!error.message.includes("closed")) throw error; });
   }
