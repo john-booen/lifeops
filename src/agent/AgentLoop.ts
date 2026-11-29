@@ -109,6 +109,7 @@ export interface AgentLoopHost {
   offlineFallback: (input: AgentTurnInput) => Promise<AgentResponse | null>;
   onContext?: (context: ResidentContext) => void;
   assertReadOnlyReplyCurrent?: () => void;
+  assertReadResultCurrent?: (output:string) => Promise<void>;
   onRecoveredSummaryScopes?: (scopes:readonly SummaryQueryScope[]) => void;
   currentQuerySelections?:()=>SummaryQueryRange[];
 }
@@ -446,7 +447,7 @@ export class AgentLoop {
           : role === "fast" && input.source === "text" && (requiredTool || usesEvidence) ? "main" : role;
         const remainingTools = titlesSaved ? palette.filter(tool => tool.name !== "list_tasks" && tool.name !== "update_tasks") : palette;
         const availableTools = final ? [] : requiredTool === "query_vault" ? tools.filter(tool=>tool.name===requiredTool).map(memoryLookupTool) : requiredTool === "propose_task_plan" ? tools.filter(tool => tool.name === requiredTool) : remainingTools;
-        const authorReadReady=authorOriginalReply(messages,state.results);
+        const authorReadReady=authorOriginalReply(messages,state.results,Boolean(this.host.assertReadResultCurrent));
         const lookupResolution = !final && !requiredTool && !input.voiceBackground && !exactTitleEdits && !taskListAnswer
           && !state.receipts.size && !state.confirmations.size ? taskLookupResolution(messages, state.results, availableTools, formatDate(input.now), state.requestedTaskConfirmation) : undefined;
         let response = lookupResolution?.force ? resolvedTaskLookup(await this.callModel(input,state,"main",
@@ -497,12 +498,13 @@ export class AgentLoop {
             for(const call of reads)messages.push({role:'tool',tool_call_id:call.id!,content:readResults.find(result=>result.callId===call.id)?.output??'本轮原文尚未取得，不作事实结论。'});
           }
           if(input.source==='text'&&!input.voiceBackground&&!state.receipts.size&&!state.confirmations.size&&!state.errorCode){
-            const original=authorOriginalReply(messages,state.results);
+            const original=authorOriginalReply(messages,state.results,Boolean(this.host.assertReadResultCurrent));
             if(original){
-              await assertNoteUnderstandingReadResult(original.sourceOutput,this.host.store);assertPolicy();this.host.assertReadOnlyReplyCurrent?.();
+              const assertOriginal=async()=>{if(original.sourceKind==='inspect')await assertNoteUnderstandingReadResult(original.sourceOutput,this.host.store);else{if(!this.host.assertReadResultCurrent)throw Error('本轮原文读取已失效，请重新读取。');await this.host.assertReadResultCurrent(original.sourceOutput);}assertPolicy();this.host.assertReadOnlyReplyCurrent?.();};
+              await assertOriginal();
               let checked:AiChatResult|undefined;
               try{checked=await this.callModel(input,state,'main',readCompletionMessages(messages,[],input.message,original.reply),[READ_COMPLETION_TOOL],false,false,READ_COMPLETION_TOOL.name,{reasoning:'disabled',finite:true});}catch{assertProviderActive(input.signal);assertPolicy();}
-              await assertNoteUnderstandingReadResult(original.sourceOutput,this.host.store);assertPolicy();this.host.assertReadOnlyReplyCurrent?.();
+              await assertOriginal();
               if(checked&&readCompletionConfirmed(checked))return this.localAnswer(input,state,original.reply);
             }
           }
