@@ -1,6 +1,6 @@
 import {mkdir,readFile,writeFile,readdir,rm,realpath,lstat,open,constants} from 'node:fs/promises';
 import {resolve,join,dirname} from 'node:path';
-import {createHash} from 'node:crypto';
+import {createHash,randomUUID} from 'node:crypto';
 
 const names=['main.js','manifest.json','styles.css','LICENSE','RESOURCE-MANIFEST.json','SHA256SUMS.txt'];
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -40,7 +40,7 @@ export async function prepareSharedClientStage({stage,packageSnapshot,client,req
   stage=resolve(stage);check(await realpath(stage)===stage&&(await readdir(stage)).length===0,'只准备空的独立虚构目录');
   const plugin=join(stage,'.obsidian/plugins/lifeops-assistant');await mkdir(plugin,{recursive:true,mode:0o700});
   await writeFile(join(stage,'FICTIONAL_LAB_ONLY'),marker,{flag:'wx',mode:0o600});
-  await writeFile(join(stage,'.lifeops-shared-client-mode-v1'),JSON.stringify({format:1,fixtureOnly:true,client,...(requireHttps?{requireHttps:true}:{})})+'\n',{flag:'wx',mode:0o600});
+  await writeFile(join(stage,'.lifeops-shared-client-mode-v1'),JSON.stringify({format:1,fixtureOnly:true,client,instanceId:randomUUID(),...(requireHttps?{requireHttps:true}:{})})+'\n',{flag:'wx',mode:0o600});
   for(const [name,bytes]of packageSnapshot.files)await writeFile(join(plugin,name),bytes,{flag:'wx',mode:0o600});
   await writeFile(join(stage,'.obsidian/community-plugins.json'),JSON.stringify(['lifeops-assistant'])+'\n',{flag:'wx',mode:0o600});
   await writeFile(join(stage,'打开说明.md'),'# LifeOps 共享模式样机\n\n这里只放全虚构资料。打开 LifeOps，填入独立虚构服务地址，再输入本端一次性接入码。设备凭证留在本机，不继承旧库登录。\n\n聊天、任务、确认和撤销交给同一服务。本机模型、建库、索引与主动提醒关闭；普通本机日记不触发共享笔记队列。\n\n共享笔记/可编辑。任务等导出由LifeOps虚构共享镜像/CURRENT.json指向当前完整版本。恢复稿先从“笔记同步与待核对”核对历史，确认后才继续发送原请求；原库不覆盖。\n',{flag:'wx',mode:0o600});

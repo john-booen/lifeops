@@ -82,6 +82,16 @@ describe('shared mode is local to a device and survives lost credentials safely'
     f.storage.set(SHARED_MODE_KEY, {format: 1, client: 'mac-a', origin: 'http://127.0.0.1:1234'});
     expect(await readSharedMode(f.app as never)).toMatchObject({kind: 'shared', error: expect.any(String), requireHttps: true});
   });
+  it('does not inherit credentials left in app storage when a removed vault path is reused', async () => {
+    const id = '11111111-1111-4111-8111-111111111111';
+    const old = {format: 1 as const, client: 'mac-a' as const, origin: 'http://127.0.0.1:1234', deviceToken: 'a'.repeat(43)};
+    const f = fixture({config: old}); f.values[SHARED_MODE_GUARD] = JSON.stringify({fixtureOnly: true, format: 1, client: 'mac-a', instanceId: id});
+    const mode = await readSharedMode(f.app as never); expect(mode).toMatchObject({kind: 'shared', instanceId: id}); expect(mode).not.toHaveProperty('config');
+    if (mode.kind !== 'shared') throw Error('Expected protected new vault');
+    await expect(mode.storage!.save(old)).rejects.toThrow('重新接入');
+    await mode.storage!.save({format: 1, client: 'mac-a', origin: old.origin, instanceId: id});
+    const after = await readSharedMode(f.app as never); expect(after).toMatchObject({config: {instanceId: id}}); expect(JSON.stringify(after)).not.toContain(old.deviceToken);
+  });
 });
 
 it('the actual plugin startup keeps missing, damaged and revoked shared setups out of local processing', async () => {

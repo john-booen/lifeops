@@ -29,7 +29,7 @@ it('refuses a package changed after its checksum before creating a new vault',as
 it('prepares only a new empty stage and preserves HTTPS in a credential-free restore guard',async()=>{
  const f=await fixture(),snapshot=await readSharedClientPackage(f.pkg),stage=join(f.root,'stage');await mkdir(stage);
  await prepareSharedClientStage({stage,packageSnapshot:snapshot,client:'mac-b',requireHttps:true});
- expect(JSON.parse(await readFile(join(stage,'.lifeops-shared-client-mode-v1'),'utf8'))).toEqual({fixtureOnly:true,format:1,client:'mac-b',requireHttps:true});
+ expect(JSON.parse(await readFile(join(stage,'.lifeops-shared-client-mode-v1'),'utf8'))).toMatchObject({fixtureOnly:true,format:1,client:'mac-b',requireHttps:true,instanceId:expect.stringMatching(/^[a-f0-9-]{36}$/u)});
  await expect(prepareSharedClientStage({stage,packageSnapshot:snapshot,client:'mac-b'})).rejects.toThrow('空');
  await expect(access(join(stage,'.obsidian/plugins/lifeops-assistant/data.json'))).rejects.toThrow();
 });

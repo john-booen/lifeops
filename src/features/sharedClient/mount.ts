@@ -40,7 +40,7 @@ export async function mountSharedClient(owner: Plugin, mode: Exclude<SharedMode,
       button.onclick = async () => {
         button.disabled = true;
         try {
-          const config = validateSharedConfig({...mode.config, format: 1, client: mode.client, origin: input.value.trim(), ...(mode.requireHttps ? {requireHttps: true} : {})}, mode.client!);
+          const config = validateSharedConfig({...mode.config, format: 1, client: mode.client, origin: input.value.trim(), ...(mode.requireHttps ? {requireHttps: true} : {}), ...(mode.instanceId ? {instanceId: mode.instanceId} : {})}, mode.client!);
           if (!current()) return;
           // Existing credentials belong to their original service, never a newly typed origin.
           if (mode.config?.origin !== config.origin) { delete config.deviceToken; delete config.previousConnection; }

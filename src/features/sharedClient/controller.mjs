@@ -154,7 +154,7 @@ export class SharedClientController extends Component {
   constructor(owner,storage,config,viewType){super();this.owner=owner;this.app=owner.app;this.manifest=owner.manifest;this.storage=storage;this.config=config;this.viewType=viewType;}
   addCommand(command){this.owner.addCommand(command);}
   saveData(value){return this.storage.save(value);}
-  createView(leaf){return new SharedLabView(leaf,this);}
+  createView(leaf){const viewType=this.viewType;return new(class extends SharedLabView{getViewType(){return viewType;}})(leaf,this);}
   async start(){
     this.stopped=false;
     try{

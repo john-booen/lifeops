@@ -31,7 +31,8 @@ conversation exports live under `LifeOps虚构共享镜像`, with an atomic CURR
 The original file queue, recovery history checks and working-copy export remain.
 Working-copy import previews the exact backup and entire checksummed plugin
 package, then restores to a new protected existing-plugin vault without a device
-credential. A restored HTTPS requirement survives loss of app-local credentials.
+credential. New vault guards carry an instance identity so a recycled path cannot
+reuse its prior app-local login. A restored HTTPS requirement survives loss of app-local credentials.
 The restored file queue stays held until its original history is reviewed; the
 shared UI can review browser and native state together before resuming.
 
