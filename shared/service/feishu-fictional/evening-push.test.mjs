@@ -1,0 +1,74 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {mkdtemp,realpath,rm,readFile} from 'node:fs/promises';import{tmpdir}from'node:os';import{join}from'node:path';
+import{canonicalCoreFixture}from'../helpers/core-fixture.mjs';import{fixtureReply}from'../core-runtime/host.mjs';import{startFictionalServer}from'../server.mjs';
+import{FictionalFeishuQueue}from'./queue.mjs';import{fictionalCoreExecutor}from'./ingress.mjs';
+import{publishFictionalEvening}from'./evening-push.mjs';import{fictionalNotificationReady,startFictionalNotificationPump}from'./notifications.mjs';
+import{makeFictionalChannelBackup,restoreFictionalChannelBackup,verifyFictionalChannelBackup}from'./backup.mjs';
+import{makeAccessExpiryNotification}from'./access-expiry.mjs';import{historyDigest}from'../history.mjs';
+import{createSandboxSdkClient,sendSandboxSdkReply}from'../feishu-sdk/outbound.mjs';
+import{spawn}from'node:child_process';import{once}from'node:events';import{pathToFileURL}from'node:url';
+process.env.TZ='Asia/Shanghai';const core=canonicalCoreFixture(),date='2026-11-27',target={actorId:'fictional-evening-owner',chatId:'fictional-evening-chat',client:'phone'};
+async function fixture(t,{sdkPush=false}={}){
+ const root=await realpath(await mkdtemp(join(tmpdir(),'lifeops-evening-push-'))),deliveries=[],requests=[];let folder=join(root,'original'),time=new Date(date+'T20:59:00+08:00'),service,queue,sdk,lose=false,models=0,assessments=0;
+ const open=async create=>{
+  service=await startFictionalServer({folder:join(folder,'Core'),accessMode:'fixture-open',morningNow:()=>time,morningIntervalMs:0,coreRuntime:{
+   ...core.options().coreRuntime,now:()=>time,fixtureResponses:()=>{models++;return[fixtureReply('虚构背景已保留。')];},
+   afterCanonical:async({command})=>{if(command.id==='seed-original-debt'){assessments++;await service.store.backend.host.store.checkPunishments(time);}}
+  }});
+  queue=await FictionalFeishuQueue.open({folder:join(folder,'Queue'),create,fixtureOnly:true,now:()=>time,execute:fictionalCoreExecutor(service),notificationReady:fictionalNotificationReady(service,()=>time),notificationPolicy:()=>service.store.snapshot().morningPolicy,push:async envelope=>{deliveries.push(structuredClone(envelope));if(sdkPush)await sendSandboxSdkReply(sdk,envelope,{now:time});if(lose&&envelope.notification){lose=false;throw Error('Fictional evening acknowledgement lost');}}});
+  sdk=createSandboxSdkClient({request:async request=>{const{paramsSerializer,...safe}=request;requests.push(structuredClone(safe));return{code:0,data:{message_id:'fictional-evening-'+requests.length}};}},queue);
+ };await open(true);await service.store.submit({id:'evening-policy',client:'mac-a',type:'configureMorning',enabled:true,timeZone:'Asia/Shanghai',quietStart:'22:00',quietEnd:'07:00',expectedVersion:0});
+ t.after(async()=>{await queue.close();await service.close();await rm(root,{recursive:true,force:true});});
+ return{root,deliveries,requests,get service(){return service;},get queue(){return queue;},get models(){return models;},get assessments(){return assessments;},get time(){return time;},set time(value){time=new Date(value);},set lose(value){lose=value;},publish:()=>publishFictionalEvening(service,queue,target),async reopen(){await queue.close();await service.close();await open(false);},async restore(backup){await queue.close();await service.close();folder=join(root,'restored');await restoreFictionalChannelBackup(folder,backup,core.options().coreRuntime);await open(false);}};
+}
+const pushed=f=>f.deliveries.filter(row=>row.notification);
+test('21:00 creates one original evening snapshot under concurrent ticks, without changing tasks or habit records',async t=>{
+ const f=await fixture(t),host=f.service.store.backend.host;const habit=await host.store.createHabit({name:'虚构晚间剪纸',frequencyUnit:'day',frequencyInterval:1,targetCount:1,startDate:date});await host.store.recordHabitStatus(habit.id,'done',date);
+ assert.equal((await f.publish()).queued,false);const before=await host.files.snapshotFiles();f.time=date+'T21:00:00+08:00';const runs=await Promise.all([f.publish(),f.publish(),f.publish()]);assert.equal(runs.filter(r=>!r.replayed).length,1);assert.equal(f.service.store.snapshot().eveningReports.length,1);assert.equal(f.queue.inspect().notifications.length,1);await f.queue.drain();assert.equal(pushed(f).length,1);assert.match(pushed(f)[0].notification.text,/习惯已完成 1\/1 项/u);assert.match(pushed(f)[0].notification.text,/快照生成于/u);assert.deepEqual(await host.files.snapshotFiles(),before);assert.equal(f.models,0);assert.equal(f.assessments,0);
+});
+test('an original money compensation balance is reported without a second habit assessment or debt write',async t=>{
+ const f=await fixture(t);f.time=date+'T21:00:00+08:00';const host=f.service.store.backend.host;
+ await host.store.createHabit({name:'虚构原储蓄',frequencyUnit:'day',frequencyInterval:1,targetCount:1,startDate:date,punishment:{enabled:true,rules:[{kind:'save_money',amount:50,currency:'CNY'}]}});
+ await f.service.store.submit({id:'seed-original-debt',client:'mac-a',type:'startChat',content:'只保留这句虚构背景，不新增任务。'});assert.equal(f.assessments,1);
+ const before=await host.files.snapshotFiles(),models=f.models;await f.publish();await f.queue.drain();const report=f.service.store.snapshot().eveningReports[0];assert.equal(report.facts.debt.count,1);assert.equal(report.facts.debt.due.CNY,50);assert.match(pushed(f)[0].notification.text,/应存 50 元/u);assert.equal(f.assessments,1);assert.equal(f.models,models);assert.deepEqual(await host.files.snapshotFiles(),before);
+});
+test('a lost SDK acknowledgement retries the same evening ID and UUID after reopen without regenerating facts',async t=>{
+ const f=await fixture(t,{sdkPush:true});f.time=date+'T21:03:00+08:00';await f.publish();f.lose=true;await assert.rejects(f.queue.drain(),/acknowledgement lost/);const state=f.service.store.snapshot(),row=f.queue.inspect().notifications[0];await f.reopen();f.time=date+'T21:04:00+08:00';assert.equal((await f.publish()).replayed,true);await f.queue.drain();assert.deepEqual(f.service.store.snapshot(),state);assert.equal(pushed(f)[0].id,pushed(f)[1].id);assert.equal(f.requests[0].data.uuid,f.requests[1].data.uuid);assert.equal(f.queue.inspect().notifications[0].deliveryReservations.length,1);assert.equal(f.queue.apiUsage().attempts,2);assert.equal(f.models,0);
+});
+test('independent combined restore preserves an unsent evening and rejects a rewritten source even after an outer rehash',async t=>{
+ const f=await fixture(t);f.time=date+'T21:05:00+08:00';await f.publish();const backup=await makeFictionalChannelBackup(f.service,f.queue),tampered=structuredClone(backup),row=tampered.queue.notifications[0];row.report.facts.text='虚构伪造的已完成结论';row.report.factsDigest=historyDigest(row.report.facts);row.receipt.factsDigest=row.report.factsDigest;row.sourceDigest=historyDigest({report:row.report,receipt:row.receipt});const{eveningPushText}=await import('./evening-push.mjs');row.text=eveningPushText(row.report);const{payloadSha256,...payload}=tampered;tampered.payloadSha256=historyDigest(payload);assert.throws(()=>verifyFictionalChannelBackup(tampered,f.service.store.backend.host.core),/saved report/u);
+ await f.restore(backup);await f.queue.drain();assert.equal(pushed(f).length,1);assert.equal(f.service.store.snapshot().eveningReports.length,1);assert.equal((await f.publish()).replayed,true);await f.queue.drain();assert.equal(pushed(f).length,1);
+});
+test('quiet, disabled and cross-day old evening reports stay unsent while user replies can still complete',async t=>{
+ const f=await fixture(t);f.time=date+'T21:05:00+08:00';await f.publish();f.time=date+'T22:00:00+08:00';await f.queue.drain();assert.equal(pushed(f).length,0);
+ await f.queue.enqueue({eventId:'fictional-evening-chat',messageId:'fictional-evening-message',actorId:target.actorId,chatId:target.chatId,client:'phone',text:'虚构夜间灵感'});await f.queue.drain();assert.equal(f.deliveries.filter(r=>r.event).length,1);
+ f.time=date+'T21:06:00+08:00';await f.service.store.submit({id:'evening-disable',client:'mac-a',type:'configureMorning',enabled:false,timeZone:'Asia/Shanghai',quietStart:'22:00',quietEnd:'07:00',expectedVersion:1});await f.queue.drain();assert.equal(pushed(f).length,0);
+ f.time='2026-11-28T21:05:00+08:00';await f.service.store.submit({id:'evening-enable',client:'mac-a',type:'configureMorning',enabled:true,timeZone:'Asia/Shanghai',quietStart:'22:00',quietEnd:'07:00',expectedVersion:2});await f.queue.drain();assert.equal(pushed(f).length,0);await f.publish();await f.queue.drain();assert.equal(pushed(f).length,1);assert.equal(pushed(f)[0].notification.report.date,'2026-11-28');
+});
+test('afternoon reminders reserve the evening slot and SDK user replies remain outside the daily proactive limit',async t=>{
+ const f=await fixture(t,{sdkPush:true});f.time=date+'T13:00:00+08:00';
+ for(let i=0;i<3;i++)await f.queue.enqueueNotification(makeAccessExpiryNotification({realmId:'00000000-0000-4000-8000-000000000000',devices:[{id:'00000000-0000-4000-8000-00000000000'+i,client:'phone',label:'虚构名额'+i,role:'device',createdAt:+f.time-27*86400000,expiresAt:+f.time+3*86400000,revokedAt:null}]},target));
+ // Use an explicit current-auth fixture for these synthetic expiry rows only.
+ const ready=f.queue.notificationReady;f.queue.notificationReady=row=>row.kind==='access-expiry'?true:ready(row);await f.queue.drain();assert.equal(pushed(f).length,2);f.time=date+'T21:05:00+08:00';await f.publish();await f.queue.drain();assert.equal(pushed(f).length,3);assert.equal(pushed(f).at(-1).notification.kind,'evening');
+ for(let i=0;i<5;i++){await f.queue.enqueue({eventId:'fictional-evening-slot-chat-'+i,messageId:'fictional-evening-slot-message-'+i,actorId:target.actorId,chatId:target.chatId,client:'phone',text:'虚构主动续聊'+i});await f.queue.drain();}assert.equal(f.deliveries.filter(r=>r.event).length,5);assert.equal(f.queue.apiUsage().attempts,8);assert.equal(f.requests.length,8);
+});
+test('a source failure cannot block an already queued user reply; the coalesced pump closes cleanly',async t=>{
+ const f=await fixture(t);f.time=date+'T21:05:00+08:00';f.service.tickEvening=async()=>{throw Error('Fictional pending source');};await f.queue.enqueue({eventId:'fictional-evening-source-error',messageId:'fictional-evening-source-error-message',actorId:target.actorId,chatId:target.chatId,client:'phone',text:'虚构先保留原话'});
+ const pump=startFictionalNotificationPump({service:f.service,queue:f.queue,target,intervalMs:0});try{assert.strictEqual(pump.ready,pump.tick());await assert.rejects(pump.ready,/report source/u);assert.equal(f.deliveries.filter(r=>r.event).length,1);assert.equal(f.queue.inspect().notifications.length,0);assert(pump.lastFailure);}finally{await pump.close();}await assert.rejects(pump.tick(),/closed/u);
+});
+test('an evening uncertain for 55 minutes is held for reconciliation while a new SDK user reply can still deliver',async t=>{
+ const f=await fixture(t,{sdkPush:true});f.time=date+'T21:00:00+08:00';await f.publish();f.lose=true;await assert.rejects(f.queue.drain(),/acknowledgement lost/u);const row=f.queue.inspect().notifications[0];f.time=date+'T21:56:00+08:00';await f.publish();await f.queue.drain();assert.equal(f.requests.length,1);assert.deepEqual(f.queue.inspect().notifications[0],row);await f.queue.enqueue({eventId:'fictional-long-evening',messageId:'fictional-long-evening-message',actorId:target.actorId,chatId:target.chatId,client:'phone',text:'虚构55分钟后仍要接续'});await f.queue.drain();assert.equal(f.requests.length,2);assert.equal(f.queue.inspect().events[0].firstPushAt,f.time.toISOString());assert.equal(f.service.store.snapshot().eveningReports.length,1);
+});
+test('SIGKILL after saving the report but before the outbox reopens the original one without deleting locks',async t=>{
+ const f=await fixture(t);f.time=date+'T21:05:00+08:00';await f.queue.close();await f.service.close();const server=pathToFileURL(new URL('../server.mjs',import.meta.url).pathname).href;
+ const source=`import{startFictionalServer}from ${JSON.stringify(server)};const s=await startFictionalServer({folder:process.argv[1],accessMode:'fixture-open',morningIntervalMs:0,morningNow:()=>new Date(process.argv[3]),coreRuntime:{bundleDirectory:process.argv[2]}});const r=await s.tickEvening();process.send({checkpoint:'evening-saved-before-outbox',fixtureOnly:true,id:r.receipt.eveningId});await new Promise(()=>{});`;
+ const child=spawn(process.execPath,['--input-type=module','-e',source,join(f.root,'original/Core'),core.options().coreRuntime.bundleDirectory,f.time.toISOString()],{stdio:['ignore','ignore','pipe','ipc']}),exit=once(child,'exit');let stderr='',timer;child.stderr.on('data',chunk=>stderr+=chunk);t.after(()=>{if(child.exitCode===null&&child.signalCode===null)child.kill('SIGKILL');});const checkpoint=await Promise.race([once(child,'message').then(([value])=>value),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Evening child did not save')),8000);})]).finally(()=>clearTimeout(timer));assert.equal(checkpoint.checkpoint,'evening-saved-before-outbox');assert.equal(checkpoint.fixtureOnly,true);child.kill('SIGKILL');assert.deepEqual(await exit,[null,'SIGKILL']);assert(!stderr.includes('Error:'));await f.reopen();assert.equal(f.queue.inspect().notifications.length,0);assert.equal(f.service.store.snapshot().eveningReports.length,1);await f.publish();await f.queue.drain();assert.equal(pushed(f).length,1);assert.equal(pushed(f)[0].notification.report.id,checkpoint.id);assert.equal(f.models,0);
+});
+test('changing the report time zone holds the frozen old-zone notification instead of reinterpreting its date',async t=>{
+ const f=await fixture(t);f.time=date+'T21:05:00+08:00';await f.publish();const original=f.queue.inspect().notifications[0];await f.service.store.submit({id:'evening-zone-change',client:'mac-a',type:'configureMorning',enabled:true,timeZone:'Asia/Tokyo',quietStart:'23:00',quietEnd:'07:00',expectedVersion:1});await f.queue.drain();assert.equal(pushed(f).length,0);assert.deepEqual(f.queue.inspect().notifications[0],original);
+});
+test('external commands cannot invent a service evening report or occupy its daily operation identifier',async t=>{
+ const f=await fixture(t),host=f.service.store.backend.host,before=await host.files.snapshotFiles(),state=f.service.store.snapshot();
+ for(const command of[{id:'external-evening',client:'phone',type:'publishEvening',date},{id:'lifeops-system-evening-'+date,client:'phone',type:'publishEvening',date},{id:'fake-service-evening',client:'service',type:'publishEvening',date}])await assert.rejects(f.service.store.submit(command));
+ assert.deepEqual(f.service.store.snapshot(),state);assert.deepEqual(await host.files.snapshotFiles(),before);f.time=date+'T21:00:00+08:00';await f.publish();await f.queue.drain();assert.equal(pushed(f).length,1);assert.match(pushed(f)[0].notification.text,/21:00/u);
+});

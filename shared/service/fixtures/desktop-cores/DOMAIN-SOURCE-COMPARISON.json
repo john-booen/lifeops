@@ -1,0 +1,230 @@
+{
+  "fixtureOnly": true,
+  "rows": [
+    {
+      "path": "src/types.ts",
+      "versions": [
+        {
+          "commit": "4330dfa49f67ff8936cf68bd98eb794c659f37a0",
+          "sha256": "879f1e7c1962408d4934b10b0847899a2c2359d121f8e2702d77e1121635f114"
+        },
+        {
+          "commit": "3461c68b5c3e2ae75d644b3ac0fe3424ff2c9198",
+          "sha256": "879f1e7c1962408d4934b10b0847899a2c2359d121f8e2702d77e1121635f114"
+        },
+        {
+          "commit": "940352f7d059589fec2290e45bfd1cdd56de48f7",
+          "sha256": "879f1e7c1962408d4934b10b0847899a2c2359d121f8e2702d77e1121635f114"
+        },
+        {
+          "commit": "8fc8368d4cd935d173028304d89edbf77f1336e0",
+          "sha256": "879f1e7c1962408d4934b10b0847899a2c2359d121f8e2702d77e1121635f114"
+        },
+        {
+          "commit": "5e8b0f30e6b182a1c0baafea5bbc4cb399d84e2f",
+          "sha256": "879f1e7c1962408d4934b10b0847899a2c2359d121f8e2702d77e1121635f114"
+        }
+      ]
+    },
+    {
+      "path": "src/store/taskSlice.ts",
+      "versions": [
+        {
+          "commit": "4330dfa49f67ff8936cf68bd98eb794c659f37a0",
+          "sha256": "7ed17f31151ee6ab468dda5391a56c3e25c3d7d1db7e256549d8791fc2aa44eb"
+        },
+        {
+          "commit": "3461c68b5c3e2ae75d644b3ac0fe3424ff2c9198",
+          "sha256": "7ed17f31151ee6ab468dda5391a56c3e25c3d7d1db7e256549d8791fc2aa44eb"
+        },
+        {
+          "commit": "940352f7d059589fec2290e45bfd1cdd56de48f7",
+          "sha256": "7ed17f31151ee6ab468dda5391a56c3e25c3d7d1db7e256549d8791fc2aa44eb"
+        },
+        {
+          "commit": "8fc8368d4cd935d173028304d89edbf77f1336e0",
+          "sha256": "7ed17f31151ee6ab468dda5391a56c3e25c3d7d1db7e256549d8791fc2aa44eb"
+        },
+        {
+          "commit": "5e8b0f30e6b182a1c0baafea5bbc4cb399d84e2f",
+          "sha256": "7ed17f31151ee6ab468dda5391a56c3e25c3d7d1db7e256549d8791fc2aa44eb"
+        }
+      ]
+    },
+    {
+      "path": "src/store/habitSlice.ts",
+      "versions": [
+        {
+          "commit": "4330dfa49f67ff8936cf68bd98eb794c659f37a0",
+          "sha256": "5518f00c8b58d4c90257ee5a1302ab309c8979941fd617b77799f9a4350cc6f8"
+        },
+        {
+          "commit": "3461c68b5c3e2ae75d644b3ac0fe3424ff2c9198",
+          "sha256": "5518f00c8b58d4c90257ee5a1302ab309c8979941fd617b77799f9a4350cc6f8"
+        },
+        {
+          "commit": "940352f7d059589fec2290e45bfd1cdd56de48f7",
+          "sha256": "5518f00c8b58d4c90257ee5a1302ab309c8979941fd617b77799f9a4350cc6f8"
+        },
+        {
+          "commit": "8fc8368d4cd935d173028304d89edbf77f1336e0",
+          "sha256": "5518f00c8b58d4c90257ee5a1302ab309c8979941fd617b77799f9a4350cc6f8"
+        },
+        {
+          "commit": "5e8b0f30e6b182a1c0baafea5bbc4cb399d84e2f",
+          "sha256": "5518f00c8b58d4c90257ee5a1302ab309c8979941fd617b77799f9a4350cc6f8"
+        }
+      ]
+    },
+    {
+      "path": "src/store/sourceSlice.ts",
+      "versions": [
+        {
+          "commit": "4330dfa49f67ff8936cf68bd98eb794c659f37a0",
+          "sha256": "998ab3e763daebac8a67e6373048ca619a283e57d6b92f65324357789b05554d"
+        },
+        {
+          "commit": "3461c68b5c3e2ae75d644b3ac0fe3424ff2c9198",
+          "sha256": "998ab3e763daebac8a67e6373048ca619a283e57d6b92f65324357789b05554d"
+        },
+        {
+          "commit": "940352f7d059589fec2290e45bfd1cdd56de48f7",
+          "sha256": "998ab3e763daebac8a67e6373048ca619a283e57d6b92f65324357789b05554d"
+        },
+        {
+          "commit": "8fc8368d4cd935d173028304d89edbf77f1336e0",
+          "sha256": "998ab3e763daebac8a67e6373048ca619a283e57d6b92f65324357789b05554d"
+        },
+        {
+          "commit": "5e8b0f30e6b182a1c0baafea5bbc4cb399d84e2f",
+          "sha256": "998ab3e763daebac8a67e6373048ca619a283e57d6b92f65324357789b05554d"
+        }
+      ]
+    },
+    {
+      "path": "src/dataFoundation/taskPersistence.ts",
+      "versions": [
+        {
+          "commit": "4330dfa49f67ff8936cf68bd98eb794c659f37a0",
+          "sha256": "860e4782e72c19d5baaab6bae51d5afe670b3ea60bb616f24c77cfd6bbf55b59"
+        },
+        {
+          "commit": "3461c68b5c3e2ae75d644b3ac0fe3424ff2c9198",
+          "sha256": "860e4782e72c19d5baaab6bae51d5afe670b3ea60bb616f24c77cfd6bbf55b59"
+        },
+        {
+          "commit": "940352f7d059589fec2290e45bfd1cdd56de48f7",
+          "sha256": "860e4782e72c19d5baaab6bae51d5afe670b3ea60bb616f24c77cfd6bbf55b59"
+        },
+        {
+          "commit": "8fc8368d4cd935d173028304d89edbf77f1336e0",
+          "sha256": "860e4782e72c19d5baaab6bae51d5afe670b3ea60bb616f24c77cfd6bbf55b59"
+        },
+        {
+          "commit": "5e8b0f30e6b182a1c0baafea5bbc4cb399d84e2f",
+          "sha256": "860e4782e72c19d5baaab6bae51d5afe670b3ea60bb616f24c77cfd6bbf55b59"
+        }
+      ]
+    },
+    {
+      "path": "src/taskSchedule.ts",
+      "versions": [
+        {
+          "commit": "4330dfa49f67ff8936cf68bd98eb794c659f37a0",
+          "sha256": "fdfcff69383c2eee131d1c061b93a58fa8ef87da827a791e9f89fc9d32e6fc62"
+        },
+        {
+          "commit": "3461c68b5c3e2ae75d644b3ac0fe3424ff2c9198",
+          "sha256": "fdfcff69383c2eee131d1c061b93a58fa8ef87da827a791e9f89fc9d32e6fc62"
+        },
+        {
+          "commit": "940352f7d059589fec2290e45bfd1cdd56de48f7",
+          "sha256": "fdfcff69383c2eee131d1c061b93a58fa8ef87da827a791e9f89fc9d32e6fc62"
+        },
+        {
+          "commit": "8fc8368d4cd935d173028304d89edbf77f1336e0",
+          "sha256": "fdfcff69383c2eee131d1c061b93a58fa8ef87da827a791e9f89fc9d32e6fc62"
+        },
+        {
+          "commit": "5e8b0f30e6b182a1c0baafea5bbc4cb399d84e2f",
+          "sha256": "fdfcff69383c2eee131d1c061b93a58fa8ef87da827a791e9f89fc9d32e6fc62"
+        }
+      ]
+    },
+    {
+      "path": "src/features/tasks/scheduleUpdate.ts",
+      "versions": [
+        {
+          "commit": "4330dfa49f67ff8936cf68bd98eb794c659f37a0",
+          "sha256": "b728a3f23590dcd93a41d614580e8b36049dd5e23ac34638cb6a4a94224f99f8"
+        },
+        {
+          "commit": "3461c68b5c3e2ae75d644b3ac0fe3424ff2c9198",
+          "sha256": "b728a3f23590dcd93a41d614580e8b36049dd5e23ac34638cb6a4a94224f99f8"
+        },
+        {
+          "commit": "940352f7d059589fec2290e45bfd1cdd56de48f7",
+          "sha256": "b728a3f23590dcd93a41d614580e8b36049dd5e23ac34638cb6a4a94224f99f8"
+        },
+        {
+          "commit": "8fc8368d4cd935d173028304d89edbf77f1336e0",
+          "sha256": "b728a3f23590dcd93a41d614580e8b36049dd5e23ac34638cb6a4a94224f99f8"
+        },
+        {
+          "commit": "5e8b0f30e6b182a1c0baafea5bbc4cb399d84e2f",
+          "sha256": "b728a3f23590dcd93a41d614580e8b36049dd5e23ac34638cb6a4a94224f99f8"
+        }
+      ]
+    },
+    {
+      "path": "src/features/habits/targets.ts",
+      "versions": [
+        {
+          "commit": "4330dfa49f67ff8936cf68bd98eb794c659f37a0",
+          "sha256": "bea74e89a464a05b59be647453ee62061837dfcdc842e5eda33f12c143a69d2f"
+        },
+        {
+          "commit": "3461c68b5c3e2ae75d644b3ac0fe3424ff2c9198",
+          "sha256": "bea74e89a464a05b59be647453ee62061837dfcdc842e5eda33f12c143a69d2f"
+        },
+        {
+          "commit": "940352f7d059589fec2290e45bfd1cdd56de48f7",
+          "sha256": "bea74e89a464a05b59be647453ee62061837dfcdc842e5eda33f12c143a69d2f"
+        },
+        {
+          "commit": "8fc8368d4cd935d173028304d89edbf77f1336e0",
+          "sha256": "bea74e89a464a05b59be647453ee62061837dfcdc842e5eda33f12c143a69d2f"
+        },
+        {
+          "commit": "5e8b0f30e6b182a1c0baafea5bbc4cb399d84e2f",
+          "sha256": "bea74e89a464a05b59be647453ee62061837dfcdc842e5eda33f12c143a69d2f"
+        }
+      ]
+    },
+    {
+      "path": "src/features/ideas/notes.ts",
+      "versions": [
+        {
+          "commit": "4330dfa49f67ff8936cf68bd98eb794c659f37a0",
+          "sha256": "ebc1f7979c23c7d53402d392f9c1fcee8b9756e9e349e433bb1b24eff9e55eca"
+        },
+        {
+          "commit": "3461c68b5c3e2ae75d644b3ac0fe3424ff2c9198",
+          "sha256": "ebc1f7979c23c7d53402d392f9c1fcee8b9756e9e349e433bb1b24eff9e55eca"
+        },
+        {
+          "commit": "940352f7d059589fec2290e45bfd1cdd56de48f7",
+          "sha256": "ebc1f7979c23c7d53402d392f9c1fcee8b9756e9e349e433bb1b24eff9e55eca"
+        },
+        {
+          "commit": "8fc8368d4cd935d173028304d89edbf77f1336e0",
+          "sha256": "ebc1f7979c23c7d53402d392f9c1fcee8b9756e9e349e433bb1b24eff9e55eca"
+        },
+        {
+          "commit": "5e8b0f30e6b182a1c0baafea5bbc4cb399d84e2f",
+          "sha256": "ebc1f7979c23c7d53402d392f9c1fcee8b9756e9e349e433bb1b24eff9e55eca"
+        }
+      ]
+    }
+  ]
+}

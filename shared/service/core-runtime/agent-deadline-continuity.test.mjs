@@ -1,0 +1,31 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,realpath,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join,dirname,resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {buildFictionalCore} from './build.mjs';
+import {fixtureReply} from './host.mjs';
+import {startFictionalServer} from '../server.mjs';
+import {makeCoreFictionalBackup,restoreCoreFictionalBackup,verifyCoreFictionalBackup} from './backup.mjs';
+
+const here=dirname(fileURLToPath(import.meta.url));
+test('chat preserves a period and separate deadline through cross-client approval, restart and independent restore',async t=>{
+  const root=await realpath(await mkdtemp(join(tmpdir(),'lifeops-agent-deadline-chain-'))),bundleDirectory=join(root,'build');let service,restored,modelCalls=0;
+  t.after(async()=>{await restored?.close();await service?.close();await rm(root,{recursive:true,force:true});});
+  const built=await buildFictionalCore({coreRoot:process.env.LIFEOPS_CORE_SOURCE||resolve(here,'../../../../lifeops'),outdir:bundleDirectory});
+  const options={folder:join(root,'service'),accessMode:'fixture-open',morningIntervalMs:0,coreRuntime:{bundleDirectory,fixtureResponses:({command,state})=>command.id==='deadline-create'?[fixtureReply('',[{id:'fictional-shared-deadline-create',name:'create_task',arguments:{title:'虚构三端跨月整理',date:'2026-11-25',endDate:'2026-12-02',scheduleMode:'window',dueDate:'2026-12-03',dueTime:'17:30'}}]),fixtureReply('虚构：期间与独立必须截止已保存。')]:command.id==='deadline-preview'?[fixtureReply('',[{id:'fictional-shared-deadline-preview',name:'update_tasks',arguments:{updates:[{taskIdOrTitle:state.tasks[0].id,dueTime:'18:00'}]}}])]:[]}};
+  const attach=()=>{const host=service.store.backend.host,run=host.runTurn;host.runTurn=async input=>{const result=await run(input);modelCalls+=result.requests.length;return result;};};
+  const send=async(command,target=service)=>{const response=await fetch(target.origin+'/api/commands',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(command)}),body=await response.json();assert.equal(response.status,200,body.error);return body;};
+  service=await startFictionalServer(options);attach();
+  const captured=await send({id:'deadline-capture',client:'phone',type:'capture',content:'虚构：这周到下月分次整理，另有必须交付期限。'}),conversationId=captured.receipt.conversationId;
+  const created=await send({id:'deadline-create',client:'mac-b',type:'chat',conversationId,content:'创建虚构三端跨月整理，11月25日至12月2日分次做，另有12月3日17:30必须截止，不安排每天固定时段。'});
+  const coreBefore=(await service.store.backend.host.store.readTaskDb({readOnly:true})).tasks[0];
+  assert.equal(coreBefore.dueDate,'2026-12-03');assert.equal(coreBefore.dueTime,'17:30');assert.equal(coreBefore.endDate,'2026-12-02');assert.equal(coreBefore.scheduleMode,'window');assert(!coreBefore.time&&!coreBefore.startTime&&!coreBefore.endTime);
+  const preview=await send({id:'deadline-preview',client:'mac-b',type:'chat',conversationId,content:'刚才那条的必须截止时刻改为18:00，其余不变，先给确认卡。'});assert.deepEqual(preview.state.tasks,created.state.tasks);assert.equal(preview.state.confirmations.length,1);const card=preview.state.confirmations[0];assert.equal(card.status,'pending');assert(card.action.content.includes('17:30')&&card.action.content.includes('18:00')&&card.action.content.includes('2026-12-03'));
+  await service.close();service=await startFictionalServer(options);attach();const callsBefore=modelCalls;
+  const saved=await send({id:'deadline-phone-confirm',client:'phone',type:'chat',conversationId,content:'确定'});assert.equal(modelCalls,callsBefore);const current=(await service.store.backend.host.store.readTaskDb({readOnly:true})).tasks[0];assert.equal(current.dueTime,'18:00');const{dueTime,updatedAt,...rest}=current,{dueTime:oldTime,updatedAt:oldUpdated,...before}=coreBefore;assert.deepEqual(rest,before);assert.equal(saved.state.tasks[0].version,2);
+  const duplicate=await send({id:'deadline-mac-repeat',client:'mac-a',type:'confirm',confirmationId:card.id});assert(duplicate.receipt.replayed);assert.deepEqual(duplicate.state.tasks,saved.state.tasks);assert.equal(modelCalls,callsBefore);
+  const backup=await makeCoreFictionalBackup(service.store);verifyCoreFictionalBackup(backup,service.store.backend.host.core);const destination=join(root,'restored');await restoreCoreFictionalBackup(destination,backup,{bundleDirectory});restored=await startFictionalServer({folder:destination,accessMode:'fixture-open',morningIntervalMs:0,coreRuntime:{bundleDirectory}});assert.deepEqual(restored.store.snapshot().tasks,service.store.snapshot().tasks);assert.deepEqual((await restored.store.backend.host.store.readTaskDb({readOnly:true})).tasks,[current]);
+  assert.equal(restored.store.snapshot().confirmations[0].status,'saved');
+});

@@ -1,0 +1,36 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,realpath,readFile,writeFile,rm,readdir,lstat} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join,dirname,isAbsolute} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
+import {spawn,spawnSync} from 'node:child_process';
+import {once} from 'node:events';
+import {startFictionalServer} from '../server.mjs';
+import {loadFictionalCore} from './host.mjs';
+
+const here=dirname(fileURLToPath(import.meta.url)),sha=b=>createHash('sha256').update(b).digest('hex');
+async function waitFor(read){const end=Date.now()+20000;while(Date.now()<end){const value=await read();if(value)return value;await new Promise(r=>setTimeout(r,40));}throw Error('Original fictional CLI missed deletion boundary');}
+async function seed(folder,bundle){const s=await startFictionalServer({folder,accessMode:'fixture-open',morningIntervalMs:0,coreRuntime:{bundleDirectory:bundle,fixtureResponses:()=>{throw Error('No model for direct forms');}}});try{for(const id of ['cli-form-first','cli-form-other'])await s.store.submit({id,client:'mac-a',type:'createManualTask',input:{title:'虚构CLI同名任务',date:'2026-11-29',dueDate:'2026-12-03',dueTime:'17:30'}});const row=s.store.snapshot().tasks[0],receipt=await s.store.submit({id:'cli-form-preview',client:'mac-a',type:'proposeTaskDelete',taskId:row.id,taskTitle:row.title,expectedVersion:row.version});return s.store.snapshot().confirmations.find(c=>c.id===receipt.confirmationId);}finally{await s.close();}}
+async function tree(root,prefix=''){const rows=[];for(const name of(await readdir(root)).sort()){const path=join(root,name),relative=prefix+name,s=await lstat(path);assert(!s.isSymbolicLink());if(s.isDirectory())rows.push(...await tree(path,relative+'/'));else rows.push({path:relative,sha256:sha(await readFile(path))});}return rows;}
+test('original CLI SIGKILL after native deletion verification but before shared acknowledgement resumes one frozen form action',async t=>{
+ const bundle=await realpath(process.env.LIFEOPS_CORE_PREBUILT),{core}=await loadFictionalCore(bundle),root=await realpath(await mkdtemp(join(tmpdir(),'lifeops-form-delete-cli-'))),folder=join(root,'Core'),owner=join(root,'Owner'),gate=join(root,'verified.json'),preload=join(root,'hold.mjs'),children=[];
+ t.after(async()=>{for(const e of children)if(e.child.exitCode===null&&e.child.signalCode===null){e.child.kill('SIGKILL');await e.exited;}await rm(root,{recursive:true,force:true});});
+ const card=await seed(folder,bundle),operationId='confirmed:'+card.action.id,dummy=new core.LifeOpsStore({vault:{}},structuredClone(core.DEFAULT_SETTINGS)),task=join(folder,'CoreVault',dummy.taskDbPath()),mirror=join(folder,'CoreVault',dummy.taskMirrorPath()),ledger=join(folder,'CoreVault',new core.OperationLedger(dummy).filePath);
+ await writeFile(preload,`import{loadFictionalCore}from${JSON.stringify(new URL('./host.mjs',import.meta.url).href)};import{writeFile}from'node:fs/promises';const{core}=await loadFictionalCore(process.env.LIFEOPS_DELETE_FIXTURE_BUNDLE),verify=core.OperationLedger.prototype.verify;core.OperationLedger.prototype.verify=async function(id,...args){const result=await verify.call(this,id,...args);if(id===process.env.LIFEOPS_DELETE_FIXTURE_OPERATION){await writeFile(process.env.LIFEOPS_DELETE_FIXTURE_GATE,JSON.stringify({fixtureOnly:true,nativeDeleteVerified:true}));await new Promise(()=>setInterval(()=>{},1000));}return result;};`);
+ const start=async hold=>{const child=spawn(process.execPath,[...(hold?['--import',preload]:[]),join(here,'../server.mjs'),'--fictional','--core-bundle',bundle,'--data-dir',folder,'--port','0',...(hold?['--owner-vault',owner]:[])],{env:{...process.env,LIFEOPS_DELETE_FIXTURE_BUNDLE:bundle,LIFEOPS_DELETE_FIXTURE_OPERATION:operationId,LIFEOPS_DELETE_FIXTURE_GATE:gate},stdio:['ignore','pipe','pipe']});let out='',error='';child.stdout.on('data',b=>out+=b);child.stderr.on('data',b=>error+=b);const exited=once(child,'exit'),entry={child,exited};children.push(entry);const ready=await waitFor(()=>{if(child.exitCode!==null||child.signalCode!==null)throw Error('Original CLI exited: '+error);try{return JSON.parse(out.trim().split('\n')[0]);}catch{return null;}});return{...entry,origin:ready.origin};};
+ const first=await start(true),settings=JSON.parse(await readFile(join(owner,'.obsidian/plugins/lifeops-shared-fictional-lab/data.json'))),command={id:'cli-form-confirm',client:'mac-a',type:'confirm',confirmationId:card.id},headers={'content-type':'application/json',authorization:'Bearer '+settings.deviceToken},controller=new AbortController();
+ const sending=fetch(first.origin+'/api/commands',{method:'POST',headers,body:JSON.stringify(command),signal:controller.signal}).catch(()=>null);
+ await waitFor(async()=>{if(first.child.exitCode!==null||first.child.signalCode!==null)throw Error('CLI exited before verified gate');try{return JSON.parse(await readFile(gate));}catch{return null;}});
+ const raw=JSON.parse(await readFile(ledger)),row=raw.records.find(r=>r.operationId===operationId);assert.equal(row.status,'verified');assert.equal(row.attempts,1);assert.equal(JSON.parse(await readFile(task)).tasks.length,1);const facts=await Promise.all([task,mirror].map(async p=>sha(await readFile(p))));
+ first.child.kill('SIGKILL');assert.equal((await first.exited)[1],'SIGKILL');controller.abort();await sending;
+ const second=await start(false),send=async c=>{const r=await fetch(second.origin+'/api/commands',{method:'POST',headers,body:JSON.stringify(c)});return{http:r.status,...await r.json()};},saved=await send(command);assert.equal(saved.http,200,saved.error);assert(saved.receipt.replayed);assert.equal(saved.receipt.taskId,card.sourceCommand.taskId);assert.deepEqual(await Promise.all([task,mirror].map(async p=>sha(await readFile(p)))),facts);
+ const settled=await Promise.all([task,mirror,ledger].map(async p=>sha(await readFile(p))));assert((await send({...command,id:'cli-form-repeat'})).receipt.replayed);assert.deepEqual(await Promise.all([task,mirror,ledger].map(async p=>sha(await readFile(p)))),settled);assert.equal(JSON.parse(await readFile(ledger)).records.filter(r=>r.operationId===operationId).length,1);
+ second.child.kill('SIGTERM');assert.equal((await second.exited)[0],0);
+});
+test('the actual previous R32 CLI rejects the new form capability before changing the new fictional instance',async t=>{
+ const bundle=await realpath(process.env.LIFEOPS_CORE_PREBUILT),previous=process.env.LIFEOPS_PREVIOUS_RUNTIME;assert(isAbsolute(previous??''),'Provide the accepted previous runtime package');const m=JSON.parse(await readFile(join(previous,'PACKAGE-CONTENTS.json')));assert.equal(m.prototypeCommit,'8504bfdda16a4717420528618554a331743e2de2');
+ const root=await realpath(await mkdtemp(join(tmpdir(),'lifeops-form-delete-old-'))),folder=join(root,'Core');t.after(()=>rm(root,{recursive:true,force:true}));await seed(folder,bundle);const before=await tree(folder);
+ const child=spawnSync(process.execPath,[join(previous,'prototypes/shared-lifeops/server.mjs'),'--fictional','--core-bundle',join(previous,'core'),'--data-dir',folder,'--port','0'],{encoding:'utf8',timeout:20000});assert.notEqual(child.status,0);assert.match(child.stderr,/核心版本或数据协议不匹配/u);assert.deepEqual(await tree(folder),before);
+});

@@ -1,0 +1,51 @@
+import{localFormatHistory}from'./helpers/local-format-history.mjs';const oldFormats=await localFormatHistory();
+import test from 'node:test';import assert from 'node:assert/strict';import {randomUUID} from 'node:crypto';
+import {makeClientBackup,verifyClientBackup,mergeClientBackup} from './client-backup.mjs';
+import {validateClientCommand} from './client-backup.mjs';
+const realm=randomUUID(),snapshot=(change={})=>({fixtureOnly:true,client:'phone',serviceRealm:realm,queue:[],drafts:[],...change});
+const queued=(id,content='  虚构未上传原话\n',sequence=1)=>({id,command:{id,type:'capture',client:'phone',content},status:'pending',at:'2026-11-24T01:55:00+08:00',sequence});
+const draft=(id='draft-one',content='  虚构未提交草稿\n')=>({id,path:'虚构目录/蓝纸.md',content,openedPath:'虚构目录/蓝纸.md',openedVersion:2});
+test('a long thought within the text field limit stays portable beyond the former 32KB boundary and malformed commands can be refused before queueing',async()=>{const content='虚构长思考'.repeat(2400),c={id:'fictional-long-thought',client:'phone',type:'chat',conversationId:'conversation-blue',content};assert(content.length<=16000&&Buffer.byteLength(JSON.stringify(c))>32768);assert.equal(validateClientCommand(c,'phone'),c);const s=snapshot({queue:[{id:c.id,command:c,status:'pending',at:'2026-11-28T04:00:00Z',sequence:1}]}),read=await verifyClientBackup(await makeClientBackup(s));assert.equal(read.snapshot.queue[0].command.content,content);assert.throws(()=>validateClientCommand({...c,type:'unknown'},'phone'));assert.throws(()=>validateClientCommand(c,'mac-b'));});
+test('a local backup preserves exact whitespace, pending IDs, receipts and unsubmitted note drafts',async()=>{
+ const value=snapshot({queue:[queued('capture-one'),{...queued('saved-one','虚构已收到回执',2),status:'synced',receipt:{status:'saved',captureId:'capture-saved-one'}}],drafts:[draft()]}),backup=await makeClientBackup(value),restored=await verifyClientBackup(JSON.stringify(backup));assert.deepEqual(restored.snapshot,value);assert.equal(restored.snapshot.queue[0].command.id,'capture-one');assert.equal(restored.snapshot.drafts[0].content,'  虚构未提交草稿\n');assert.equal(restored.fingerprint,backup.sha256);
+});
+test('corruption, unknown formats, missing originals and credential fields are refused',async()=>{
+ const backup=await makeClientBackup(snapshot({queue:[queued('one')]}));for(const bad of [{...backup,bodyJson:backup.bodyJson+' '},{...backup,format:'unsupported'},...[2,3,4,5].map(v=>({...backup,format:'lifeops-fictional-client-backup-v'+v})),{...backup,deviceToken:'must-not-import'}])await assert.rejects(verifyClientBackup(bad));
+ for(const value of [snapshot({queue:[queued('one'),queued('one')]}),snapshot({queue:[{...queued('one'),noteDraftId:'missing'}]}),snapshot({queue:[{...queued('one'),receipt:{status:'saved',deviceToken:'must-not-export'}}]})])await assert.rejects(makeClientBackup(value));
+});
+test('pending command sequences keep their original IDs while restoring behind independent current work',async()=>{
+ const incoming=snapshot({queue:[queued('restored-later','虚构第二条',2),queued('restored-first','虚构第一条',1)]}),verified=await verifyClientBackup(await makeClientBackup(incoming)),current=snapshot({queue:[queued('current','虚构当前本机',9)]}),result=mergeClientBackup(current,verified);
+ assert.deepEqual(result.snapshot.queue.map(row=>row.id),['current','restored-first','restored-later']);assert.deepEqual(result.snapshot.queue.map(row=>row.sequence),[9,10,11]);assert.equal(result.stats.newPending,2);assert.equal(current.queue.length,1);
+});
+test('restoring the same backup twice does not duplicate queued operations or roll a receipt back to pending',async()=>{
+ const verified=await verifyClientBackup(await makeClientBackup(snapshot({queue:[queued('one')],drafts:[draft()]}))),first=mergeClientBackup(snapshot(),verified),saved=structuredClone(first.snapshot);saved.queue[0].status='synced';saved.queue[0].receipt={status:'saved',captureId:'capture-one'};
+ const second=mergeClientBackup(saved,verified);assert.equal(second.snapshot.queue.length,1);assert.equal(second.snapshot.drafts.length,1);assert.equal(second.snapshot.queue[0].status,'synced');assert.equal(second.stats.newPending,0);assert.equal(second.stats.existingOperations,1);
+});
+test('a changed local draft keeps both originals and rebinds only newly restored local draft links',async()=>{
+ const source=draft(),q={...queued('note-one'),noteDraftId:source.id,command:{id:'note-one',client:'phone',type:'putNote',path:source.path,content:source.content,expectedVersion:2}},verified=await verifyClientBackup(await makeClientBackup(snapshot({queue:[q],drafts:[source]}))),current=snapshot({drafts:[draft('draft-one','虚构当前本机新改字')]}),result=mergeClientBackup(current,verified);
+ assert.equal(result.snapshot.drafts.length,2);assert.equal(result.snapshot.drafts[0].content,'虚构当前本机新改字');assert.equal(result.snapshot.drafts[1].content,source.content);assert.equal(result.snapshot.queue[0].noteDraftId,result.snapshot.drafts[1].id);assert.deepEqual(result.snapshot.queue[0].command,q.command);assert.equal(result.stats.draftCopies,1);
+ const repeated=mergeClientBackup(result.snapshot,verified);assert.equal(repeated.snapshot.drafts.length,2);assert.equal(repeated.snapshot.queue.length,1);
+});
+test('same operation ID with different text rejects the whole merge without changing current data',async()=>{
+ const current=snapshot({queue:[queued('same','虚构本机当前')]}),before=structuredClone(current),verified=await verifyClientBackup(await makeClientBackup(snapshot({queue:[queued('same','虚构备份另一原话')],drafts:[draft()]})));assert.throws(()=>mergeClientBackup(current,verified),/同编号/);assert.deepEqual(current,before);
+});
+test('editing a previously recovered draft keeps that edit and creates one new copy of the old backup',async()=>{
+ const verified=await verifyClientBackup(await makeClientBackup(snapshot({drafts:[draft()]}))),first=mergeClientBackup(snapshot({drafts:[draft('draft-one','虚构当前稿')]}),verified);first.snapshot.drafts[1].content='虚构恢复后又改过的稿';const next=mergeClientBackup(first.snapshot,verified);assert.equal(next.snapshot.drafts.length,3);assert.equal(next.snapshot.drafts[1].content,'虚构恢复后又改过的稿');assert.equal(next.snapshot.drafts[2].content,draft().content);const repeated=mergeClientBackup(next.snapshot,verified);assert.equal(repeated.snapshot.drafts.length,3);
+});
+test('another client or service realm cannot silently attach the backup to current work',async()=>{
+ const verified=await verifyClientBackup(await makeClientBackup(snapshot({queue:[queued('one')]})));assert.throws(()=>mergeClientBackup(snapshot({client:'mac-b'}),verified),/同类设备入口/);assert.throws(()=>mergeClientBackup(snapshot({serviceRealm:randomUUID()}),verified),/另一共享服务/);
+ const empty=snapshot({serviceRealm:null}),result=mergeClientBackup(empty,verified);assert.equal(result.snapshot.serviceRealm,realm);assert.equal(empty.serviceRealm,null);
+});
+test('an unbound offline capture can be recovered without inventing a login or a remote receipt',async()=>{
+ const verified=await verifyClientBackup(await makeClientBackup(snapshot({serviceRealm:null,queue:[queued('offline')]}))),result=mergeClientBackup(snapshot({serviceRealm:null}),verified);assert.equal(result.snapshot.serviceRealm,null);assert.equal(result.snapshot.queue[0].status,'pending');assert.equal(result.snapshot.queue[0].receipt,undefined);assert(!JSON.stringify(result).includes('deviceToken'));
+});
+test('an oversized backup body is refused before parsing or changing a destination',async()=>{
+ const backup={format:'lifeops-fictional-client-backup-v1',fixtureOnly:true,bodyJson:' '.repeat(20*1024*1024+1),sha256:'0'.repeat(64)};await assert.rejects(verifyClientBackup(backup),/20MB/);
+});
+test('a rejected HTTP request remains portable as failed without pretending that a persisted conflict receipt exists',async()=>{
+ const {rejectedClientRow}=oldFormats.clientBackup,original={id:'fictional-rejected-setting',command:{id:'fictional-rejected-setting',client:'phone',type:'configureMorning',enabled:true,timeZone:'Asia/Shanghai',quietStart:'22:00',quietEnd:'07:00',expectedVersion:0},status:'conflict',error:'晨报设置已在另一端更新，请核对当前设置',at:'2026-11-24T00:00:00Z',sequence:1},repaired=rejectedClientRow(original);assert.equal(repaired.status,'failed');assert.equal(repaired.command,original.command);assert.equal(repaired.id,original.id);assert.equal(repaired.receipt,undefined);assert.equal(original.status,'conflict');const backup=await makeClientBackup({fixtureOnly:true,client:'phone',serviceRealm:null,queue:[repaired],drafts:[]});assert.equal((await verifyClientBackup(backup)).snapshot.queue[0].status,'failed');await assert.rejects(makeClientBackup({fixtureOnly:true,client:'phone',serviceRealm:null,queue:[original],drafts:[]}));
+});
+test('legacy rejection repair keeps real persisted conflicts and unrecognized malformed rows unchanged',async()=>{const {rejectedClientRow}=oldFormats.clientBackup;for(const row of [{status:'conflict',receipt:{status:'conflict'},error:'双方保留'},{status:'conflict'},{status:'pending',error:'网络失败'}])assert.equal(rejectedClientRow(row),row);});
+test('a stale task confirmation rejection retains its frozen command and can still be exported after legacy marker repair',async()=>{const {rejectedClientRow}=oldFormats.clientBackup,command={id:'fictional-stale-confirm',client:'phone',type:'confirm',confirmationId:'confirmation-fictional-old'},row={id:command.id,command,status:'conflict',error:'这份确认已过期，当前任务保留',at:'2026-11-24T00:00:00Z',sequence:1},original=structuredClone(row),repaired=rejectedClientRow(row),verified=await verifyClientBackup(await makeClientBackup({fixtureOnly:true,client:'phone',serviceRealm:null,queue:[repaired],drafts:[]}));assert.deepEqual(verified.snapshot.queue[0].command,command);assert.equal(verified.snapshot.queue[0].status,'failed');assert.equal(verified.snapshot.queue[0].receipt,undefined);assert.deepEqual(row,original);});
+
+test('a pending cancellation remains portable and cannot brick the next queue load',async()=>{const c={id:'fictional-cancel',client:'phone',type:'cancelConfirmation',confirmationId:'fictional-card'},s=snapshot({queue:[{id:c.id,command:c,status:'pending',at:'2026-11-28T00:00:00Z',sequence:1}]});assert.deepEqual((await verifyClientBackup(await makeClientBackup(s))).snapshot,s);});

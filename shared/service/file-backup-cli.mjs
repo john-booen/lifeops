@@ -1,0 +1,7 @@
+import {resolve} from 'node:path';import {FictionalNotesFileClient} from './file-client.mjs';import {readWorkingBackupFile,verifyWorkingBackup,writeWorkingBackup,restoreWorkingBackup} from './file-backup.mjs';import {prepareFictionalLab} from './obsidian-lab/prepare-lab.mjs';
+const args=process.argv.slice(2),mode=args.shift();if(!['create','restore'].includes(mode)||args.shift()!=='--fictional')throw Error('使用 create/restore --fictional 并明确指定来源和新目标');const allowed=mode==='create'?['vault','client','output']:['backup','folder','origin'],options={};for(let i=0;i<args.length;i+=2){const key=args[i]?.slice(2);if(!args[i]?.startsWith('--')||!allowed.includes(key)||!args[i+1]||Object.hasOwn(options,key))throw Error('工作副本备份参数无效或重复');options[key]=args[i+1];}if(!allowed.every(key=>typeof options[key]==='string'&&options[key]))throw Error('请同时指定 '+allowed.join('、'));
+if(mode==='create'){
+ const client=await FictionalNotesFileClient.open({vault:resolve(options.vault),client:options.client,transport:{snapshot(){throw Error('离线备份不联网');},send(){throw Error('离线备份不上传');}},processLocal:async()=>false});try{console.log(JSON.stringify(await writeWorkingBackup(options.output,await client.createWorkingBackup())));}finally{await client.close();}
+}else{
+ const backup=await readWorkingBackupFile(resolve(options.backup)),payload=verifyWorkingBackup(backup);console.log(JSON.stringify(await restoreWorkingBackup(options.folder,backup,{prepare:stage=>prepareFictionalLab({folder:stage,origin:options.origin,client:payload.client})})));
+}

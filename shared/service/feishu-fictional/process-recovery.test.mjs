@@ -1,0 +1,36 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,realpath,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join,resolve,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {spawn} from 'node:child_process';
+import {buildFictionalCore} from '../core-runtime/build.mjs';
+import {fixtureReply} from '../core-runtime/host.mjs';
+import {startFictionalServer} from '../server.mjs';
+import {FictionalFeishuQueue,fictionalMessageEvent} from './queue.mjs';
+import {fictionalCoreExecutor} from './ingress.mjs';
+
+test('SIGKILL after a canonical approval releases both writers and replays only the missing queue receipt',{timeout:20000},async t=>{
+  const here=dirname(fileURLToPath(import.meta.url)),root=await realpath(await mkdtemp(join(tmpdir(),'lifeops-channel-kill-'))),bundleDirectory=join(root,'bundle'),folder=join(root,'fixture');
+  let service,queue,child,exit,modelRequests=0;
+  t.after(async()=>{if(child&&child.exitCode===null&&child.signalCode===null)child.kill('SIGKILL');await exit;await queue?.close();await service?.close();await rm(root,{recursive:true,force:true});});
+  await buildFictionalCore({coreRoot:process.env.LIFEOPS_CORE_SOURCE||resolve(here,'../../../../lifeops'),outdir:bundleDirectory});
+  const coreRuntime={bundleDirectory,fixtureResponses:({command})=>{modelRequests++;return command.content==='虚构强退也保留的灵感'?[fixtureReply('虚构灵感已接上，没有新建任务。')]:[fixtureReply('',[{id:'fictional-before-kill-card',name:'create_task',arguments:{title:'虚构强退队列纸盒',date:'2026-11-26',endDate:'2026-12-02',scheduleMode:'window',dueDate:'2026-12-03',dueTime:'17:30'}}])];}};
+  const start=async()=>{service=await startFictionalServer({folder:join(folder,'Core'),accessMode:'fixture-open',morningIntervalMs:0,coreRuntime});};
+  const actors={'fictional-owner':{client:'phone'}},event=(id,text)=>fictionalMessageEvent({schema:'2.0',header:{event_type:'im.message.receive_v1',event_id:id,app_id:'fictional-lifeops',tenant_key:'fictional-tenant'},event:{sender:{sender_id:{open_id:'fictional-owner'}},message:{message_id:'fictional-'+id,chat_id:'fictional-kill-chat',message_type:'text',content:JSON.stringify({text})}}},actors);
+  await start();queue=await FictionalFeishuQueue.open({folder:join(folder,'Queue'),create:true,fixtureOnly:true,execute:fictionalCoreExecutor(service),push:async()=>{}});
+  await queue.enqueue(event('kill-idea','虚构强退也保留的灵感'));await queue.drain();
+  await queue.enqueue(event('kill-plan','创建虚构强退队列纸盒，11月26日至12月2日期间完成，另有12月3日17:30必须截止，先给确认卡，等我确认再保存。'));await queue.drain();
+  assert.equal(modelRequests,2);assert.equal(service.store.snapshot().tasks.length,0);assert.equal(service.store.snapshot().confirmations.length,1);
+  await queue.enqueue(event('kill-approval','确定'));await queue.close();queue=undefined;await service.close();service=undefined;
+  child=spawn(process.execPath,[join(here,'queue-kill-child.mjs'),'--fictional',folder,bundleDirectory],{stdio:['ignore','ignore','pipe','ipc']});
+  exit=new Promise(resolve=>child.once('close',(code,signal)=>resolve({code,signal})));let stderr='';child.stderr.on('data',chunk=>stderr+=chunk);
+  await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Fictional queue checkpoint timed out')),8000);child.once('error',error=>{clearTimeout(timer);reject(error);});child.once('message',message=>{clearTimeout(timer);try{assert.deepEqual(message,{fixtureOnly:true,checkpoint:'canonical-commit-before-queue-receipt'});resolve();}catch(error){reject(error);}});child.once('close',()=>{clearTimeout(timer);reject(Error('Fictional queue child exited before commit'));});});
+  child.kill('SIGKILL');assert.deepEqual(await exit,{code:null,signal:'SIGKILL'});assert(!stderr.includes('Error:'),stderr);
+  await start();const replies=[];queue=await FictionalFeishuQueue.open({folder:join(folder,'Queue'),fixtureOnly:true,execute:fictionalCoreExecutor(service),push:async reply=>replies.push(reply)});
+  assert.equal(queue.inspect().events[2].status,'executing');assert.equal(service.store.snapshot().tasks.length,1);
+  await queue.drain();assert.equal(modelRequests,2);assert.equal(replies.length,1);assert(replies[0].result.receipt.replayed);assert(replies[0].result.text.includes('虚构强退队列纸盒'));
+  const task=(await service.store.backend.host.store.readTaskDb({readOnly:true})).tasks[0];assert.equal(task.endDate,'2026-12-02');assert.equal(task.dueDate,'2026-12-03');assert.equal(task.dueTime,'17:30');
+  await queue.enqueue(event('kill-approval','确定'));await queue.drain();assert.equal(service.store.snapshot().tasks.length,1);assert.equal(replies.length,1);
+});

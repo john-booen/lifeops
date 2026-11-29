@@ -50,3 +50,9 @@ npm run release:prepare
 ## English
 
 LifeOps is an Obsidian plugin for local tasks, habits, journals, and reviews. Optional text and voice services require explicit configuration and consent. Build it from source or install the three plugin files into a test vault, then follow the first-run guide. It does not place trades.
+
+## 共享服务集成源码（dev）
+
+共享服务、手机入口及相关测试源码见[shared/service](shared/service/README.md)。这是使用原LifeOps核心的全虚构集成入口，包含离线待发、原确认卡、设备接入、备份与历史版本互操作夹具；真实账号、设备和迁移仍需另行验收。它不替代上方的普通插件安装流程。
+
+`npm run verify:shared-source`只核对公开源码和文本夹具的指纹。共享核心源码保留在`source/shared-core-c8e824f`源码快照，未改写日用版本标签或Release。

@@ -1,0 +1,3190 @@
+{
+  "fixtureOnly": true,
+  "coreCommit": "4330dfa49f67ff8936cf68bd98eb794c659f37a0",
+  "coreVersion": "0.5.133",
+  "esbuildVersion": "0.28.1",
+  "yamlVersion": "2.9.1",
+  "engine": "unchanged LifeOps AgentLoop / AgentRuntime / LifeOpsStore",
+  "sha256": "f5956d45701798509dd4bb336c4c7e9b8360b82ab901cbb7109592215a1df002",
+  "bytes": 1778898,
+  "inputs": [
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/compose-collection.js",
+      "sha256": "a7db11a1a7987d6412df8adbbb85ccd4370171f82265703b2b6af2d13c45d646"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/compose-doc.js",
+      "sha256": "0f388537747b5c1a241639413f17fc2b5f831451b5017d6902e46db6842a5fe4"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/compose-node.js",
+      "sha256": "86562c85e4e5737d28b24aae2030b97bc9b672e1f2de5da9e4d25c4571e4345c"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/compose-scalar.js",
+      "sha256": "37920472755bdaa76399b6d33872f0015ae1fd9ba7faa031c03d501aa8c3e903"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/composer.js",
+      "sha256": "509c0bdb4cef641cc784c130b6cc2b350752f6841798daa1a13cbcaf4fc74c46"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-block-map.js",
+      "sha256": "dcfada448c8fc532ebba96d6788a4b41bb015fc5e697a9544ff429b9c4e4c70a"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-block-scalar.js",
+      "sha256": "af562e2e3cd7ee7b3cb9342984177f6b5c77de73121e87695db3ff635e12d152"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-block-seq.js",
+      "sha256": "18f54a39d73b600ebbd74a343e6671d0d08423f125bd86963b72dc24d6261911"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-end.js",
+      "sha256": "532bf56299183e75bb7c20db75321367c28393b66ecb8ffd540faedd9817f116"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-flow-collection.js",
+      "sha256": "242470b54c0deba1507babba2e879f3005ed2ee3bd53a36affb6ecf82fddd375"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-flow-scalar.js",
+      "sha256": "13bcd9d37afd4ffec4b1b3bc9ae1ecc2cff97e7f7c91b5f58b71c99ddd526b05"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-props.js",
+      "sha256": "0b49c6af0145c309883dbf24d1a00260c0c090412be10aaa301de126dad15983"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/util-contains-newline.js",
+      "sha256": "60182618fc9fa669e74ab74f4231c15b5d24bc52ab0a419684bb827a00d69be6"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/util-empty-scalar-position.js",
+      "sha256": "460516395ef7e961d5248e047ee6d52084f279b76e8af9f3c2bac92da1c7d656"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/util-flow-indent-check.js",
+      "sha256": "c7c0c9837a1f828de19eb3ee0947dff39c4f69222c762aed9fa2fe14fc46ee3e"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/util-map-includes.js",
+      "sha256": "0330dc34072cb499493176b293228631ca8ebaaaddcdc0e63b02bf24f6a25c2d"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/doc/Document.js",
+      "sha256": "9bc1c9a56de3902d554e77193125b6aadcfaec743073b3417b22c95a8f7d7923"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/doc/anchors.js",
+      "sha256": "ea9a479b1e98d88235ffa6736d0405e2119e9dde7b5249b72185488ab2527261"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/doc/applyReviver.js",
+      "sha256": "7271668f41f264e4b9aeb184629cfd11c510b401c5a797fa7194d17a9652976e"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/doc/createNode.js",
+      "sha256": "a39d14026d4cc6ff8d76d90db30c41facc26a146ebed30783bcf28e40b5caa65"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/doc/directives.js",
+      "sha256": "8f02c3c03571e377e33680b68027d4336234d7a6da3d8c6a8b7f1183c1c428ff"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/errors.js",
+      "sha256": "c389d9c448193ce1bcb9641f5eda62cbe56467b2104357d2fc8dd86df88cb07b"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/index.js",
+      "sha256": "2d58984e0ae80de4acbd8f009fab332f5ce77d9e1a5f138a3058a0ada6567fb9"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/log.js",
+      "sha256": "f6ccc3593357801851aa1023b202f842733043ac3b25773048d836f89de8108d"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/Alias.js",
+      "sha256": "139f5fbb3e7727a9cea89e16b2518f9ffe2e3a37cfb46717e60d23da7d6e739e"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/Collection.js",
+      "sha256": "e2d3ffdc9a997774602e72b296fba641558bc7355c9f12a3ee0502fb1e541306"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/Node.js",
+      "sha256": "b57b42071f7ebab633626858656ec5187617f2290c272e87edc57467ef591215"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/Pair.js",
+      "sha256": "d5dad67916ba0e864a892da63265a062c45c15a191349ef50a540f2ddbae93e5"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/Scalar.js",
+      "sha256": "616ac0f6a0a5a6565307a4bb4443691b0dd019c03d6bb8777353750bd3459487"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/YAMLMap.js",
+      "sha256": "d140cfc5aa8d28737bd3c993d977d5a10ab81efe221e36708ac45b3cf18f5dce"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/YAMLSeq.js",
+      "sha256": "9f89417f3cba5f22a4436f67a9ff9dce627344b5874d2ed7957ff9acffb030e4"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/addPairToJSMap.js",
+      "sha256": "e4977864d75c1fdbf7fc78c9f4329406e153deccfff090fd812dae2b27e6c2c2"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/identity.js",
+      "sha256": "1a7cb042ae725ff68d05dc503efbbecbe65281f18b23dfc23f12d1749a440cfe"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/toJS.js",
+      "sha256": "34de93bb4e16abbf317210a7bd1b062ed20acb028cd8395b69b591f433e277b6"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/cst-scalar.js",
+      "sha256": "2f72b634348b04b395408ac427fb4f8ee67432244c327561d4b755a28a783b34"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/cst-stringify.js",
+      "sha256": "4d14a7a286cff9c1a578ab15839388ea76f77ae79293db25b235394bcc377b51"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/cst-visit.js",
+      "sha256": "525535fc05841407420be6505804c74d873eb3aaa9319679896f7a24a474ca01"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/cst.js",
+      "sha256": "acc25760d010068844f36f4aefc7fe6f5f6048fd7f8fcc29d4290e154819d1a4"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/lexer.js",
+      "sha256": "cb30a2c4628e270ee810530217f3f7bb0f2730ab89f8fbaf1f8a73ccd1883cf5"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/line-counter.js",
+      "sha256": "ddfd11ca2cdd42d36bc6c3090a31c21e6bbcc90bf3498bf6aacfbb30c5d79436"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/parser.js",
+      "sha256": "0adc5ffa51ffa4c0ceed1f80efa8b188d10f58c7b9389a6d46bc861e6bff34e1"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/public-api.js",
+      "sha256": "9b318ac7b3a3751127c74f59dd1dd209230a70ca116000348b82faae189f72f0"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/Schema.js",
+      "sha256": "d3b1bc956a766e2489c36114366f3b3f89762a257ae05ff6271ee3fc8c2a9bf5"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/common/map.js",
+      "sha256": "769207eaa56e34c113da10cdc22da845f92b4080ff2b921a72847a38d3ac03d8"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/common/null.js",
+      "sha256": "f5d5f694ea3a42ef136e0fbcc674dfd7aa0a3da2b8d62183fb750166a12e52bb"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/common/seq.js",
+      "sha256": "51fc0e8bfc63d1d9c7c66b0370a069bb33e0dad865080ff76802803597b9909a"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/common/string.js",
+      "sha256": "51d0b3aafab2ffa4ad9d86656a3b92c4b4824d0a8806423882ea5f92a1bf8d11"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/core/bool.js",
+      "sha256": "9fa696b1efc38cf8c73a398f30d9f9841658aa5afd0b7a6b0822947c3991ba7a"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/core/float.js",
+      "sha256": "139e3964f0e626ad3741500faf51d855ff98eafa2d9e7523cac06260e4515382"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/core/int.js",
+      "sha256": "f0e474254f6877d5dd23bb57017980931ab333a7eaa3d33872247a80d11f754d"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/core/schema.js",
+      "sha256": "481d7c64817b40090d519fb65bd83730dadd4c6baec1440b9bf85d29e52c046e"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/json/schema.js",
+      "sha256": "9efdd848455f6e0621feb13f3eb762453cb02b09d5e04b6501163cfb26af27ed"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/tags.js",
+      "sha256": "dba2f42d4dbe8cc8b13f662fd97d253da2da5567e71c47115305efede5a888f2"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/binary.js",
+      "sha256": "15d7b0b8516c8190b191ec9a0adaab16808d09751ef534d7829512944072011f"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/bool.js",
+      "sha256": "80a0046224dac3437f22e3b27b0180e1aad82277ab2fee4769094c6d12d67b6f"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/float.js",
+      "sha256": "a90c44db83152e4d902d46f667737dac90aa86b401abdefe89371ac3bd03abfe"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/int.js",
+      "sha256": "5ff72b08fecc3a924d4a76658a304859db5edb4fadf8893ee837aa06bba60a52"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/merge.js",
+      "sha256": "9c85b5e026e4369a96f3f7b5bc6c05da102dfa2968950b17986201cfe0be542c"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/omap.js",
+      "sha256": "3174270cd59c0f0e3ffd73b3b44c4de679efd5c681325b7aac8e0935d547bee8"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/pairs.js",
+      "sha256": "46ba76da72ad65a6202358c486c6a3084ab7c48a8eb5be60d241d9e198c5a9b5"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/schema.js",
+      "sha256": "a7320808484dc6d04817b33b2d09b65ead7ffc1c672ab54e068a80972b17702e"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/set.js",
+      "sha256": "e4553b0cbde79090884908f44bb3b4afd04935fc23656a1b87ec1af87f24427a"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/timestamp.js",
+      "sha256": "b157c946dc1b8854aadc4e7994b268ec8afe6d916721cb3580e0752c7d15a5f7"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/foldFlowLines.js",
+      "sha256": "7819679e80222b80c564ea4a9cf3145fa4d5e28a6cfbac248283ac55b0249761"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringify.js",
+      "sha256": "38efb5bc5553e98fee58c825a88131c59184368d8689e3e6f43c652a06e9c167"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringifyCollection.js",
+      "sha256": "b55fd3b6e3f1346bbcd1fcdc48a59c089b7a4b0e6fac2b46846f7828f9488600"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringifyComment.js",
+      "sha256": "490bff57104b7cfdb1893f14528610bb4d0a63c29b314e122233cf308cf96662"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringifyDocument.js",
+      "sha256": "dd5ba1813a16b62955c466bce8d1c16254e90b36d688f863c508dc8fe38f2afe"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringifyNumber.js",
+      "sha256": "26a1980d34a21a80704d356d475a0187a24ebcbeb37a2e3b149d4d791bb65598"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringifyPair.js",
+      "sha256": "bc03ae533d85bf9122e87c0a256c841ae7fbf063499bc3034d49fd9f7b200659"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringifyString.js",
+      "sha256": "4113b71a9c4c087a197f71452794a6acb9929111f569c973ff4efe7caee8f777"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/visit.js",
+      "sha256": "a757e3b924af184b25e2386d1678b1fe341805a516ebf9bccee219b47aebd5e7"
+    },
+    {
+      "scope": "runtime-port-or-dependency",
+      "path": "sdk-port.mjs",
+      "sha256": "ed9d6780218e8f74ab1a8ac158d19befd122fd015c70b28329ff1830cb9c1d00"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/accountability.ts",
+      "sha256": "960aef7b4853da3c20ae4d9d1aafa72db382504b4856568b7a05c6f51325a09b"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/activityRecords.ts",
+      "sha256": "12b3814a85c7a4f07e5ea35cd3e04f81a7ef9d2e5a87f8b8bb43ffcbd1e3d4b2"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agent/AgentLoop.ts",
+      "sha256": "ff47bfe77502d8885bb4242b9fd6bee005c848dedc88ded08ebd37bfe8a6a125"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agent/batchAvailabilityRepair.ts",
+      "sha256": "e1e0b8c909278a81c1e5f482d29b527ebec8f08e5becde7473980defcdb82462"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agent/context.ts",
+      "sha256": "f2b7bddf93ce6db801885d9acb903a18f2420846806a74d5da65e9a64bdcdcea"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agent/explicitTitleEdits.ts",
+      "sha256": "0fc25ed3db0a429bc6539ffc3ac1ff17474e1a38bcbe44d010c00cad7a2bf66e"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agent/historicalAnswer.ts",
+      "sha256": "6b2a15077f5462d0ab53c38f340d11de011eaa848418c86521cf6d8d59372f0a"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agent/historicalDateConflicts.ts",
+      "sha256": "0c23792545bfa9e665f6a741b30441fcd35c7359b19d477d1f0def7fe2712002"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agent/historicalDateReference.ts",
+      "sha256": "dd135be3b4ed683415ed662be4cf3647fa26476bfe2a4953d59920c22ab5c384"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agent/journalOriginalRouting.ts",
+      "sha256": "31ff91e4d2bb2fc414c8181ed346b835ed74a4cb5a820928d88425c64b52efe4"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agent/memoryLookup.ts",
+      "sha256": "151c91bdb7d75b5c9abf646ae85ee29195da8c0039867b4469cb80901451f1f3"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agent/mixedTaskBatch.ts",
+      "sha256": "370a740f1f919992bac48f0d47740795c52c60512b7d056bdb6a61afa725a61f"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agent/models.ts",
+      "sha256": "d8e9bbd45677b1c49921a987ed7751aad32be7cc9f68a250fdefc74bc829b507"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agent/offlineFallback.ts",
+      "sha256": "e6ebb6abf1e69e9d45f7566bf751cedfbc57d7c45f7b031030a415ac0456a57d"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agent/readOnlyStatsRecovery.ts",
+      "sha256": "68fdf3f769d427506486a4767686a5725ae26c353e7658f86e00f738e09a0193"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agent/readOnlyTaskLookup.ts",
+      "sha256": "4e7153d11c7b3783a256dbd083875282c95f972607813922c4a070a14d976894"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agent/recurringSchedule.ts",
+      "sha256": "d098e5791a17567bea8fed1f3f9187cece8133f79c7ed72ce633cf927732b2f4"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agent/requiredPlanRepair.ts",
+      "sha256": "ba64fce51dcbb9ebab6853901c7ae014ebb4a881a3e582940d3673be24295768"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agent/summaryDateRange.ts",
+      "sha256": "acef3b161139ae633a4d53e2abe4c1bce7720ee354fea5388a3dc09c75cbfbd4"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agent/summaryQueryScope.ts",
+      "sha256": "4e32710a4b7549aab191ef506b98cd3da4396382dc041028ed5ec0aed57ea3dd"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agent/summaryReadRetry.ts",
+      "sha256": "3dad1da65636eeb690bba7feb8ece6bbd65299f1d92ced1ad831b726bf0f3fa2"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agent/summaryTopicQuery.ts",
+      "sha256": "857628283a6d0acbacac3c4d2d961a0b88afb7a4363904d538e29c2ef7803b79"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agent/taskBatch.ts",
+      "sha256": "3f870e0cf11ba52b951eb47c7b700650f9a02b9038d9899bcc38809eb4dd970c"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agent/taskLookupResolution.ts",
+      "sha256": "a2b5075e5ef7c3bb613c7eae928ec8527d26ff32d9ca597b7b2d11edcd0335e0"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agent/taskSubjectScope.ts",
+      "sha256": "39c1a5e60802f4bdb1aa0f763055d90229c2eae83a7a65bf3769fdba2ca58239"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agent/taskTimeCorrection.ts",
+      "sha256": "83349103e705b086851f9c932239ed6459e183a955703e9f730bf5fb2699a12e"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agent/toolProtocol.ts",
+      "sha256": "6cd91051576d2eea6812682185fba75be3de13bdb145194ccdb37f91bb19f76d"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agentContext.ts",
+      "sha256": "bbac477b5466eead543d1a19ec7b3ba5fba320409f5dee094b3cd0cf50763e75"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/agentRuntime.ts",
+      "sha256": "71d1e3a70d3e0c79f9a5ceba1a490a189a7a2fb055210e1eb60b2f3a4fc2aa7c"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/assistantSettings.ts",
+      "sha256": "cd66ffc4611bf41b9f19b9e8af7bc0a70a04dc54903b9467a8c13a9918154368"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/associations.ts",
+      "sha256": "7be1d296e7baeee4dbf6a37cd10cda3c258037ced5ff071297e71c6ccdb49bb9"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/classifier.ts",
+      "sha256": "b0bb4ab9ac62282c1ee4cfef9e2f6bf0c5013d2810037f3dd0fd4cb4e2c684f8"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/clockText.ts",
+      "sha256": "4a95b753ae126e5688d37758edcf49d1de7ae0f66ce36fa136aa2922d31627d1"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/contextData.ts",
+      "sha256": "ade585a49cdd0ee651813df2a884895e9a9bbe35e6b65ccbdf834e69b7a59332"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/credentialSecurity.ts",
+      "sha256": "77401bc722b2d14e580965e790a9a296fe8985e169b6fca7e26ff17a7050522b"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/dailyQuery.ts",
+      "sha256": "189a52d6702f320dc41b95ee44fd45e770e6b4f211bf0c8faa73fd1cf8bbf038"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/dataFoundation/derivedOperation.ts",
+      "sha256": "0443230f3126ec068d59134ef5ef1e831febde2f2d6725f0260789811eda1ef4"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/dataFoundation/factOperation.ts",
+      "sha256": "482d0032a47d7e40526a16663fdf633940df4580f36da18dc6d3ceb40928e0ae"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/dataFoundation/jsonDataGuard.ts",
+      "sha256": "56380463408bf004cda7fc73eb8aed32dfa8b11692ce0c8ede3092f612f7dbcb"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/dataFoundation/knowledgeGraph.ts",
+      "sha256": "1b9466302853d67489d80d7cdc3c3d27f53af718213d9de349eaed939b242563"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/dataFoundation/knowledgeResult.ts",
+      "sha256": "bf62f1d76417758777db2e82ed9c68df7f96454fee3b1d4d862716aa7c003474"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/dataFoundation/ledgerUndoRecovery.ts",
+      "sha256": "84919bbbffb7525bd715114c06282f6787e8b4a3400a29ecbcc24e5be88f5e25"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/dataFoundation/markdownBlocks.ts",
+      "sha256": "46b60fb721ca531afe35e81b16a9ef2797dd57168a9e819290687701e4d8c360"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/dataFoundation/markdownSources.ts",
+      "sha256": "c059b6752abb1cbb089ac0e5a1746834cd427d5cabae99c1b79cf32136aea31a"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/dataFoundation/operationLedger.ts",
+      "sha256": "2d229d1c8965b1b243c570a9fa97e392060e35041a709f6b87e1517a047f20ec"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/dataFoundation/personalMemoryPersistence.ts",
+      "sha256": "3f28089321b00c9d37790a0ae21bfbd374fddb9e4f15dbd4dbc1fcd53002fefb"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/dataFoundation/projectPersistence.ts",
+      "sha256": "331e705e6638d56a67367603d2047e9e06c7e0de4481998356808e49ffaad42e"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/dataFoundation/recoveryEncoding.ts",
+      "sha256": "df7e2e12d1d3b7bb5d1ccd38f1624e6cf4de7afe4462b27160917231b30bc9ec"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/dataFoundation/sourceManifest.ts",
+      "sha256": "af3df0298cefb7f9d62dbceaa9b12e661e934a8bc33eee42e7c8c4cd52fd7565"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/dataFoundation/sourceMemory.ts",
+      "sha256": "06ace890a053ca82ed452f2f017114e4ba6247cd236d808d96050fb6a66d0a95"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/dataFoundation/taskPersistence.ts",
+      "sha256": "860e4782e72c19d5baaab6bae51d5afe670b3ea60bb616f24c77cfd6bbf55b59"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/dataFoundation/taskRecordUndo.ts",
+      "sha256": "4fd946bc95a3e27b411609f1dd0bc46a75e31fe7fbc61653edbb7b90e109c46f"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/dataFoundation/tradingPersistence.ts",
+      "sha256": "d139f11b373f5982137c0280b54161a5ba154a165991e1dfad67e9cf4a80751b"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/date.ts",
+      "sha256": "28ec059e04307401384afdfcefdacb88c4903d21181e6632f7102360d7f753ff"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/defaults.ts",
+      "sha256": "c99e9e8ebb90ccd53154c2afa71273f8e0c8e09306b6cb9736d15b666bfae817"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/devices/execution.ts",
+      "sha256": "6d7e9fde056ce6fb53f8566f23cbea55cd8aa5c531b402367fbd7955940e5771"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/devices/syncConflict.ts",
+      "sha256": "cfbf741070d13e6aa1c1c0f0187e489ab03f5fd2c4260a1f3a4c0783757d7286"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/devices/workspace.ts",
+      "sha256": "3d4492fb64e26e09af8fb62e01091a5121069b743b5a3ba7706f2c2ffc2e843e"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/externalVault/catalog.ts",
+      "sha256": "4a015beee7487a0545ccdfd82e05f669ea97b812e7c6161fda6ed2e3b8007768"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/externalVault/journals.ts",
+      "sha256": "2a1a6ac0f18ac4180e402a3b6fab4ce39f8aee51b362bef880cada58de0d9d9c"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/externalVault/query.ts",
+      "sha256": "1b5bc9fad5e632e614075a8a4296c81719392868f6df6e9f22401b62596b4648"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/externalVault/readOnly.ts",
+      "sha256": "2fe45b66e76de13520465dd362e10edceae3a15287bdd3f6dd94bfdd47de9d33"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/habits/compensationDebt.ts",
+      "sha256": "6847cbf20dcd60aeab75b22446c71fb134f1cd4c9399e205e7016bed5fb8ae7b"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/habits/punishments.ts",
+      "sha256": "fa12eb2faabe87538064c63662af5949bb124f02ef7bdf3d29877611b2a25ed9"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/habits/targets.ts",
+      "sha256": "bea74e89a464a05b59be647453ee62061837dfcdc842e5eda33f12c143a69d2f"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/habits/tradeProgress.ts",
+      "sha256": "3a6e0bc3e2685f324c53b6e5e0d43e54e9e1ceafe2ea94bdc758f59d5676778c"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/health/deviceHealthAnswer.ts",
+      "sha256": "23bc602bb6d2115ca7eb70f964001990c8821d100a7c32a69ac25c11e66a80dc"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/health/habitSources.ts",
+      "sha256": "3fa99535189f6a1bd41d90546341eca691847d7a3e5fa73b3910902e667ed952"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/health/habits.ts",
+      "sha256": "68bd9027e569f2f6109906590e5458f098a918c8eec20c7c50288e5340aac28b"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/health/model.ts",
+      "sha256": "9a51fd271b927dd766a6c0bda645f5cc5963be4b51b084a8ba376b16775be4fb"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/health/store.ts",
+      "sha256": "459890cce640655e21af9e6dcef6089eec32dc2c1f17bc0371d11264d24975cc"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/ideas/advance.ts",
+      "sha256": "c79e84ec16b560ed1b41a7df28134b9ecba5e7396babb05bea8c5d1d42ccba4e"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/ideas/candidates.ts",
+      "sha256": "bce306d3bfbb8c646e6f03ffe71096bf2dda60d1eaad2e03cafe811a87a3af56"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/ideas/notes.ts",
+      "sha256": "ebc1f7979c23c7d53402d392f9c1fcee8b9756e9e349e433bb1b24eff9e55eca"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/ideas/progress.ts",
+      "sha256": "278c86444eb3282e000c5040b5751bb5fa943a2c8e334c12b8ef24abd16bf32a"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/ideas/registerNote.ts",
+      "sha256": "2b4e480c07371b8e0a3e8f8ef702b47c7b04ea5ad2a5e726ece9d1cf39542cbc"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/ideas/service.ts",
+      "sha256": "0eabc654b2e6249d96a21fa89512c60f244d10161abaf36b3667c968688cd4a4"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/ideas/tools.ts",
+      "sha256": "d22840ac23e41fc89a4deffbcbc0fa443cf9d8584414b51e868df37436351aa6"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/journal/entry.ts",
+      "sha256": "53d6b177ee9a4ce01f2159723ae0080529c4a83381d2a05fdbafbbbc974a465e"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/journal/signalStore.ts",
+      "sha256": "7ef6f310c51daa8fc38463966c0ea603ed42c2bae3e0138c3d3be4c888fb9b9e"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/journal/signals.ts",
+      "sha256": "3a24db6cc4c6e80069058af85cadca5f460098323d25c633b6283e62645ae9fd"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/learning/model.ts",
+      "sha256": "8fdcc8f0584a85cc91dd106d4e629c1cb421fc7b4c8c03f6b1dadd7ad36754b5"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/learning/quiz.ts",
+      "sha256": "223c7e65b6d81d8a418205610d9a4401d5e11e1181b6a9890347c809b8b1df1e"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/learning/quizModel.ts",
+      "sha256": "35c72ecdf0d351f206725057f56102505ccb3651819fb63cbcb1f6f9d32e491d"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/learning/quizTools.ts",
+      "sha256": "ceb25c7b47653d269475c5d3614f56a9b5defa4018bfdfbd635244e6227912f8"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/learning/store.ts",
+      "sha256": "2be5210ca1536a66aff8955bbe85ef7d903bd7e29c42bec7740881abd5b2dc1a"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/learning/tools.ts",
+      "sha256": "1414719536ee0d3a695f90ff5cc282aa92d812c27b09224631363ceeb075d391"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/memory/summaryOriginals.ts",
+      "sha256": "5eda815f995761157b9c29a1dbbb866c6ed2a91a34d3bf1255e5e1a52b03ec14"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/phoneInbox/agent.ts",
+      "sha256": "ac10113e8d8a26594ad6ad83318f86b54a7f21331423075a6ab1a2de320f89bb"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/phoneInbox/model.ts",
+      "sha256": "d7de06800f44699d49f747426b2150bc06d0859192447fa7c1a71861fae48d05"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/reading/index.ts",
+      "sha256": "3408db980eb9d1dbcd14745032956b8272259ef5f52307d71ac843428ce837ba"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/reading/model.ts",
+      "sha256": "0dfce35c9fe137d55afcd49b87c49f80d686868f51127dc22217b8bdc4b054da"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/reading/tools.ts",
+      "sha256": "7369dcaafafa8eb379925a0d29eba6b0a20516d4d98707614757df32e3f05918"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/stats/definitions.ts",
+      "sha256": "473f0f5a73a66426c25a54e1a19a667bdbabb8ef9e24c609d1f9fa521723c960"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/stats/habitEvidence.ts",
+      "sha256": "0a077d8712bb996c36a2d4071e3b5900574af4909cfb99ef03f680f0e7e62c0b"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/stats/stats.ts",
+      "sha256": "9c48676f305798e6a5e4e8407e7dd472d4b0dc08f93a45e1d54911b4b5a619e9"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/stats/statusEvidence.ts",
+      "sha256": "c0ee3a646b1cce842fbf03af1c13db89a74516b11242cba55ad1b72c90412547"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/stats/taskMetricMeaning.ts",
+      "sha256": "bd769e02e7bbf0986a6cfc97cf89e87b72dfea792a90c2e309647b1ae7573feb"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/stats/tools.ts",
+      "sha256": "7a2f1bff462aa317ebe81de722fe8a9654565689e808160acdcdb5af541ff540"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/stats/tradeData.ts",
+      "sha256": "20260a104f71de4707b796051cb8befc871b0cb1fdf064e8d9ad31db057e8966"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/stats/trades.ts",
+      "sha256": "c75e2a8fb5cae3375bbc46db2e8a7a0abe1b729a14122de9200b7070981a3fd5"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/summaries/evidenceCoverage.ts",
+      "sha256": "f35d99d61fe258acacd5354cd143e211143e98a68d4e7029d052fb71caa6782e"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/summaries/noteCalendar.ts",
+      "sha256": "c5d20cab2b09ab32f2e453ee2cdff034fc1db31c9e51c60e48ede8e7855c231f"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/summaries/notes.ts",
+      "sha256": "1ab2fc87daeabde0377b6946b35a289c4e952d49c09a6446030d53eccd619a95"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/summaries/periods.ts",
+      "sha256": "7aa88ed94bf4123f6d3abe9a6e02ee3a5cc1ff8483935baf234a2e262abb50aa"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/summaries/read.ts",
+      "sha256": "4592da03d33f42157bfa3c244a37b7a009c308abd38913624b4f379eb7fcc562"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/summaries/tools.ts",
+      "sha256": "a93fccf44916cc8af26c8fc2274600213efe2145c0a3c7c2ca34fbe8e2d84040"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/tasks/batchDefinition.ts",
+      "sha256": "595428fb5295aa4bb0e91308221227f758b5a82e757ffdfc0bb4fa21d692c064"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/tasks/batchReceipt.ts",
+      "sha256": "09462e9283faf323d7f03ebd5ae7698265a189634b1de5e6dcfdee8990357938"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/tasks/batchWrite.ts",
+      "sha256": "9be37584e5f325ab6ad525fe49898847efd37ed10ef21db7f49cb432af0fe0df"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/tasks/capacity.ts",
+      "sha256": "bd2c9be86767a0fad51ba09930fbe7061d3171f8c59cc3e55bdac12354413e8f"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/tasks/capacityEvidence.ts",
+      "sha256": "e419b1a7fcf3e3428f581ae62822a5f5df60ae7079ab1697a3548ee47c689f2c"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/tasks/confirmationText.ts",
+      "sha256": "40fa98ad93dccdb1291ed25eae853e1595a6fa724d617f0fb15e25044de5cdd7"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/tasks/contentUpdate.ts",
+      "sha256": "b0f45bdfa8a29c95e954a18dc1d9f3f1bbba33cfd92162eaa6c74aae63746b52"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/tasks/creationPolicy.ts",
+      "sha256": "b818c1dc11da1b5f5b558f9d3dd7de20c7d7fed240a7a440cf63e60bae193e23"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/tasks/deadlineInput.ts",
+      "sha256": "74aa3b6d096484a618413c7f1f0b9ef2e8d22936ee2abe53de0002e75728e1e8"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/tasks/newScheduleInput.ts",
+      "sha256": "a1c255094f85ebf76937539d901afb7ca7d76dff8ac3a7706ff11973c9f799b7"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/tasks/planConfirmation.ts",
+      "sha256": "b8b37cd3dc3be839c23a8fece6b48cfdc9646eae00fc3ea926d9f79b180c315c"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/tasks/planTools.ts",
+      "sha256": "427fc37cd7d3a73590812127d875ef29e7cd97856bc907dd24128394fdd22454"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/tasks/priority.ts",
+      "sha256": "516f72753bbfbea02d134a67c78651ac31559eb289f76defbc3d8d352834490d"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/tasks/rescheduleInput.ts",
+      "sha256": "4f8a0e2a6fca5b80ce3acc0713846e1ebc1d12ea546fcd853ed28c15846554f1"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/tasks/scheduleInput.ts",
+      "sha256": "fad76a81d6af3ee5c755c453987db5892b1357619407c914b165fd807dba6e63"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/tasks/scheduleUpdate.ts",
+      "sha256": "b728a3f23590dcd93a41d614580e8b36049dd5e23ac34638cb6a4a94224f99f8"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/tasks/weekendClarification.ts",
+      "sha256": "6782149cd6be64a15274aeecb8708243de8d0980e321fe50755b8a2341d9c8b9"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/trading/clockEvidence.ts",
+      "sha256": "7dc37c0f9dbc59dce6efc1f8dfe19d1ff6c652ae4225bc1ec57596c68663c968"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/trading/inputs.ts",
+      "sha256": "0ce7e46658e68d907143477d7082b63d6cb95f8461f892af6f1b0e5548ff1510"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/trading/persistence.ts",
+      "sha256": "2fe5d4000351fd75ad36613d7602d71398371661de8c15230f715ebbe6650bcc"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/trading/pnl.ts",
+      "sha256": "429b28cbcd9ac9fec1c2db1204071c8a2b1534a721fbd4b52c54e0f2c6b87a97"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/trading/reviewData.ts",
+      "sha256": "e4478e33da786b9f143aaed7e19d0337366f6e3908d1abb55a612e47598c4650"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/trading/ruleSources.ts",
+      "sha256": "c5cf15b4b2896af7fb66ebb6511a8454c54075c58d4f55f59f36fda6540aec32"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/trading/rules.ts",
+      "sha256": "dab709f8046e4f9a417ad7ca90c27b600af6d9f05e114e6e62379222f02a9a05"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/trading/sourceFolders.ts",
+      "sha256": "f08c65e9b79d8403069b91d756011a2a026e0d0fab099b67adea4f6c195d4829"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/trading/tools.ts",
+      "sha256": "af1d2b951947a6ff09f0146d2901960f2c7321338aa8839b3a2ff5f8b17cc76d"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/trading/tradeRuleCheck.ts",
+      "sha256": "798c96c72162ef1e335de70582f4de1eafcd8461c722b6e0a01cb0d2dc279166"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/features/trading/types.ts",
+      "sha256": "629d1b6e05de4b9ff4caa3343fcda9f7ed2c607ccf5cd8a4a771f000e3c5cdb9"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/journalContext.ts",
+      "sha256": "c0da47a4763a4132069a2efde91aa0fe5b87857cf4eff46d516e0a5f2d618d55"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/journalResolver.ts",
+      "sha256": "fd472663fccc49d5b7ba029e0bbd04ac98523273a0b548e87af3f93059aa159a"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/legacyMemoryMigration.ts",
+      "sha256": "d03ac51ae6934224937bcfc094e53a60da4c5690fb2fe861812f57f2fec66c4f"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/legacyMemoryReview.ts",
+      "sha256": "c0a54cc6e17d88f2da4f09da5e7130f0da5a1537fa352e2d35b636d6c181f82b"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/linkedNoteSettings.ts",
+      "sha256": "36714735849ac31f4c676c8f241c0c118331e761aa0e2d9e3d86e7127b162fcd"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/memoryIndex.ts",
+      "sha256": "c4082b49fa81685edd14aaf8095be0a72a77a18105f3cd42365223731d846a71"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/memoryNoteWrite.ts",
+      "sha256": "7502303ddd5929115eaa8aef1bc69b35cad90578427e877b0f30831506a79e1e"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/noteUnderstanding.ts",
+      "sha256": "03cbda5b33d951c24a45f869f4358bdbf437818140ab09262ad6ae6e3faad4ff"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/noteUnderstandingSource.ts",
+      "sha256": "735989caf56c100264febfc6ce2814362b6d2523d3ae03e9a5611d9299412880"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/observationStore.ts",
+      "sha256": "e44c25f2b455816158d1e01394a40098b2ea15bdefeb7f02617e14ff85667007"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/operationIdentity.ts",
+      "sha256": "e34cb01a367dfbf42f6bc1ba9b596169cc1c3c431ff4f49fd17f4bee07c81e81"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/personalMemory.ts",
+      "sha256": "ef833fb14f15a9698ebb6bb42884f6edf11a260533653dad54ab88b87eb1c938"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/personalMemoryContext.ts",
+      "sha256": "661d75fb6696dbe80f10ef7e41b09342fbfab49251b393b58ca91831408b5ac5"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/personalMemoryHistory.ts",
+      "sha256": "c8890267f285dc6432ffd7aa677e088179c56d990fac57590ae4edfc887914de"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/personalMemorySources.ts",
+      "sha256": "f35a2fdaaf31ba507d603c67f3ecd4b8d94f452f39b3534c978ec766669587d3"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/privacy.ts",
+      "sha256": "eda29289d40047e135546ab419fc2eba21224af1ea66c6bd52933e102281cb72"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/proactivePolicy.ts",
+      "sha256": "66118d97d3c6d0ab8ba7ab7cdec4c726f616db292b67e900fc083aeb043f573b"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/projectContinuity.ts",
+      "sha256": "d297c3c9370e338c1a609e45bc38b8b809dfbba4dec7162fa3d84b6719fa458d"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/projectHistorySelection.ts",
+      "sha256": "3300bcb892a6b32bae36866cb73e3c7113144322963702765c19844ff5b1389f"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/projectJobRepository.ts",
+      "sha256": "f71f8a01cb2de6b309d71bebf85b4dd3ba8519da9d957eb52973087c84857e7f"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/projectJobRunner.ts",
+      "sha256": "4c31e614aaaee8ce722cc59263a0643b19542c195b0b090ead169db5a1da07ff"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/projectToolContinuity.ts",
+      "sha256": "bfd2e076bb072ca503a2e4a231a0bacd10d8a29e20c77d11508223081f90e774"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/projectTools.ts",
+      "sha256": "0500c7300dfe4e909953cb90619f35f6fe6f576b031b1521941e9436ba196ed8"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/providerRun.ts",
+      "sha256": "38d1783000d8f05822f87c7e143e5cf4fe96b92692f6285fb315cfe815dd0403"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/qualityLog.ts",
+      "sha256": "7c6986feb18f2dcaf12de6f391aecbd23b079aa7c3331423e4e50223e5193344"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/recentContext.ts",
+      "sha256": "89d81cd970389e18271259e3faacf8a7478d6c67884a04ccb7c25044d91708ba"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/requestAudit.ts",
+      "sha256": "cb3943fee6b4a3a6b0e706c802ff2e21ad81835ae0f8d051f0d7421c0bef1045"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/situation.ts",
+      "sha256": "0e1d8f63d7e111e61dfdab2d0e232225a5269970401141b70fefcdbd4e0e4d7b"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/sourceReferences.ts",
+      "sha256": "a4a9bb7b3a63edcccf60481e1ebcf3a191397b8cb4e7f9b634c596f57a1e7e5e"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/store.ts",
+      "sha256": "ecbb6a6b85ee0039358a38ea9dbfeef634341e1627a3f5025b7262cf46494a2c"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/store/agentSlice.ts",
+      "sha256": "08906b3bd382bcc5be5ebc4df6131c28483919d3c889ba98a8c5706993670a1f"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/store/habitSlice.ts",
+      "sha256": "5518f00c8b58d4c90257ee5a1302ab309c8979941fd617b77799f9a4350cc6f8"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/store/observationSlice.ts",
+      "sha256": "b1eaac8c4df4cdeee2141d78dfe7c0a9ff2dcbe90369c3a4b9e9daa00c187d98"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/store/projectSlice.ts",
+      "sha256": "f7b8e47bd4864929413468079ef9ff31b919b8305dd1f29549cc4fbe401e2a8c"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/store/settingsSlice.ts",
+      "sha256": "b0d6112c49f8c2d7844b06daa8eee6055322c1becb17fc77e3df13e14cb06ad3"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/store/sourceSlice.ts",
+      "sha256": "998ab3e763daebac8a67e6373048ca619a283e57d6b92f65324357789b05554d"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/store/taskSlice.ts",
+      "sha256": "7ed17f31151ee6ab468dda5391a56c3e25c3d7d1db7e256549d8791fc2aa44eb"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/store/tradingSlice.ts",
+      "sha256": "b0d9c3939e2a94437a95f24da75708ef97f9efedbf03234cca40580b5b804d5a"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/store/voiceSlice.ts",
+      "sha256": "d880b38ba107a70b45e616753658ed2002a5a156070d77338cec8a30fc2cd937"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/storedQueryRead.ts",
+      "sha256": "376c4f2e984114de671e6c5a97993c330dbb68640f5c97646885203abe72cd2b"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/taskPlanReviewRegistry.ts",
+      "sha256": "e9ab480523c56a20288cf74d851953be603c366f203b4222c7db79c633b36341"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/taskPlanTools.ts",
+      "sha256": "8697fde6d005b051a86c5854463aab70bc1410f73b85df199c84c86c05105985"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/taskReference.ts",
+      "sha256": "bd15274de81c73701735ef047d20c0e57cb4b62aee7063e26ef3fc54686a404b"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/taskSchedule.ts",
+      "sha256": "fdfcff69383c2eee131d1c061b93a58fa8ef87da827a791e9f89fc9d32e6fc62"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/timeContext.ts",
+      "sha256": "bd87e5dca520d12e6e6fc858d4c229859c14433698b571d421d9df9feb583f65"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/toolBatch.ts",
+      "sha256": "6fb8895d7f48bd4c05fd2be61d46a344b8b41140537bdba5ca95459b3f6d57ac"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/toolRegistry.ts",
+      "sha256": "f57bdf60dda6049ffb8124b41be9404bab1e5f389b31b3977dff16d2d2b3825f"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/tradingResearch.ts",
+      "sha256": "9d1643fd4d04dd369f76cf784707ff75b410427dadc71aefcb9e0163b50893fb"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/tradingTools.ts",
+      "sha256": "19ab0bede788da1b700615efc264a89497e73b267c4fd03ed00114f857a3ec08"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/vaultApi.ts",
+      "sha256": "c003b88c0c3070e91335d2fce7375d0806f6090bd8f9610cbb54dbd0d3f92a44"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/vaultFolders.ts",
+      "sha256": "59390f0c01db5ad74bc16565e6dac35022bee6b6a036345cf248efc46f2f16d7"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/vaultQuery.ts",
+      "sha256": "0389a589e88294dffb6da06be0603073450e12638bc4c7a2fc75bc30222a6c67"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/vaultQueryRead.ts",
+      "sha256": "aa1f8bfb9678cae6e79827d7719d4753ac1f11bff0788b52d680b19e46795f4f"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/voice/jobs.ts",
+      "sha256": "67e9ed582e4647980005d92e3563b57def3c297f869a00006b3521bcb0d15a17"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/voice/latency.ts",
+      "sha256": "d57e652e91c6557eb154bba12416b5628241ace2eea7bb40b080e45b26c80f81"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/voice/quickStats.ts",
+      "sha256": "767e365e7582f0359afc963004927fd769df8ea4d4c80162f620ac064cc32855"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/voice/realtimeResponseUsage.ts",
+      "sha256": "997f69a5d6fa5bf49fdc3664d4c82cd91022f074d86b93b96ab793380ee62571"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/voice/reportSpeechFallback.ts",
+      "sha256": "58a785fad945be2ae4f1fbab9c381ee2dc6f5033465ba78a5eb887ff97a56ad4"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/voice/summaryNumbers.ts",
+      "sha256": "bc936af7c4014891e3ec9e47eecd15b99c2c3f15e0c1fcbb9a2ba9e06df20243"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/voice/taskCountFollowup.ts",
+      "sha256": "810ab7a60d178f26a0406c8c3d195fce0ea3daa4ae92cdcb22a4de537321d45a"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/voice/taskReportSpeech.ts",
+      "sha256": "18138be484411dc1f0d3db89c599f62fae01c8d052f909a730d999213025a2d4"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/voiceMetrics.ts",
+      "sha256": "4d347f37e6ff07f3e4ce6eeb9d24d6f892318ff42dea3113f58107cae4bf443a"
+    },
+    {
+      "scope": "lifeops-core",
+      "path": "src/weeklyReview.ts",
+      "sha256": "f628a30544d83d34cd9f79e6310d8dba5608305b6f8a8ec41e910a52092f0fa0"
+    }
+  ],
+  "localProviderUtilities": {
+    "file": "local-provider-utils.mjs",
+    "sha256": "3b24371c1259bdabc92bc69ad93ed9dd6310b3f4ffd01645aaf81827536097ab",
+    "bytes": 384976,
+    "inputs": [
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/compose-collection.js",
+        "sha256": "a7db11a1a7987d6412df8adbbb85ccd4370171f82265703b2b6af2d13c45d646"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/compose-doc.js",
+        "sha256": "0f388537747b5c1a241639413f17fc2b5f831451b5017d6902e46db6842a5fe4"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/compose-node.js",
+        "sha256": "86562c85e4e5737d28b24aae2030b97bc9b672e1f2de5da9e4d25c4571e4345c"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/compose-scalar.js",
+        "sha256": "37920472755bdaa76399b6d33872f0015ae1fd9ba7faa031c03d501aa8c3e903"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/composer.js",
+        "sha256": "509c0bdb4cef641cc784c130b6cc2b350752f6841798daa1a13cbcaf4fc74c46"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-block-map.js",
+        "sha256": "dcfada448c8fc532ebba96d6788a4b41bb015fc5e697a9544ff429b9c4e4c70a"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-block-scalar.js",
+        "sha256": "af562e2e3cd7ee7b3cb9342984177f6b5c77de73121e87695db3ff635e12d152"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-block-seq.js",
+        "sha256": "18f54a39d73b600ebbd74a343e6671d0d08423f125bd86963b72dc24d6261911"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-end.js",
+        "sha256": "532bf56299183e75bb7c20db75321367c28393b66ecb8ffd540faedd9817f116"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-flow-collection.js",
+        "sha256": "242470b54c0deba1507babba2e879f3005ed2ee3bd53a36affb6ecf82fddd375"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-flow-scalar.js",
+        "sha256": "13bcd9d37afd4ffec4b1b3bc9ae1ecc2cff97e7f7c91b5f58b71c99ddd526b05"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-props.js",
+        "sha256": "0b49c6af0145c309883dbf24d1a00260c0c090412be10aaa301de126dad15983"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/util-contains-newline.js",
+        "sha256": "60182618fc9fa669e74ab74f4231c15b5d24bc52ab0a419684bb827a00d69be6"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/util-empty-scalar-position.js",
+        "sha256": "460516395ef7e961d5248e047ee6d52084f279b76e8af9f3c2bac92da1c7d656"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/util-flow-indent-check.js",
+        "sha256": "c7c0c9837a1f828de19eb3ee0947dff39c4f69222c762aed9fa2fe14fc46ee3e"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/util-map-includes.js",
+        "sha256": "0330dc34072cb499493176b293228631ca8ebaaaddcdc0e63b02bf24f6a25c2d"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/doc/Document.js",
+        "sha256": "9bc1c9a56de3902d554e77193125b6aadcfaec743073b3417b22c95a8f7d7923"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/doc/anchors.js",
+        "sha256": "ea9a479b1e98d88235ffa6736d0405e2119e9dde7b5249b72185488ab2527261"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/doc/applyReviver.js",
+        "sha256": "7271668f41f264e4b9aeb184629cfd11c510b401c5a797fa7194d17a9652976e"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/doc/createNode.js",
+        "sha256": "a39d14026d4cc6ff8d76d90db30c41facc26a146ebed30783bcf28e40b5caa65"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/doc/directives.js",
+        "sha256": "8f02c3c03571e377e33680b68027d4336234d7a6da3d8c6a8b7f1183c1c428ff"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/errors.js",
+        "sha256": "c389d9c448193ce1bcb9641f5eda62cbe56467b2104357d2fc8dd86df88cb07b"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/index.js",
+        "sha256": "2d58984e0ae80de4acbd8f009fab332f5ce77d9e1a5f138a3058a0ada6567fb9"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/log.js",
+        "sha256": "f6ccc3593357801851aa1023b202f842733043ac3b25773048d836f89de8108d"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/Alias.js",
+        "sha256": "139f5fbb3e7727a9cea89e16b2518f9ffe2e3a37cfb46717e60d23da7d6e739e"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/Collection.js",
+        "sha256": "e2d3ffdc9a997774602e72b296fba641558bc7355c9f12a3ee0502fb1e541306"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/Node.js",
+        "sha256": "b57b42071f7ebab633626858656ec5187617f2290c272e87edc57467ef591215"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/Pair.js",
+        "sha256": "d5dad67916ba0e864a892da63265a062c45c15a191349ef50a540f2ddbae93e5"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/Scalar.js",
+        "sha256": "616ac0f6a0a5a6565307a4bb4443691b0dd019c03d6bb8777353750bd3459487"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/YAMLMap.js",
+        "sha256": "d140cfc5aa8d28737bd3c993d977d5a10ab81efe221e36708ac45b3cf18f5dce"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/YAMLSeq.js",
+        "sha256": "9f89417f3cba5f22a4436f67a9ff9dce627344b5874d2ed7957ff9acffb030e4"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/addPairToJSMap.js",
+        "sha256": "e4977864d75c1fdbf7fc78c9f4329406e153deccfff090fd812dae2b27e6c2c2"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/identity.js",
+        "sha256": "1a7cb042ae725ff68d05dc503efbbecbe65281f18b23dfc23f12d1749a440cfe"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/toJS.js",
+        "sha256": "34de93bb4e16abbf317210a7bd1b062ed20acb028cd8395b69b591f433e277b6"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/cst-scalar.js",
+        "sha256": "2f72b634348b04b395408ac427fb4f8ee67432244c327561d4b755a28a783b34"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/cst-stringify.js",
+        "sha256": "4d14a7a286cff9c1a578ab15839388ea76f77ae79293db25b235394bcc377b51"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/cst-visit.js",
+        "sha256": "525535fc05841407420be6505804c74d873eb3aaa9319679896f7a24a474ca01"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/cst.js",
+        "sha256": "acc25760d010068844f36f4aefc7fe6f5f6048fd7f8fcc29d4290e154819d1a4"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/lexer.js",
+        "sha256": "cb30a2c4628e270ee810530217f3f7bb0f2730ab89f8fbaf1f8a73ccd1883cf5"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/line-counter.js",
+        "sha256": "ddfd11ca2cdd42d36bc6c3090a31c21e6bbcc90bf3498bf6aacfbb30c5d79436"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/parser.js",
+        "sha256": "0adc5ffa51ffa4c0ceed1f80efa8b188d10f58c7b9389a6d46bc861e6bff34e1"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/public-api.js",
+        "sha256": "9b318ac7b3a3751127c74f59dd1dd209230a70ca116000348b82faae189f72f0"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/Schema.js",
+        "sha256": "d3b1bc956a766e2489c36114366f3b3f89762a257ae05ff6271ee3fc8c2a9bf5"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/common/map.js",
+        "sha256": "769207eaa56e34c113da10cdc22da845f92b4080ff2b921a72847a38d3ac03d8"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/common/null.js",
+        "sha256": "f5d5f694ea3a42ef136e0fbcc674dfd7aa0a3da2b8d62183fb750166a12e52bb"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/common/seq.js",
+        "sha256": "51fc0e8bfc63d1d9c7c66b0370a069bb33e0dad865080ff76802803597b9909a"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/common/string.js",
+        "sha256": "51d0b3aafab2ffa4ad9d86656a3b92c4b4824d0a8806423882ea5f92a1bf8d11"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/core/bool.js",
+        "sha256": "9fa696b1efc38cf8c73a398f30d9f9841658aa5afd0b7a6b0822947c3991ba7a"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/core/float.js",
+        "sha256": "139e3964f0e626ad3741500faf51d855ff98eafa2d9e7523cac06260e4515382"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/core/int.js",
+        "sha256": "f0e474254f6877d5dd23bb57017980931ab333a7eaa3d33872247a80d11f754d"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/core/schema.js",
+        "sha256": "481d7c64817b40090d519fb65bd83730dadd4c6baec1440b9bf85d29e52c046e"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/json/schema.js",
+        "sha256": "9efdd848455f6e0621feb13f3eb762453cb02b09d5e04b6501163cfb26af27ed"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/tags.js",
+        "sha256": "dba2f42d4dbe8cc8b13f662fd97d253da2da5567e71c47115305efede5a888f2"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/binary.js",
+        "sha256": "15d7b0b8516c8190b191ec9a0adaab16808d09751ef534d7829512944072011f"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/bool.js",
+        "sha256": "80a0046224dac3437f22e3b27b0180e1aad82277ab2fee4769094c6d12d67b6f"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/float.js",
+        "sha256": "a90c44db83152e4d902d46f667737dac90aa86b401abdefe89371ac3bd03abfe"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/int.js",
+        "sha256": "5ff72b08fecc3a924d4a76658a304859db5edb4fadf8893ee837aa06bba60a52"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/merge.js",
+        "sha256": "9c85b5e026e4369a96f3f7b5bc6c05da102dfa2968950b17986201cfe0be542c"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/omap.js",
+        "sha256": "3174270cd59c0f0e3ffd73b3b44c4de679efd5c681325b7aac8e0935d547bee8"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/pairs.js",
+        "sha256": "46ba76da72ad65a6202358c486c6a3084ab7c48a8eb5be60d241d9e198c5a9b5"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/schema.js",
+        "sha256": "a7320808484dc6d04817b33b2d09b65ead7ffc1c672ab54e068a80972b17702e"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/set.js",
+        "sha256": "e4553b0cbde79090884908f44bb3b4afd04935fc23656a1b87ec1af87f24427a"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/timestamp.js",
+        "sha256": "b157c946dc1b8854aadc4e7994b268ec8afe6d916721cb3580e0752c7d15a5f7"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/foldFlowLines.js",
+        "sha256": "7819679e80222b80c564ea4a9cf3145fa4d5e28a6cfbac248283ac55b0249761"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringify.js",
+        "sha256": "38efb5bc5553e98fee58c825a88131c59184368d8689e3e6f43c652a06e9c167"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringifyCollection.js",
+        "sha256": "b55fd3b6e3f1346bbcd1fcdc48a59c089b7a4b0e6fac2b46846f7828f9488600"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringifyComment.js",
+        "sha256": "490bff57104b7cfdb1893f14528610bb4d0a63c29b314e122233cf308cf96662"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringifyDocument.js",
+        "sha256": "dd5ba1813a16b62955c466bce8d1c16254e90b36d688f863c508dc8fe38f2afe"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringifyNumber.js",
+        "sha256": "26a1980d34a21a80704d356d475a0187a24ebcbeb37a2e3b149d4d791bb65598"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringifyPair.js",
+        "sha256": "bc03ae533d85bf9122e87c0a256c841ae7fbf063499bc3034d49fd9f7b200659"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringifyString.js",
+        "sha256": "4113b71a9c4c087a197f71452794a6acb9929111f569c973ff4efe7caee8f777"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/visit.js",
+        "sha256": "a757e3b924af184b25e2386d1678b1fe341805a516ebf9bccee219b47aebd5e7"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "local-provider-config.mjs",
+        "sha256": "1792e185224b55822e67c6b39b9a30e7362a9948558a0cc2c8c3880cec9d4382"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "local-provider-fetch.mjs",
+        "sha256": "81b2e93a2045e46a64b7d23a2a0ce4e0cde9a7620790df6f4f690bd81e7293d8"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "local-provider-port.mjs",
+        "sha256": "b45c3341b269d3b7bb128565ece4ead58fed6578d0977e84e9f97ccbf420b7b1"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "sdk-port.mjs",
+        "sha256": "ed9d6780218e8f74ab1a8ac158d19befd122fd015c70b28329ff1830cb9c1d00"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "server-provider-config.mjs",
+        "sha256": "ff5ee66e8143051b4cf904919b6742f8af1eea6dab15494fa4ac2e2d6be528ad"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "server-provider-transport.mjs",
+        "sha256": "517079ec4bce8addaa93ee79f2b2512d6a1f4eb170016f29dbda5ee3cee703e8"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/accountability.ts",
+        "sha256": "960aef7b4853da3c20ae4d9d1aafa72db382504b4856568b7a05c6f51325a09b"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/agentInstructions.ts",
+        "sha256": "18a04a655e614086c17320164b5d7f3962121eb1b86bee5066eb72814262c31f"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/ai.ts",
+        "sha256": "3ab8d9b2238155b02d63658940f163282afe791df97b7bf88f099f37f948cf81"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/classifier.ts",
+        "sha256": "b0bb4ab9ac62282c1ee4cfef9e2f6bf0c5013d2810037f3dd0fd4cb4e2c684f8"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/credentialSecurity.ts",
+        "sha256": "77401bc722b2d14e580965e790a9a296fe8985e169b6fca7e26ff17a7050522b"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/date.ts",
+        "sha256": "28ec059e04307401384afdfcefdacb88c4903d21181e6632f7102360d7f753ff"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/nodeHttpsText.ts",
+        "sha256": "fabed54fde5e7e2841df8a36b3fcd96ecf892d1780b221e0f79e6d5c6ba45375"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/operationIdentity.ts",
+        "sha256": "e34cb01a367dfbf42f6bc1ba9b596169cc1c3c431ff4f49fd17f4bee07c81e81"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/privacy.ts",
+        "sha256": "eda29289d40047e135546ab419fc2eba21224af1ea66c6bd52933e102281cb72"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/providerRun.ts",
+        "sha256": "38d1783000d8f05822f87c7e143e5cf4fe96b92692f6285fb315cfe815dd0403"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/readonlySourceAnalysis.ts",
+        "sha256": "b73aca71f0210b7698e0ed2e4dd527287d36228659b7a1fb5ce064138522909c"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/requestAudit.ts",
+        "sha256": "cb3943fee6b4a3a6b0e706c802ff2e21ad81835ae0f8d051f0d7421c0bef1045"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/textRouteCooldown.ts",
+        "sha256": "2379ff8aa8bfcb03bc28b911026c36bb4b9b538ad6a6c24ef13b569cbf9b5c58"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/toolResultText.ts",
+        "sha256": "f85427bc71a4af3882b9efae7722aa2cf7429d9df267ecb2b0ad566a81811012"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/voice/realtimeResponseUsage.ts",
+        "sha256": "997f69a5d6fa5bf49fdc3664d4c82cd91022f074d86b93b96ab793380ee62571"
+      }
+    ]
+  },
+  "migrationUtilities": {
+    "file": "migration-utils.mjs",
+    "sha256": "214c78b557fa2e43d31902d0b0c967da94d4001ad774baed24eb6f70406d486b",
+    "bytes": 303051,
+    "inputs": [
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/compose-collection.js",
+        "sha256": "a7db11a1a7987d6412df8adbbb85ccd4370171f82265703b2b6af2d13c45d646"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/compose-doc.js",
+        "sha256": "0f388537747b5c1a241639413f17fc2b5f831451b5017d6902e46db6842a5fe4"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/compose-node.js",
+        "sha256": "86562c85e4e5737d28b24aae2030b97bc9b672e1f2de5da9e4d25c4571e4345c"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/compose-scalar.js",
+        "sha256": "37920472755bdaa76399b6d33872f0015ae1fd9ba7faa031c03d501aa8c3e903"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/composer.js",
+        "sha256": "509c0bdb4cef641cc784c130b6cc2b350752f6841798daa1a13cbcaf4fc74c46"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-block-map.js",
+        "sha256": "dcfada448c8fc532ebba96d6788a4b41bb015fc5e697a9544ff429b9c4e4c70a"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-block-scalar.js",
+        "sha256": "af562e2e3cd7ee7b3cb9342984177f6b5c77de73121e87695db3ff635e12d152"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-block-seq.js",
+        "sha256": "18f54a39d73b600ebbd74a343e6671d0d08423f125bd86963b72dc24d6261911"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-end.js",
+        "sha256": "532bf56299183e75bb7c20db75321367c28393b66ecb8ffd540faedd9817f116"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-flow-collection.js",
+        "sha256": "242470b54c0deba1507babba2e879f3005ed2ee3bd53a36affb6ecf82fddd375"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-flow-scalar.js",
+        "sha256": "13bcd9d37afd4ffec4b1b3bc9ae1ecc2cff97e7f7c91b5f58b71c99ddd526b05"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-props.js",
+        "sha256": "0b49c6af0145c309883dbf24d1a00260c0c090412be10aaa301de126dad15983"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/util-contains-newline.js",
+        "sha256": "60182618fc9fa669e74ab74f4231c15b5d24bc52ab0a419684bb827a00d69be6"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/util-empty-scalar-position.js",
+        "sha256": "460516395ef7e961d5248e047ee6d52084f279b76e8af9f3c2bac92da1c7d656"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/util-flow-indent-check.js",
+        "sha256": "c7c0c9837a1f828de19eb3ee0947dff39c4f69222c762aed9fa2fe14fc46ee3e"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/util-map-includes.js",
+        "sha256": "0330dc34072cb499493176b293228631ca8ebaaaddcdc0e63b02bf24f6a25c2d"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/doc/Document.js",
+        "sha256": "9bc1c9a56de3902d554e77193125b6aadcfaec743073b3417b22c95a8f7d7923"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/doc/anchors.js",
+        "sha256": "ea9a479b1e98d88235ffa6736d0405e2119e9dde7b5249b72185488ab2527261"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/doc/applyReviver.js",
+        "sha256": "7271668f41f264e4b9aeb184629cfd11c510b401c5a797fa7194d17a9652976e"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/doc/createNode.js",
+        "sha256": "a39d14026d4cc6ff8d76d90db30c41facc26a146ebed30783bcf28e40b5caa65"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/doc/directives.js",
+        "sha256": "8f02c3c03571e377e33680b68027d4336234d7a6da3d8c6a8b7f1183c1c428ff"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/errors.js",
+        "sha256": "c389d9c448193ce1bcb9641f5eda62cbe56467b2104357d2fc8dd86df88cb07b"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/index.js",
+        "sha256": "2d58984e0ae80de4acbd8f009fab332f5ce77d9e1a5f138a3058a0ada6567fb9"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/log.js",
+        "sha256": "f6ccc3593357801851aa1023b202f842733043ac3b25773048d836f89de8108d"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/Alias.js",
+        "sha256": "139f5fbb3e7727a9cea89e16b2518f9ffe2e3a37cfb46717e60d23da7d6e739e"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/Collection.js",
+        "sha256": "e2d3ffdc9a997774602e72b296fba641558bc7355c9f12a3ee0502fb1e541306"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/Node.js",
+        "sha256": "b57b42071f7ebab633626858656ec5187617f2290c272e87edc57467ef591215"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/Pair.js",
+        "sha256": "d5dad67916ba0e864a892da63265a062c45c15a191349ef50a540f2ddbae93e5"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/Scalar.js",
+        "sha256": "616ac0f6a0a5a6565307a4bb4443691b0dd019c03d6bb8777353750bd3459487"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/YAMLMap.js",
+        "sha256": "d140cfc5aa8d28737bd3c993d977d5a10ab81efe221e36708ac45b3cf18f5dce"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/YAMLSeq.js",
+        "sha256": "9f89417f3cba5f22a4436f67a9ff9dce627344b5874d2ed7957ff9acffb030e4"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/addPairToJSMap.js",
+        "sha256": "e4977864d75c1fdbf7fc78c9f4329406e153deccfff090fd812dae2b27e6c2c2"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/identity.js",
+        "sha256": "1a7cb042ae725ff68d05dc503efbbecbe65281f18b23dfc23f12d1749a440cfe"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/toJS.js",
+        "sha256": "34de93bb4e16abbf317210a7bd1b062ed20acb028cd8395b69b591f433e277b6"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/cst-scalar.js",
+        "sha256": "2f72b634348b04b395408ac427fb4f8ee67432244c327561d4b755a28a783b34"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/cst-stringify.js",
+        "sha256": "4d14a7a286cff9c1a578ab15839388ea76f77ae79293db25b235394bcc377b51"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/cst-visit.js",
+        "sha256": "525535fc05841407420be6505804c74d873eb3aaa9319679896f7a24a474ca01"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/cst.js",
+        "sha256": "acc25760d010068844f36f4aefc7fe6f5f6048fd7f8fcc29d4290e154819d1a4"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/lexer.js",
+        "sha256": "cb30a2c4628e270ee810530217f3f7bb0f2730ab89f8fbaf1f8a73ccd1883cf5"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/line-counter.js",
+        "sha256": "ddfd11ca2cdd42d36bc6c3090a31c21e6bbcc90bf3498bf6aacfbb30c5d79436"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/parser.js",
+        "sha256": "0adc5ffa51ffa4c0ceed1f80efa8b188d10f58c7b9389a6d46bc861e6bff34e1"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/public-api.js",
+        "sha256": "9b318ac7b3a3751127c74f59dd1dd209230a70ca116000348b82faae189f72f0"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/Schema.js",
+        "sha256": "d3b1bc956a766e2489c36114366f3b3f89762a257ae05ff6271ee3fc8c2a9bf5"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/common/map.js",
+        "sha256": "769207eaa56e34c113da10cdc22da845f92b4080ff2b921a72847a38d3ac03d8"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/common/null.js",
+        "sha256": "f5d5f694ea3a42ef136e0fbcc674dfd7aa0a3da2b8d62183fb750166a12e52bb"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/common/seq.js",
+        "sha256": "51fc0e8bfc63d1d9c7c66b0370a069bb33e0dad865080ff76802803597b9909a"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/common/string.js",
+        "sha256": "51d0b3aafab2ffa4ad9d86656a3b92c4b4824d0a8806423882ea5f92a1bf8d11"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/core/bool.js",
+        "sha256": "9fa696b1efc38cf8c73a398f30d9f9841658aa5afd0b7a6b0822947c3991ba7a"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/core/float.js",
+        "sha256": "139e3964f0e626ad3741500faf51d855ff98eafa2d9e7523cac06260e4515382"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/core/int.js",
+        "sha256": "f0e474254f6877d5dd23bb57017980931ab333a7eaa3d33872247a80d11f754d"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/core/schema.js",
+        "sha256": "481d7c64817b40090d519fb65bd83730dadd4c6baec1440b9bf85d29e52c046e"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/json/schema.js",
+        "sha256": "9efdd848455f6e0621feb13f3eb762453cb02b09d5e04b6501163cfb26af27ed"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/tags.js",
+        "sha256": "dba2f42d4dbe8cc8b13f662fd97d253da2da5567e71c47115305efede5a888f2"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/binary.js",
+        "sha256": "15d7b0b8516c8190b191ec9a0adaab16808d09751ef534d7829512944072011f"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/bool.js",
+        "sha256": "80a0046224dac3437f22e3b27b0180e1aad82277ab2fee4769094c6d12d67b6f"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/float.js",
+        "sha256": "a90c44db83152e4d902d46f667737dac90aa86b401abdefe89371ac3bd03abfe"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/int.js",
+        "sha256": "5ff72b08fecc3a924d4a76658a304859db5edb4fadf8893ee837aa06bba60a52"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/merge.js",
+        "sha256": "9c85b5e026e4369a96f3f7b5bc6c05da102dfa2968950b17986201cfe0be542c"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/omap.js",
+        "sha256": "3174270cd59c0f0e3ffd73b3b44c4de679efd5c681325b7aac8e0935d547bee8"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/pairs.js",
+        "sha256": "46ba76da72ad65a6202358c486c6a3084ab7c48a8eb5be60d241d9e198c5a9b5"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/schema.js",
+        "sha256": "a7320808484dc6d04817b33b2d09b65ead7ffc1c672ab54e068a80972b17702e"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/set.js",
+        "sha256": "e4553b0cbde79090884908f44bb3b4afd04935fc23656a1b87ec1af87f24427a"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/timestamp.js",
+        "sha256": "b157c946dc1b8854aadc4e7994b268ec8afe6d916721cb3580e0752c7d15a5f7"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/foldFlowLines.js",
+        "sha256": "7819679e80222b80c564ea4a9cf3145fa4d5e28a6cfbac248283ac55b0249761"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringify.js",
+        "sha256": "38efb5bc5553e98fee58c825a88131c59184368d8689e3e6f43c652a06e9c167"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringifyCollection.js",
+        "sha256": "b55fd3b6e3f1346bbcd1fcdc48a59c089b7a4b0e6fac2b46846f7828f9488600"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringifyComment.js",
+        "sha256": "490bff57104b7cfdb1893f14528610bb4d0a63c29b314e122233cf308cf96662"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringifyDocument.js",
+        "sha256": "dd5ba1813a16b62955c466bce8d1c16254e90b36d688f863c508dc8fe38f2afe"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringifyNumber.js",
+        "sha256": "26a1980d34a21a80704d356d475a0187a24ebcbeb37a2e3b149d4d791bb65598"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringifyPair.js",
+        "sha256": "bc03ae533d85bf9122e87c0a256c841ae7fbf063499bc3034d49fd9f7b200659"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringifyString.js",
+        "sha256": "4113b71a9c4c087a197f71452794a6acb9929111f569c973ff4efe7caee8f777"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/visit.js",
+        "sha256": "a757e3b924af184b25e2386d1678b1fe341805a516ebf9bccee219b47aebd5e7"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "sdk-port.mjs",
+        "sha256": "ed9d6780218e8f74ab1a8ac158d19befd122fd015c70b28329ff1830cb9c1d00"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/accountability.ts",
+        "sha256": "960aef7b4853da3c20ae4d9d1aafa72db382504b4856568b7a05c6f51325a09b"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/activityRecords.ts",
+        "sha256": "12b3814a85c7a4f07e5ea35cd3e04f81a7ef9d2e5a87f8b8bb43ffcbd1e3d4b2"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/classifier.ts",
+        "sha256": "b0bb4ab9ac62282c1ee4cfef9e2f6bf0c5013d2810037f3dd0fd4cb4e2c684f8"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/contextData.ts",
+        "sha256": "ade585a49cdd0ee651813df2a884895e9a9bbe35e6b65ccbdf834e69b7a59332"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/credentialSecurity.ts",
+        "sha256": "77401bc722b2d14e580965e790a9a296fe8985e169b6fca7e26ff17a7050522b"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/dataFoundation/factOperation.ts",
+        "sha256": "482d0032a47d7e40526a16663fdf633940df4580f36da18dc6d3ceb40928e0ae"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/dataFoundation/jsonDataGuard.ts",
+        "sha256": "56380463408bf004cda7fc73eb8aed32dfa8b11692ce0c8ede3092f612f7dbcb"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/dataFoundation/ledgerUndoRecovery.ts",
+        "sha256": "84919bbbffb7525bd715114c06282f6787e8b4a3400a29ecbcc24e5be88f5e25"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/dataFoundation/markdownBlocks.ts",
+        "sha256": "46b60fb721ca531afe35e81b16a9ef2797dd57168a9e819290687701e4d8c360"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/dataFoundation/markdownSources.ts",
+        "sha256": "c059b6752abb1cbb089ac0e5a1746834cd427d5cabae99c1b79cf32136aea31a"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/dataFoundation/operationLedger.ts",
+        "sha256": "2d229d1c8965b1b243c570a9fa97e392060e35041a709f6b87e1517a047f20ec"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/dataFoundation/personalMemoryPersistence.ts",
+        "sha256": "3f28089321b00c9d37790a0ae21bfbd374fddb9e4f15dbd4dbc1fcd53002fefb"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/dataFoundation/recoveryEncoding.ts",
+        "sha256": "df7e2e12d1d3b7bb5d1ccd38f1624e6cf4de7afe4462b27160917231b30bc9ec"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/dataFoundation/taskPersistence.ts",
+        "sha256": "860e4782e72c19d5baaab6bae51d5afe670b3ea60bb616f24c77cfd6bbf55b59"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/date.ts",
+        "sha256": "28ec059e04307401384afdfcefdacb88c4903d21181e6632f7102360d7f753ff"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/defaults.ts",
+        "sha256": "c99e9e8ebb90ccd53154c2afa71273f8e0c8e09306b6cb9736d15b666bfae817"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/devices/execution.ts",
+        "sha256": "6d7e9fde056ce6fb53f8566f23cbea55cd8aa5c531b402367fbd7955940e5771"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/devices/syncConflict.ts",
+        "sha256": "cfbf741070d13e6aa1c1c0f0187e489ab03f5fd2c4260a1f3a4c0783757d7286"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/devices/workspace.ts",
+        "sha256": "3d4492fb64e26e09af8fb62e01091a5121069b743b5a3ba7706f2c2ffc2e843e"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/externalVault/catalog.ts",
+        "sha256": "4a015beee7487a0545ccdfd82e05f669ea97b812e7c6161fda6ed2e3b8007768"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/externalVault/readOnly.ts",
+        "sha256": "2fe45b66e76de13520465dd362e10edceae3a15287bdd3f6dd94bfdd47de9d33"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/habits/targets.ts",
+        "sha256": "bea74e89a464a05b59be647453ee62061837dfcdc842e5eda33f12c143a69d2f"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/habits/tradeProgress.ts",
+        "sha256": "3a6e0bc3e2685f324c53b6e5e0d43e54e9e1ceafe2ea94bdc758f59d5676778c"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/health/habitSources.ts",
+        "sha256": "3fa99535189f6a1bd41d90546341eca691847d7a3e5fa73b3910902e667ed952"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/health/habits.ts",
+        "sha256": "68bd9027e569f2f6109906590e5458f098a918c8eec20c7c50288e5340aac28b"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/health/model.ts",
+        "sha256": "9a51fd271b927dd766a6c0bda645f5cc5963be4b51b084a8ba376b16775be4fb"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/health/store.ts",
+        "sha256": "459890cce640655e21af9e6dcef6089eec32dc2c1f17bc0371d11264d24975cc"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/ideas/notes.ts",
+        "sha256": "ebc1f7979c23c7d53402d392f9c1fcee8b9756e9e349e433bb1b24eff9e55eca"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/journal/entry.ts",
+        "sha256": "53d6b177ee9a4ce01f2159723ae0080529c4a83381d2a05fdbafbbbc974a465e"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/journal/signals.ts",
+        "sha256": "3a24db6cc4c6e80069058af85cadca5f460098323d25c633b6283e62645ae9fd"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/learning/model.ts",
+        "sha256": "8fdcc8f0584a85cc91dd106d4e629c1cb421fc7b4c8c03f6b1dadd7ad36754b5"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/learning/quizModel.ts",
+        "sha256": "35c72ecdf0d351f206725057f56102505ccb3651819fb63cbcb1f6f9d32e491d"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/memory/summaryOriginals.ts",
+        "sha256": "5eda815f995761157b9c29a1dbbb866c6ed2a91a34d3bf1255e5e1a52b03ec14"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/phoneInbox/model.ts",
+        "sha256": "d7de06800f44699d49f747426b2150bc06d0859192447fa7c1a71861fae48d05"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/reading/model.ts",
+        "sha256": "0dfce35c9fe137d55afcd49b87c49f80d686868f51127dc22217b8bdc4b054da"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/tasks/batchReceipt.ts",
+        "sha256": "09462e9283faf323d7f03ebd5ae7698265a189634b1de5e6dcfdee8990357938"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/trading/persistence.ts",
+        "sha256": "2fe5d4000351fd75ad36613d7602d71398371661de8c15230f715ebbe6650bcc"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/trading/pnl.ts",
+        "sha256": "429b28cbcd9ac9fec1c2db1204071c8a2b1534a721fbd4b52c54e0f2c6b87a97"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/trading/rules.ts",
+        "sha256": "dab709f8046e4f9a417ad7ca90c27b600af6d9f05e114e6e62379222f02a9a05"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/trading/sourceFolders.ts",
+        "sha256": "f08c65e9b79d8403069b91d756011a2a026e0d0fab099b67adea4f6c195d4829"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/trading/types.ts",
+        "sha256": "629d1b6e05de4b9ff4caa3343fcda9f7ed2c607ccf5cd8a4a771f000e3c5cdb9"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/journalContext.ts",
+        "sha256": "c0da47a4763a4132069a2efde91aa0fe5b87857cf4eff46d516e0a5f2d618d55"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/journalResolver.ts",
+        "sha256": "fd472663fccc49d5b7ba029e0bbd04ac98523273a0b548e87af3f93059aa159a"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/legacyMemoryMigration.ts",
+        "sha256": "d03ac51ae6934224937bcfc094e53a60da4c5690fb2fe861812f57f2fec66c4f"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/legacyMemoryReview.ts",
+        "sha256": "c0a54cc6e17d88f2da4f09da5e7130f0da5a1537fa352e2d35b636d6c181f82b"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/operationIdentity.ts",
+        "sha256": "e34cb01a367dfbf42f6bc1ba9b596169cc1c3c431ff4f49fd17f4bee07c81e81"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/personalMemory.ts",
+        "sha256": "ef833fb14f15a9698ebb6bb42884f6edf11a260533653dad54ab88b87eb1c938"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/personalMemoryContext.ts",
+        "sha256": "661d75fb6696dbe80f10ef7e41b09342fbfab49251b393b58ca91831408b5ac5"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/personalMemorySources.ts",
+        "sha256": "f35a2fdaaf31ba507d603c67f3ecd4b8d94f452f39b3534c978ec766669587d3"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/privacy.ts",
+        "sha256": "eda29289d40047e135546ab419fc2eba21224af1ea66c6bd52933e102281cb72"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/proactivePolicy.ts",
+        "sha256": "66118d97d3c6d0ab8ba7ab7cdec4c726f616db292b67e900fc083aeb043f573b"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/projectContinuity.ts",
+        "sha256": "d297c3c9370e338c1a609e45bc38b8b809dfbba4dec7162fa3d84b6719fa458d"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/projectJobRepository.ts",
+        "sha256": "f71f8a01cb2de6b309d71bebf85b4dd3ba8519da9d957eb52973087c84857e7f"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/providerRun.ts",
+        "sha256": "38d1783000d8f05822f87c7e143e5cf4fe96b92692f6285fb315cfe815dd0403"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/sourceReferences.ts",
+        "sha256": "a4a9bb7b3a63edcccf60481e1ebcf3a191397b8cb4e7f9b634c596f57a1e7e5e"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/store/settingsSlice.ts",
+        "sha256": "b0d6112c49f8c2d7844b06daa8eee6055322c1becb17fc77e3df13e14cb06ad3"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/taskSchedule.ts",
+        "sha256": "fdfcff69383c2eee131d1c061b93a58fa8ef87da827a791e9f89fc9d32e6fc62"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/tradingResearch.ts",
+        "sha256": "9d1643fd4d04dd369f76cf784707ff75b410427dadc71aefcb9e0163b50893fb"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/vaultApi.ts",
+        "sha256": "c003b88c0c3070e91335d2fce7375d0806f6090bd8f9610cbb54dbd0d3f92a44"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/vaultFolders.ts",
+        "sha256": "59390f0c01db5ad74bc16565e6dac35022bee6b6a036345cf248efc46f2f16d7"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/voice/realtimeResponseUsage.ts",
+        "sha256": "997f69a5d6fa5bf49fdc3664d4c82cd91022f074d86b93b96ab793380ee62571"
+      }
+    ]
+  },
+  "taskScheduleWebUtilities": {
+    "file": "task-schedule-web.mjs",
+    "sha256": "4a9bd4282fc2cec7f644bfba4be05b18b3b04b226a857648de20b23ae393456e",
+    "bytes": 6332,
+    "source": "src/taskSchedule.ts"
+  },
+  "taskFormUtilities": {
+    "file": "task-form-utils.mjs",
+    "sha256": "155c7461d2054540b4f7d28b06f3ec9cf944062f02bd95c7cd58d706590b2299",
+    "bytes": 300089,
+    "inputs": [
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/compose-collection.js",
+        "sha256": "a7db11a1a7987d6412df8adbbb85ccd4370171f82265703b2b6af2d13c45d646"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/compose-doc.js",
+        "sha256": "0f388537747b5c1a241639413f17fc2b5f831451b5017d6902e46db6842a5fe4"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/compose-node.js",
+        "sha256": "86562c85e4e5737d28b24aae2030b97bc9b672e1f2de5da9e4d25c4571e4345c"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/compose-scalar.js",
+        "sha256": "37920472755bdaa76399b6d33872f0015ae1fd9ba7faa031c03d501aa8c3e903"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/composer.js",
+        "sha256": "509c0bdb4cef641cc784c130b6cc2b350752f6841798daa1a13cbcaf4fc74c46"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-block-map.js",
+        "sha256": "dcfada448c8fc532ebba96d6788a4b41bb015fc5e697a9544ff429b9c4e4c70a"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-block-scalar.js",
+        "sha256": "af562e2e3cd7ee7b3cb9342984177f6b5c77de73121e87695db3ff635e12d152"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-block-seq.js",
+        "sha256": "18f54a39d73b600ebbd74a343e6671d0d08423f125bd86963b72dc24d6261911"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-end.js",
+        "sha256": "532bf56299183e75bb7c20db75321367c28393b66ecb8ffd540faedd9817f116"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-flow-collection.js",
+        "sha256": "242470b54c0deba1507babba2e879f3005ed2ee3bd53a36affb6ecf82fddd375"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-flow-scalar.js",
+        "sha256": "13bcd9d37afd4ffec4b1b3bc9ae1ecc2cff97e7f7c91b5f58b71c99ddd526b05"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/resolve-props.js",
+        "sha256": "0b49c6af0145c309883dbf24d1a00260c0c090412be10aaa301de126dad15983"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/util-contains-newline.js",
+        "sha256": "60182618fc9fa669e74ab74f4231c15b5d24bc52ab0a419684bb827a00d69be6"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/util-empty-scalar-position.js",
+        "sha256": "460516395ef7e961d5248e047ee6d52084f279b76e8af9f3c2bac92da1c7d656"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/util-flow-indent-check.js",
+        "sha256": "c7c0c9837a1f828de19eb3ee0947dff39c4f69222c762aed9fa2fe14fc46ee3e"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/compose/util-map-includes.js",
+        "sha256": "0330dc34072cb499493176b293228631ca8ebaaaddcdc0e63b02bf24f6a25c2d"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/doc/Document.js",
+        "sha256": "9bc1c9a56de3902d554e77193125b6aadcfaec743073b3417b22c95a8f7d7923"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/doc/anchors.js",
+        "sha256": "ea9a479b1e98d88235ffa6736d0405e2119e9dde7b5249b72185488ab2527261"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/doc/applyReviver.js",
+        "sha256": "7271668f41f264e4b9aeb184629cfd11c510b401c5a797fa7194d17a9652976e"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/doc/createNode.js",
+        "sha256": "a39d14026d4cc6ff8d76d90db30c41facc26a146ebed30783bcf28e40b5caa65"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/doc/directives.js",
+        "sha256": "8f02c3c03571e377e33680b68027d4336234d7a6da3d8c6a8b7f1183c1c428ff"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/errors.js",
+        "sha256": "c389d9c448193ce1bcb9641f5eda62cbe56467b2104357d2fc8dd86df88cb07b"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/index.js",
+        "sha256": "2d58984e0ae80de4acbd8f009fab332f5ce77d9e1a5f138a3058a0ada6567fb9"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/log.js",
+        "sha256": "f6ccc3593357801851aa1023b202f842733043ac3b25773048d836f89de8108d"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/Alias.js",
+        "sha256": "139f5fbb3e7727a9cea89e16b2518f9ffe2e3a37cfb46717e60d23da7d6e739e"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/Collection.js",
+        "sha256": "e2d3ffdc9a997774602e72b296fba641558bc7355c9f12a3ee0502fb1e541306"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/Node.js",
+        "sha256": "b57b42071f7ebab633626858656ec5187617f2290c272e87edc57467ef591215"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/Pair.js",
+        "sha256": "d5dad67916ba0e864a892da63265a062c45c15a191349ef50a540f2ddbae93e5"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/Scalar.js",
+        "sha256": "616ac0f6a0a5a6565307a4bb4443691b0dd019c03d6bb8777353750bd3459487"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/YAMLMap.js",
+        "sha256": "d140cfc5aa8d28737bd3c993d977d5a10ab81efe221e36708ac45b3cf18f5dce"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/YAMLSeq.js",
+        "sha256": "9f89417f3cba5f22a4436f67a9ff9dce627344b5874d2ed7957ff9acffb030e4"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/addPairToJSMap.js",
+        "sha256": "e4977864d75c1fdbf7fc78c9f4329406e153deccfff090fd812dae2b27e6c2c2"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/identity.js",
+        "sha256": "1a7cb042ae725ff68d05dc503efbbecbe65281f18b23dfc23f12d1749a440cfe"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/nodes/toJS.js",
+        "sha256": "34de93bb4e16abbf317210a7bd1b062ed20acb028cd8395b69b591f433e277b6"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/cst-scalar.js",
+        "sha256": "2f72b634348b04b395408ac427fb4f8ee67432244c327561d4b755a28a783b34"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/cst-stringify.js",
+        "sha256": "4d14a7a286cff9c1a578ab15839388ea76f77ae79293db25b235394bcc377b51"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/cst-visit.js",
+        "sha256": "525535fc05841407420be6505804c74d873eb3aaa9319679896f7a24a474ca01"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/cst.js",
+        "sha256": "acc25760d010068844f36f4aefc7fe6f5f6048fd7f8fcc29d4290e154819d1a4"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/lexer.js",
+        "sha256": "cb30a2c4628e270ee810530217f3f7bb0f2730ab89f8fbaf1f8a73ccd1883cf5"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/line-counter.js",
+        "sha256": "ddfd11ca2cdd42d36bc6c3090a31c21e6bbcc90bf3498bf6aacfbb30c5d79436"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/parse/parser.js",
+        "sha256": "0adc5ffa51ffa4c0ceed1f80efa8b188d10f58c7b9389a6d46bc861e6bff34e1"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/public-api.js",
+        "sha256": "9b318ac7b3a3751127c74f59dd1dd209230a70ca116000348b82faae189f72f0"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/Schema.js",
+        "sha256": "d3b1bc956a766e2489c36114366f3b3f89762a257ae05ff6271ee3fc8c2a9bf5"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/common/map.js",
+        "sha256": "769207eaa56e34c113da10cdc22da845f92b4080ff2b921a72847a38d3ac03d8"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/common/null.js",
+        "sha256": "f5d5f694ea3a42ef136e0fbcc674dfd7aa0a3da2b8d62183fb750166a12e52bb"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/common/seq.js",
+        "sha256": "51fc0e8bfc63d1d9c7c66b0370a069bb33e0dad865080ff76802803597b9909a"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/common/string.js",
+        "sha256": "51d0b3aafab2ffa4ad9d86656a3b92c4b4824d0a8806423882ea5f92a1bf8d11"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/core/bool.js",
+        "sha256": "9fa696b1efc38cf8c73a398f30d9f9841658aa5afd0b7a6b0822947c3991ba7a"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/core/float.js",
+        "sha256": "139e3964f0e626ad3741500faf51d855ff98eafa2d9e7523cac06260e4515382"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/core/int.js",
+        "sha256": "f0e474254f6877d5dd23bb57017980931ab333a7eaa3d33872247a80d11f754d"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/core/schema.js",
+        "sha256": "481d7c64817b40090d519fb65bd83730dadd4c6baec1440b9bf85d29e52c046e"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/json/schema.js",
+        "sha256": "9efdd848455f6e0621feb13f3eb762453cb02b09d5e04b6501163cfb26af27ed"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/tags.js",
+        "sha256": "dba2f42d4dbe8cc8b13f662fd97d253da2da5567e71c47115305efede5a888f2"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/binary.js",
+        "sha256": "15d7b0b8516c8190b191ec9a0adaab16808d09751ef534d7829512944072011f"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/bool.js",
+        "sha256": "80a0046224dac3437f22e3b27b0180e1aad82277ab2fee4769094c6d12d67b6f"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/float.js",
+        "sha256": "a90c44db83152e4d902d46f667737dac90aa86b401abdefe89371ac3bd03abfe"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/int.js",
+        "sha256": "5ff72b08fecc3a924d4a76658a304859db5edb4fadf8893ee837aa06bba60a52"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/merge.js",
+        "sha256": "9c85b5e026e4369a96f3f7b5bc6c05da102dfa2968950b17986201cfe0be542c"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/omap.js",
+        "sha256": "3174270cd59c0f0e3ffd73b3b44c4de679efd5c681325b7aac8e0935d547bee8"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/pairs.js",
+        "sha256": "46ba76da72ad65a6202358c486c6a3084ab7c48a8eb5be60d241d9e198c5a9b5"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/schema.js",
+        "sha256": "a7320808484dc6d04817b33b2d09b65ead7ffc1c672ab54e068a80972b17702e"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/set.js",
+        "sha256": "e4553b0cbde79090884908f44bb3b4afd04935fc23656a1b87ec1af87f24427a"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/schema/yaml-1.1/timestamp.js",
+        "sha256": "b157c946dc1b8854aadc4e7994b268ec8afe6d916721cb3580e0752c7d15a5f7"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/foldFlowLines.js",
+        "sha256": "7819679e80222b80c564ea4a9cf3145fa4d5e28a6cfbac248283ac55b0249761"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringify.js",
+        "sha256": "38efb5bc5553e98fee58c825a88131c59184368d8689e3e6f43c652a06e9c167"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringifyCollection.js",
+        "sha256": "b55fd3b6e3f1346bbcd1fcdc48a59c089b7a4b0e6fac2b46846f7828f9488600"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringifyComment.js",
+        "sha256": "490bff57104b7cfdb1893f14528610bb4d0a63c29b314e122233cf308cf96662"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringifyDocument.js",
+        "sha256": "dd5ba1813a16b62955c466bce8d1c16254e90b36d688f863c508dc8fe38f2afe"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringifyNumber.js",
+        "sha256": "26a1980d34a21a80704d356d475a0187a24ebcbeb37a2e3b149d4d791bb65598"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringifyPair.js",
+        "sha256": "bc03ae533d85bf9122e87c0a256c841ae7fbf063499bc3034d49fd9f7b200659"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/stringify/stringifyString.js",
+        "sha256": "4113b71a9c4c087a197f71452794a6acb9929111f569c973ff4efe7caee8f777"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "../../../../../../../lifeops-cloud-prototype/prototypes/shared-lifeops/core-runtime/node_modules/yaml/dist/visit.js",
+        "sha256": "a757e3b924af184b25e2386d1678b1fe341805a516ebf9bccee219b47aebd5e7"
+      },
+      {
+        "scope": "runtime-port-or-dependency",
+        "path": "sdk-port.mjs",
+        "sha256": "ed9d6780218e8f74ab1a8ac158d19befd122fd015c70b28329ff1830cb9c1d00"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/accountability.ts",
+        "sha256": "960aef7b4853da3c20ae4d9d1aafa72db382504b4856568b7a05c6f51325a09b"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/activityRecords.ts",
+        "sha256": "12b3814a85c7a4f07e5ea35cd3e04f81a7ef9d2e5a87f8b8bb43ffcbd1e3d4b2"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/classifier.ts",
+        "sha256": "b0bb4ab9ac62282c1ee4cfef9e2f6bf0c5013d2810037f3dd0fd4cb4e2c684f8"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/contextData.ts",
+        "sha256": "ade585a49cdd0ee651813df2a884895e9a9bbe35e6b65ccbdf834e69b7a59332"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/credentialSecurity.ts",
+        "sha256": "77401bc722b2d14e580965e790a9a296fe8985e169b6fca7e26ff17a7050522b"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/dataFoundation/factOperation.ts",
+        "sha256": "482d0032a47d7e40526a16663fdf633940df4580f36da18dc6d3ceb40928e0ae"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/dataFoundation/jsonDataGuard.ts",
+        "sha256": "56380463408bf004cda7fc73eb8aed32dfa8b11692ce0c8ede3092f612f7dbcb"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/dataFoundation/ledgerUndoRecovery.ts",
+        "sha256": "84919bbbffb7525bd715114c06282f6787e8b4a3400a29ecbcc24e5be88f5e25"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/dataFoundation/markdownBlocks.ts",
+        "sha256": "46b60fb721ca531afe35e81b16a9ef2797dd57168a9e819290687701e4d8c360"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/dataFoundation/markdownSources.ts",
+        "sha256": "c059b6752abb1cbb089ac0e5a1746834cd427d5cabae99c1b79cf32136aea31a"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/dataFoundation/operationLedger.ts",
+        "sha256": "2d229d1c8965b1b243c570a9fa97e392060e35041a709f6b87e1517a047f20ec"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/dataFoundation/personalMemoryPersistence.ts",
+        "sha256": "3f28089321b00c9d37790a0ae21bfbd374fddb9e4f15dbd4dbc1fcd53002fefb"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/dataFoundation/recoveryEncoding.ts",
+        "sha256": "df7e2e12d1d3b7bb5d1ccd38f1624e6cf4de7afe4462b27160917231b30bc9ec"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/dataFoundation/taskPersistence.ts",
+        "sha256": "860e4782e72c19d5baaab6bae51d5afe670b3ea60bb616f24c77cfd6bbf55b59"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/date.ts",
+        "sha256": "28ec059e04307401384afdfcefdacb88c4903d21181e6632f7102360d7f753ff"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/defaults.ts",
+        "sha256": "c99e9e8ebb90ccd53154c2afa71273f8e0c8e09306b6cb9736d15b666bfae817"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/devices/execution.ts",
+        "sha256": "6d7e9fde056ce6fb53f8566f23cbea55cd8aa5c531b402367fbd7955940e5771"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/devices/syncConflict.ts",
+        "sha256": "cfbf741070d13e6aa1c1c0f0187e489ab03f5fd2c4260a1f3a4c0783757d7286"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/devices/workspace.ts",
+        "sha256": "3d4492fb64e26e09af8fb62e01091a5121069b743b5a3ba7706f2c2ffc2e843e"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/habits/targets.ts",
+        "sha256": "bea74e89a464a05b59be647453ee62061837dfcdc842e5eda33f12c143a69d2f"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/habits/tradeProgress.ts",
+        "sha256": "3a6e0bc3e2685f324c53b6e5e0d43e54e9e1ceafe2ea94bdc758f59d5676778c"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/health/habitSources.ts",
+        "sha256": "3fa99535189f6a1bd41d90546341eca691847d7a3e5fa73b3910902e667ed952"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/health/habits.ts",
+        "sha256": "68bd9027e569f2f6109906590e5458f098a918c8eec20c7c50288e5340aac28b"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/health/model.ts",
+        "sha256": "9a51fd271b927dd766a6c0bda645f5cc5963be4b51b084a8ba376b16775be4fb"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/health/store.ts",
+        "sha256": "459890cce640655e21af9e6dcef6089eec32dc2c1f17bc0371d11264d24975cc"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/journal/entry.ts",
+        "sha256": "53d6b177ee9a4ce01f2159723ae0080529c4a83381d2a05fdbafbbbc974a465e"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/journal/signals.ts",
+        "sha256": "3a24db6cc4c6e80069058af85cadca5f460098323d25c633b6283e62645ae9fd"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/learning/model.ts",
+        "sha256": "8fdcc8f0584a85cc91dd106d4e629c1cb421fc7b4c8c03f6b1dadd7ad36754b5"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/learning/quizModel.ts",
+        "sha256": "35c72ecdf0d351f206725057f56102505ccb3651819fb63cbcb1f6f9d32e491d"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/memory/summaryOriginals.ts",
+        "sha256": "5eda815f995761157b9c29a1dbbb866c6ed2a91a34d3bf1255e5e1a52b03ec14"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/phoneInbox/model.ts",
+        "sha256": "d7de06800f44699d49f747426b2150bc06d0859192447fa7c1a71861fae48d05"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/reading/model.ts",
+        "sha256": "0dfce35c9fe137d55afcd49b87c49f80d686868f51127dc22217b8bdc4b054da"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/tasks/batchReceipt.ts",
+        "sha256": "09462e9283faf323d7f03ebd5ae7698265a189634b1de5e6dcfdee8990357938"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/trading/persistence.ts",
+        "sha256": "2fe5d4000351fd75ad36613d7602d71398371661de8c15230f715ebbe6650bcc"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/trading/pnl.ts",
+        "sha256": "429b28cbcd9ac9fec1c2db1204071c8a2b1534a721fbd4b52c54e0f2c6b87a97"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/trading/rules.ts",
+        "sha256": "dab709f8046e4f9a417ad7ca90c27b600af6d9f05e114e6e62379222f02a9a05"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/trading/sourceFolders.ts",
+        "sha256": "f08c65e9b79d8403069b91d756011a2a026e0d0fab099b67adea4f6c195d4829"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/features/trading/types.ts",
+        "sha256": "629d1b6e05de4b9ff4caa3343fcda9f7ed2c607ccf5cd8a4a771f000e3c5cdb9"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/journalContext.ts",
+        "sha256": "c0da47a4763a4132069a2efde91aa0fe5b87857cf4eff46d516e0a5f2d618d55"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/journalResolver.ts",
+        "sha256": "fd472663fccc49d5b7ba029e0bbd04ac98523273a0b548e87af3f93059aa159a"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/legacyMemoryMigration.ts",
+        "sha256": "d03ac51ae6934224937bcfc094e53a60da4c5690fb2fe861812f57f2fec66c4f"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/legacyMemoryReview.ts",
+        "sha256": "c0a54cc6e17d88f2da4f09da5e7130f0da5a1537fa352e2d35b636d6c181f82b"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/operationIdentity.ts",
+        "sha256": "e34cb01a367dfbf42f6bc1ba9b596169cc1c3c431ff4f49fd17f4bee07c81e81"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/personalMemory.ts",
+        "sha256": "ef833fb14f15a9698ebb6bb42884f6edf11a260533653dad54ab88b87eb1c938"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/personalMemoryContext.ts",
+        "sha256": "661d75fb6696dbe80f10ef7e41b09342fbfab49251b393b58ca91831408b5ac5"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/personalMemorySources.ts",
+        "sha256": "f35a2fdaaf31ba507d603c67f3ecd4b8d94f452f39b3534c978ec766669587d3"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/privacy.ts",
+        "sha256": "eda29289d40047e135546ab419fc2eba21224af1ea66c6bd52933e102281cb72"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/proactivePolicy.ts",
+        "sha256": "66118d97d3c6d0ab8ba7ab7cdec4c726f616db292b67e900fc083aeb043f573b"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/projectContinuity.ts",
+        "sha256": "d297c3c9370e338c1a609e45bc38b8b809dfbba4dec7162fa3d84b6719fa458d"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/projectJobRepository.ts",
+        "sha256": "f71f8a01cb2de6b309d71bebf85b4dd3ba8519da9d957eb52973087c84857e7f"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/providerRun.ts",
+        "sha256": "38d1783000d8f05822f87c7e143e5cf4fe96b92692f6285fb315cfe815dd0403"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/sourceReferences.ts",
+        "sha256": "a4a9bb7b3a63edcccf60481e1ebcf3a191397b8cb4e7f9b634c596f57a1e7e5e"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/store/settingsSlice.ts",
+        "sha256": "b0d6112c49f8c2d7844b06daa8eee6055322c1becb17fc77e3df13e14cb06ad3"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/taskSchedule.ts",
+        "sha256": "fdfcff69383c2eee131d1c061b93a58fa8ef87da827a791e9f89fc9d32e6fc62"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/tradingResearch.ts",
+        "sha256": "9d1643fd4d04dd369f76cf784707ff75b410427dadc71aefcb9e0163b50893fb"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/vaultApi.ts",
+        "sha256": "c003b88c0c3070e91335d2fce7375d0806f6090bd8f9610cbb54dbd0d3f92a44"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/vaultFolders.ts",
+        "sha256": "59390f0c01db5ad74bc16565e6dac35022bee6b6a036345cf248efc46f2f16d7"
+      },
+      {
+        "scope": "lifeops-core",
+        "path": "src/voice/realtimeResponseUsage.ts",
+        "sha256": "997f69a5d6fa5bf49fdc3664d4c82cd91022f074d86b93b96ab793380ee62571"
+      }
+    ]
+  },
+  "confirmationUtilities": {
+    "source": "src/features/tasks/confirmationText.ts",
+    "sourceSha256": "40fa98ad93dccdb1291ed25eae853e1595a6fa724d617f0fb15e25044de5cdd7",
+    "file": "confirmation-utils.mjs",
+    "sha256": "71c8f09e97630d6bba37cc04868de1b4dbd6825b25441a945d3ef93c99a287e6"
+  }
+}

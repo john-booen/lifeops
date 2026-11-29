@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {taskCompletionTarget} from '../task-completion.mjs';
+const state={tasks:[{id:'fictional-task',version:2,completed:false,completedAt:null}],operations:{},revision:4},command={id:'fictional-complete',type:'setTaskCompletion',client:'phone',taskId:'fictional-task',expectedVersion:2,completed:true};
+const check=(value,message,status=400)=>{if(!value)throw Object.assign(Error(message),{status});};
+test('completion preflight returns the same current identity without changing shared facts, receipts or revision',()=>{const before=structuredClone(state);assert.equal(taskCompletionTarget(state,command,check),state.tasks[0]);assert.deepEqual(state,before);});
+for(const [patch,status]of [[{extra:'unsupported'},400],[{completed:'true'},400],[{taskId:'missing'},404],[{expectedVersion:1},409]])test(`completion preflight refuses ${JSON.stringify(patch)} with ${status} and retains every original byte`,()=>{const before=JSON.stringify(state);assert.throws(()=>taskCompletionTarget(state,{...command,...patch},check),error=>error.status===status);assert.equal(JSON.stringify(state),before);});

@@ -1,0 +1,29 @@
+import{test}from'node:test';import assert from'node:assert/strict';import{mkdtemp,realpath,readFile,rm,writeFile}from'node:fs/promises';import{tmpdir}from'node:os';import{join}from'node:path';
+import{apiUsageState,apiBudgetStatus,reserveApiBudget,validateApiUsage,validateApiBudgetSnapshot,apiBudgetWarning}from'./api-budget.mjs';import{FictionalFeishuQueue}from'./queue.mjs';
+import{execFileSync}from'node:child_process';import{fileURLToPath,pathToFileURL}from'node:url';
+const instant=new Date('2026-11-30T15:59:59Z');
+test('project warning begins at exactly 70 percent and never claims tenant-wide consumption',()=>{
+ const usage=apiUsageState(10);for(let i=0;i<6;i++)reserveApiBudget(usage,instant);assert.equal(apiBudgetStatus(usage,instant).warning,false);const warning=reserveApiBudget(usage,instant);assert.equal(warning.warning,true);assert.equal(warning.threshold,7);assert.match(apiBudgetWarning(warning),/7\/10/u);assert.match(apiBudgetWarning(warning),/不是租户总用量或实际账单/u);
+ for(let i=0;i<4;i++)reserveApiBudget(usage,instant);assert.equal(apiBudgetStatus(usage,instant).attempts,11,'An advisory project budget must not silently stop user replies');
+});
+test('Shanghai month rollover keeps the previous month and starts a separate current aggregate',()=>{
+ const usage=apiUsageState(10);reserveApiBudget(usage,instant);const next=reserveApiBudget(usage,new Date('2026-11-30T16:00:00Z'));assert.equal(next.month,'2026-12');assert.equal(next.attempts,1);assert.deepEqual(usage.months,{'2026-11':1,'2026-12':1});
+});
+test('malformed counts, budgets, months and forged warning facts are rejected',()=>{
+ for(const limit of[0,-1,1.5,Infinity,10_000_001])assert.throws(()=>apiUsageState(limit));
+ const state=apiUsageState(10);for(const months of[{'2026-13':1},{'2026-11':-1},{'2026-11':1.5},{'2026-11':Number.MAX_SAFE_INTEGER+1}])assert.throws(()=>validateApiUsage({...state,months}));
+ const valid=apiBudgetStatus(state,instant);for(const patch of[{attempts:-1},{warning:true},{threshold:1},{scope:'tenant-total'},{timeZone:'UTC'}])assert.throws(()=>validateApiBudgetSnapshot({...valid,...patch}));assert.throws(()=>validateApiBudgetSnapshot({...valid,attempts:7,warning:true},state));
+});
+test('concurrent API reservations persist before returning and retain exact counts after reopening',async t=>{
+ const root=await realpath(await mkdtemp(join(tmpdir(),'lifeops-api-usage-')));let queue=await FictionalFeishuQueue.open({folder:root,create:true,fixtureOnly:true,execute:async()=>{},push:async()=>{},now:()=>instant,monthlyApiBudget:10});t.after(async()=>{await queue.close();await rm(root,{recursive:true,force:true});});
+ await Promise.all(Array.from({length:25},()=>queue.reserveApiCall()));assert.equal(queue.apiUsage().attempts,25);assert.equal(JSON.parse(await readFile(join(root,'Queue.json'))).apiUsage.months['2026-11'],25);const before=await readFile(join(root,'Queue.json'));queue.apiUsage();assert.deepEqual(await readFile(join(root,'Queue.json')),before);
+ await queue.close();await assert.rejects(FictionalFeishuQueue.open({folder:root,fixtureOnly:true,execute:async()=>{},push:async()=>{},monthlyApiBudget:5}),/configuration/);queue=await FictionalFeishuQueue.open({folder:root,fixtureOnly:true,execute:async()=>{},push:async()=>{},now:()=>instant});assert.equal(queue.apiUsage().attempts,25);assert.equal(queue.apiUsage().budget,10);
+});
+test('an obsolete queue is refused without inventing zero usage or changing its original bytes',async t=>{
+ const root=await realpath(await mkdtemp(join(tmpdir(),'lifeops-old-api-queue-')));t.after(()=>rm(root,{recursive:true,force:true}));const queue=await FictionalFeishuQueue.open({folder:root,create:true,fixtureOnly:true,execute:async()=>{},push:async()=>{}});await queue.close();for(const format of [1,3,8]){const state=queue.inspect();state.format=format;delete state.apiUsage;const bytes=JSON.stringify(state);await writeFile(join(root,'Queue.json'),bytes);await assert.rejects(FictionalFeishuQueue.open({folder:root,fixtureOnly:true,execute:async()=>{},push:async()=>{}}),format===1?/Invalid API usage state/:/Invalid fictional queue/);assert.equal(await readFile(join(root,'Queue.json'),'utf8'),bytes);}
+});
+test('the pinned previous queue retains its behavior and refuses the new counted state before rewriting it',async t=>{
+ const root=await realpath(await mkdtemp(join(tmpdir(),'lifeops-api-budget-history-')));t.after(()=>rm(root,{recursive:true,force:true}));const repo=fileURLToPath(new URL('../../../',import.meta.url)),archive=execFileSync('/opt/homebrew/bin/git',['-C',repo,'archive','6b4253c','prototypes/shared-lifeops'],{maxBuffer:32_000_000});execFileSync('/usr/bin/tar',['-xf','-','-C',root],{input:archive});const old=await import(pathToFileURL(join(root,'prototypes/shared-lifeops/feishu-fictional/queue.mjs')));
+ const previous=await old.FictionalFeishuQueue.open({folder:join(root,'previous'),create:true,fixtureOnly:true,execute:async e=>({conversationId:'fictional-history',text:e.text}),push:async()=>{}}),event={eventId:'fictional-history-event',messageId:'fictional-history-message',actorId:'fictional-history-owner',chatId:'fictional-history-chat',client:'phone',text:'虚构旧队列原话'};await previous.enqueue(event);await previous.drain();assert.equal(previous.inspect().format,3);assert.equal(previous.inspect().events[0].status,'delivered');assert((await previous.enqueue(event)).replayed);await previous.close();
+ const folder=join(root,'counted'),current=await FictionalFeishuQueue.open({folder,create:true,fixtureOnly:true,execute:async()=>{},push:async()=>{}});await current.reserveApiCall();await current.close();const bytes=await readFile(join(folder,'Queue.json'));await assert.rejects(old.FictionalFeishuQueue.open({folder,fixtureOnly:true,execute:async()=>{},push:async()=>{}}),/obsolete fictional formats/);assert.deepEqual(await readFile(join(folder,'Queue.json')),bytes);
+});

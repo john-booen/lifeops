@@ -1,0 +1,286 @@
+{
+  "fixtureOnly": true,
+  "format": "lifeops-desktop-core-text-fixtures-v1",
+  "containsSettings": false,
+  "containsPersonalRecords": false,
+  "versions": [
+    {
+      "version": "0.5.133",
+      "file": "core-0.5.133.tar.gz",
+      "bytes": 642685,
+      "sha256": "d34cff6e504ddbb4f179f52bbed3230160785b29668ff742f10a93a482292640",
+      "coreCommit": "4330dfa49f67ff8936cf68bd98eb794c659f37a0",
+      "coreSha256": "f5956d45701798509dd4bb336c4c7e9b8360b82ab901cbb7109592215a1df002",
+      "migrationSha256": "214c78b557fa2e43d31902d0b0c967da94d4001ad774baed24eb6f70406d486b",
+      "formSha256": "155c7461d2054540b4f7d28b06f3ec9cf944062f02bd95c7cd58d706590b2299",
+      "textFiles": [
+        {
+          "path": "text/0.5.133/confirmation-utils.mjs",
+          "name": "confirmation-utils.mjs",
+          "bytes": 267,
+          "sha256": "71c8f09e97630d6bba37cc04868de1b4dbd6825b25441a945d3ef93c99a287e6"
+        },
+        {
+          "path": "text/0.5.133/core.mjs",
+          "name": "core.mjs",
+          "bytes": 1778898,
+          "sha256": "f5956d45701798509dd4bb336c4c7e9b8360b82ab901cbb7109592215a1df002"
+        },
+        {
+          "path": "text/0.5.133/local-provider-utils.mjs",
+          "name": "local-provider-utils.mjs",
+          "bytes": 384976,
+          "sha256": "3b24371c1259bdabc92bc69ad93ed9dd6310b3f4ffd01645aaf81827536097ab"
+        },
+        {
+          "path": "text/0.5.133/manifest.json",
+          "name": "manifest.json",
+          "bytes": 146850,
+          "sha256": "4615ad1550171e1ce0724d5330ddc3ab200dc3635b708155e056d102ca0fd187"
+        },
+        {
+          "path": "text/0.5.133/migration-utils.mjs",
+          "name": "migration-utils.mjs",
+          "bytes": 303051,
+          "sha256": "214c78b557fa2e43d31902d0b0c967da94d4001ad774baed24eb6f70406d486b"
+        },
+        {
+          "path": "text/0.5.133/task-form-utils.mjs",
+          "name": "task-form-utils.mjs",
+          "bytes": 300089,
+          "sha256": "155c7461d2054540b4f7d28b06f3ec9cf944062f02bd95c7cd58d706590b2299"
+        },
+        {
+          "path": "text/0.5.133/task-schedule-web.mjs",
+          "name": "task-schedule-web.mjs",
+          "bytes": 6332,
+          "sha256": "4a9bd4282fc2cec7f644bfba4be05b18b3b04b226a857648de20b23ae393456e"
+        }
+      ],
+      "originalArchiveBytesVerifiedBeforeTextExport": true
+    },
+    {
+      "version": "0.5.135",
+      "file": "core-0.5.135.tar.gz",
+      "bytes": 659028,
+      "sha256": "4c321cb58afd1d4bb564200a2ee370b396602d6c487847cea8ba1942a9d9835a",
+      "coreCommit": "3461c68b5c3e2ae75d644b3ac0fe3424ff2c9198",
+      "coreSha256": "79ebec46bda3c9af8a7602d64cbbaedcc30cc6b3f07e143a56aaeee8c4b23a50",
+      "migrationSha256": "f9281293165d48e57637a4cc1c7b3f5ce5b150cb5ef7ae341d5371215f733b25",
+      "formSha256": "29682e9def91d779a25a5c085699d4c5df975ce50780b31d41cec7c276f9dee7",
+      "textFiles": [
+        {
+          "path": "text/0.5.135/confirmation-utils.mjs",
+          "name": "confirmation-utils.mjs",
+          "bytes": 430,
+          "sha256": "6f578f5e50d2688300dbe4e12376ee561df1b9c54dbf03944fc5d53c4aa4cb18"
+        },
+        {
+          "path": "text/0.5.135/core.mjs",
+          "name": "core.mjs",
+          "bytes": 1874791,
+          "sha256": "79ebec46bda3c9af8a7602d64cbbaedcc30cc6b3f07e143a56aaeee8c4b23a50"
+        },
+        {
+          "path": "text/0.5.135/local-provider-utils.mjs",
+          "name": "local-provider-utils.mjs",
+          "bytes": 384792,
+          "sha256": "a628d1da05a00ae7347dea66d03109f5e099467772d7c8cad78c8e917cac83d3"
+        },
+        {
+          "path": "text/0.5.135/manifest.json",
+          "name": "manifest.json",
+          "bytes": 125317,
+          "sha256": "01c1a7f8bb8e9ff5e94fbf3bf0d0c008468cc5f9d8633982e9cc984df9733eca"
+        },
+        {
+          "path": "text/0.5.135/migration-utils.mjs",
+          "name": "migration-utils.mjs",
+          "bytes": 303199,
+          "sha256": "f9281293165d48e57637a4cc1c7b3f5ce5b150cb5ef7ae341d5371215f733b25"
+        },
+        {
+          "path": "text/0.5.135/task-form-utils.mjs",
+          "name": "task-form-utils.mjs",
+          "bytes": 300237,
+          "sha256": "29682e9def91d779a25a5c085699d4c5df975ce50780b31d41cec7c276f9dee7"
+        },
+        {
+          "path": "text/0.5.135/task-schedule-web.mjs",
+          "name": "task-schedule-web.mjs",
+          "bytes": 6534,
+          "sha256": "22c7c77cb9bfb749e2c4d00d6654a2be3b5ad625a0d5304edc67fb857b8d7130"
+        }
+      ],
+      "originalArchiveBytesVerifiedBeforeTextExport": true
+    },
+    {
+      "version": "0.5.137",
+      "file": "core-0.5.137.tar.gz",
+      "bytes": 665990,
+      "sha256": "55169581847500019ee7979af63b38e64f7a481d54cb5e3148f9e12ae470ad21",
+      "coreCommit": "8fc8368d4cd935d173028304d89edbf77f1336e0",
+      "coreSha256": "257016b5dee65f2ee7b1db60bcb2e8ed0f590f8f1e53830e3e14ee6fc6f0024c",
+      "migrationSha256": "c62f1af54e37ecfbe63f129c168beb3203391411ca02786665e01f504d6f61fa",
+      "formSha256": "7b50d8a0e171a7624628b0aafb2e60e81e347c0a0c6c260d6c40a20b1454aafd",
+      "textFiles": [
+        {
+          "path": "text/0.5.137/confirmation-utils.mjs",
+          "name": "confirmation-utils.mjs",
+          "bytes": 430,
+          "sha256": "6f578f5e50d2688300dbe4e12376ee561df1b9c54dbf03944fc5d53c4aa4cb18"
+        },
+        {
+          "path": "text/0.5.137/core.mjs",
+          "name": "core.mjs",
+          "bytes": 1903253,
+          "sha256": "257016b5dee65f2ee7b1db60bcb2e8ed0f590f8f1e53830e3e14ee6fc6f0024c"
+        },
+        {
+          "path": "text/0.5.137/local-provider-utils.mjs",
+          "name": "local-provider-utils.mjs",
+          "bytes": 384816,
+          "sha256": "a1553fffd793e495bda7fda98a4c80a960d265e5acebc3b48dc642dd67611924"
+        },
+        {
+          "path": "text/0.5.137/manifest.json",
+          "name": "manifest.json",
+          "bytes": 147275,
+          "sha256": "96b79fbd057bd316ff937a17b192417716acc9ac36623cd6bce1e4b190254bf5"
+        },
+        {
+          "path": "text/0.5.137/migration-utils.mjs",
+          "name": "migration-utils.mjs",
+          "bytes": 303203,
+          "sha256": "c62f1af54e37ecfbe63f129c168beb3203391411ca02786665e01f504d6f61fa"
+        },
+        {
+          "path": "text/0.5.137/task-form-utils.mjs",
+          "name": "task-form-utils.mjs",
+          "bytes": 300241,
+          "sha256": "7b50d8a0e171a7624628b0aafb2e60e81e347c0a0c6c260d6c40a20b1454aafd"
+        },
+        {
+          "path": "text/0.5.137/task-schedule-web.mjs",
+          "name": "task-schedule-web.mjs",
+          "bytes": 6534,
+          "sha256": "22c7c77cb9bfb749e2c4d00d6654a2be3b5ad625a0d5304edc67fb857b8d7130"
+        }
+      ],
+      "originalArchiveBytesVerifiedBeforeTextExport": true
+    },
+    {
+      "version": "0.5.137-r15",
+      "manifestVersion": "0.5.137",
+      "file": "core-0.5.137-r15.tar.gz",
+      "bytes": 673758,
+      "sha256": "ab4bdd65cc280a1b6f0183bfb9ad31784dc0e954a5d4b19d5201b247efe8adc9",
+      "coreCommit": "be0625ccc960e1af86c783355949bc515cf7a96f",
+      "coreSha256": "ae2aaf367833a3799c057a22cfb626998d233228d65f0af924d7831057b09d0e",
+      "migrationSha256": "c62f1af54e37ecfbe63f129c168beb3203391411ca02786665e01f504d6f61fa",
+      "formSha256": "7b50d8a0e171a7624628b0aafb2e60e81e347c0a0c6c260d6c40a20b1454aafd",
+      "textFiles": [
+        {
+          "path": "text/0.5.137-r15/confirmation-utils.mjs",
+          "name": "confirmation-utils.mjs",
+          "bytes": 430,
+          "sha256": "6f578f5e50d2688300dbe4e12376ee561df1b9c54dbf03944fc5d53c4aa4cb18"
+        },
+        {
+          "path": "text/0.5.137-r15/core.mjs",
+          "name": "core.mjs",
+          "bytes": 1904653,
+          "sha256": "ae2aaf367833a3799c057a22cfb626998d233228d65f0af924d7831057b09d0e"
+        },
+        {
+          "path": "text/0.5.137-r15/local-provider-utils.mjs",
+          "name": "local-provider-utils.mjs",
+          "bytes": 384816,
+          "sha256": "a1553fffd793e495bda7fda98a4c80a960d265e5acebc3b48dc642dd67611924"
+        },
+        {
+          "path": "text/0.5.137-r15/manifest.json",
+          "name": "manifest.json",
+          "bytes": 147275,
+          "sha256": "282aa6a382af8d594006a3281337ed5b20330a6e64891c1a88fb19ad05206ca3"
+        },
+        {
+          "path": "text/0.5.137-r15/migration-utils.mjs",
+          "name": "migration-utils.mjs",
+          "bytes": 303203,
+          "sha256": "c62f1af54e37ecfbe63f129c168beb3203391411ca02786665e01f504d6f61fa"
+        },
+        {
+          "path": "text/0.5.137-r15/task-form-utils.mjs",
+          "name": "task-form-utils.mjs",
+          "bytes": 300241,
+          "sha256": "7b50d8a0e171a7624628b0aafb2e60e81e347c0a0c6c260d6c40a20b1454aafd"
+        },
+        {
+          "path": "text/0.5.137-r15/task-schedule-web.mjs",
+          "name": "task-schedule-web.mjs",
+          "bytes": 6534,
+          "sha256": "22c7c77cb9bfb749e2c4d00d6654a2be3b5ad625a0d5304edc67fb857b8d7130"
+        }
+      ],
+      "originalArchiveBytesVerifiedBeforeTextExport": true
+    },
+    {
+      "version": "0.5.137-r18",
+      "manifestVersion": "0.5.137",
+      "file": "core-0.5.137-r18.tar.gz",
+      "bytes": 672220,
+      "sha256": "f4013e81e212ef7994ecc24e8658b1a85e7728b9c5d9a79bcfff44747b5d38fe",
+      "coreCommit": "2574c895b906f10acb6a7938af81d2827d54a98c",
+      "coreSha256": "dd982514a5710d99b78b3ffec7d3509d378be127c0a8008a1900ce164433b8a2",
+      "migrationSha256": "ad4de59eb5d0c8745795546f228220c707ef04c8f41b4ccedcbdd44da4ca7873",
+      "formSha256": "20475871ebacdb0c5233b16aaf4d3a69c385342eb53c85043c0468275798ca89",
+      "textFiles": [
+        {
+          "path": "text/0.5.137-r18/confirmation-utils.mjs",
+          "name": "confirmation-utils.mjs",
+          "bytes": 430,
+          "sha256": "6f578f5e50d2688300dbe4e12376ee561df1b9c54dbf03944fc5d53c4aa4cb18"
+        },
+        {
+          "path": "text/0.5.137-r18/core.mjs",
+          "name": "core.mjs",
+          "bytes": 1905231,
+          "sha256": "dd982514a5710d99b78b3ffec7d3509d378be127c0a8008a1900ce164433b8a2"
+        },
+        {
+          "path": "text/0.5.137-r18/local-provider-utils.mjs",
+          "name": "local-provider-utils.mjs",
+          "bytes": 384804,
+          "sha256": "70a11c7f92d4e229221361a31755f4d016ff2325422921bda7872cd7c961d100"
+        },
+        {
+          "path": "text/0.5.137-r18/manifest.json",
+          "name": "manifest.json",
+          "bytes": 147275,
+          "sha256": "3a1d771e61c363575560a8f2770af0b5be1d3147ea8b4941eb5fe12a2423d6d2"
+        },
+        {
+          "path": "text/0.5.137-r18/migration-utils.mjs",
+          "name": "migration-utils.mjs",
+          "bytes": 303201,
+          "sha256": "ad4de59eb5d0c8745795546f228220c707ef04c8f41b4ccedcbdd44da4ca7873"
+        },
+        {
+          "path": "text/0.5.137-r18/task-form-utils.mjs",
+          "name": "task-form-utils.mjs",
+          "bytes": 300239,
+          "sha256": "20475871ebacdb0c5233b16aaf4d3a69c385342eb53c85043c0468275798ca89"
+        },
+        {
+          "path": "text/0.5.137-r18/task-schedule-web.mjs",
+          "name": "task-schedule-web.mjs",
+          "bytes": 6534,
+          "sha256": "22c7c77cb9bfb749e2c4d00d6654a2be3b5ad625a0d5304edc67fb857b8d7130"
+        }
+      ],
+      "originalArchiveBytesVerifiedBeforeTextExport": true
+    }
+  ],
+  "sourceTransport": "Reviewed UTF8 text files; original gzip hashes retained as audit references only"
+}

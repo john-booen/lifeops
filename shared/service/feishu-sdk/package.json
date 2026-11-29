@@ -1,0 +1,9 @@
+{
+  "name": "lifeops-feishu-sdk-trial",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": { "test": "node --test *.test.mjs" },
+  "dependencies": { "@larksuiteoapi/node-sdk": "1.77.0" }
+}

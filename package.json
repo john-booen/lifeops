@@ -20,7 +20,8 @@
     "test": "vitest run --dir tests",
     "eval": "vitest run --config vitest.eval.config.mts",
     "data:recovery": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/data-recovery.mjs",
-    "verify:privacy": "node scripts/verify-public-boundary.mjs"
+    "verify:privacy": "node scripts/verify-public-boundary.mjs",
+    "verify:shared-source": "node scripts/verify-shared-source.mjs"
   },
   "keywords": [
     "obsidian",

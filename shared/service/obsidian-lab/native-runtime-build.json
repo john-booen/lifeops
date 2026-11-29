@@ -1,0 +1,46 @@
+{
+  "fixtureOnly": true,
+  "format": 1,
+  "kind": "lifeops-fictional-native-commonjs",
+  "esbuildVersion": "0.28.1",
+  "sha256": "4ae2c993a98f117143570f0bfea855ac1f8356cbabf797e28c669c7a038d7258",
+  "bytes": 103089,
+  "inputs": [
+    {
+      "path": "client-history.mjs",
+      "sha256": "9d5d957b069c43e43d9f173d1ccb42d24a8291ba87ce399d570775d07c444c8e"
+    },
+    {
+      "path": "file-backup.mjs",
+      "sha256": "c4dbde980c1df551361c9b9c927c7cd4346c46a218446832794720354d838ce3"
+    },
+    {
+      "path": "file-client.mjs",
+      "sha256": "090a77ee4af00de51089573b5406a960b814e95f23aebefecbc293f95607862b"
+    },
+    {
+      "path": "notes.mjs",
+      "sha256": "e6cbaf249c13d98ba27029f890abc73628fa0425bbe1b7970406ea673c00fcf1"
+    },
+    {
+      "path": "obsidian-lab/mirror.mjs",
+      "sha256": "557ff927296e8db2e02a47aab8da5b56a44dd102c5432312e09f902ffcb7b8ec"
+    },
+    {
+      "path": "obsidian-lab/native-runtime.mjs",
+      "sha256": "cb8f52494bc7957e707e38a412dd1386a659c31ab214b449bb0e276716190553"
+    },
+    {
+      "path": "obsidian-lab/prepare-lab.mjs",
+      "sha256": "fba0a3fc74ceabb9cca815b1f313537d02f93564efe4a3b0f12365b1325b45df"
+    },
+    {
+      "path": "obsidian-lab/service-endpoint.mjs",
+      "sha256": "5ba2ab8bb85f0651edf5f4a5a667558ed1666ffbd2195cff1a34d66700a5a7b2"
+    },
+    {
+      "path": "recovery-proof.mjs",
+      "sha256": "ad0952aeccdc7dd2bb67954ecd740b32afb29ab3b97d6a79851db7d623595882"
+    }
+  ]
+}

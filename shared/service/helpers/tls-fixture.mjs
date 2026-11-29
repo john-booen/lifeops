@@ -1,0 +1,11 @@
+import {mkdir,readFile,writeFile} from 'node:fs/promises';import {join} from 'node:path';import {execFile} from 'node:child_process';import {promisify} from 'node:util';import {request} from 'node:https';
+const execute=promisify(execFile);
+/** Fresh test-only keys stay under a marked fictional vault's private plugin settings. */
+export async function createTlsFixture(root,{ip='127.0.0.1',label='tls-owner',dns}={}){
+ const vault=join(root,label),plugin=join(vault,'.obsidian/plugins/lifeops-shared-fictional-lab');await mkdir(plugin,{recursive:true,mode:0o700});await writeFile(join(vault,'FICTIONAL_LAB_ONLY'),'LIFEOPS_FICTIONAL_OBSIDIAN_LAB_V1\n',{mode:0o600});const keyPath=join(plugin,'fictional-server-key.pem'),certPath=join(plugin,'fictional-server-cert.pem');
+ await execute('openssl',['req','-x509','-newkey','rsa:2048','-nodes','-keyout',keyPath,'-out',certPath,'-days','2','-subj','/CN=LifeOps fictional local TLS','-addext','subjectAltName='+(dns?'DNS:'+dns:'IP:'+ip)],{maxBuffer:65536});const tls={key:await readFile(keyPath,'utf8'),cert:await readFile(certPath,'utf8')},settings=join(plugin,'fictional-tls.json');await writeFile(settings,JSON.stringify({fixtureOnly:true,serverTls:tls})+'\n',{mode:0o600});return {vault,settings,tls};
+}
+/** Trust the generated fixture certificate explicitly; never disable peer or host verification. */
+export function tlsCall(origin,path,{ca,token,method='GET',body,headers={},servername,onData}={}){return new Promise((resolve,reject)=>{
+ const req=request(origin+path,{method,ca,rejectUnauthorized:true,...(servername?{servername}:{}),headers:{...(token?{Authorization:'Bearer '+token}:{}),...(body!==undefined?{'Content-Type':'application/json'}:{}),...headers},timeout:5000},response=>{const authorized=response.socket?.authorized,protocol=response.socket?.getProtocol?.();let raw='';response.setEncoding('utf8');response.on('data',chunk=>{raw+=chunk;onData?.(chunk);});response.on('error',reject);response.on('end',()=>resolve({status:response.statusCode,headers:response.headers,text:raw,authorized,protocol}));});req.on('error',reject);req.on('timeout',()=>req.destroy(Error('Fictional TLS request timed out')));if(body!==undefined)req.write(typeof body==='string'?body:JSON.stringify(body));req.end();
+ });}
