@@ -1,0 +1,716 @@
+{
+  "fixtureOnly": true,
+  "sourceArchiveSha256": "e773d62aafe72727e5e81be0f42279e553e3e4384d6e482a0674da4636183bdc",
+  "prototypeSource": "80da75e594d516a9feb1dfec0c07cd26c495656f",
+  "coreSource": "c8e824fc3a2d38b0a5e7b8767062615111f0d8ff",
+  "coreSha256": "2b4544d68ddd9577af158d2e8944cf53a09c98e0a6381628cfaf85e9f0d74f17",
+  "actualPersonalRecords": false,
+  "copiedBytesUnchanged": true,
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 1082,
+      "sha256": "27d7b43e8034a4ff17b22d77e9f8368a50c51b20f18ebc6c8b8c203627a0caa3"
+    },
+    {
+      "path": "core/confirmation-utils.mjs",
+      "bytes": 430,
+      "sha256": "6f578f5e50d2688300dbe4e12376ee561df1b9c54dbf03944fc5d53c4aa4cb18"
+    },
+    {
+      "path": "core/core.mjs",
+      "bytes": 1926917,
+      "sha256": "2b4544d68ddd9577af158d2e8944cf53a09c98e0a6381628cfaf85e9f0d74f17"
+    },
+    {
+      "path": "core/local-provider-utils.mjs",
+      "bytes": 384804,
+      "sha256": "70a11c7f92d4e229221361a31755f4d016ff2325422921bda7872cd7c961d100"
+    },
+    {
+      "path": "core/manifest.json",
+      "bytes": 147841,
+      "sha256": "af1984a8c8397b724ba00c86f58b517a5c0498943f058ca3f06107935e122cac"
+    },
+    {
+      "path": "core/migration-utils.mjs",
+      "bytes": 303653,
+      "sha256": "10ef39fcfc7e95809533af0d43752824d0812a78a26c75753b93b8ec1b12b610"
+    },
+    {
+      "path": "core/task-form-utils.mjs",
+      "bytes": 300691,
+      "sha256": "b9ada21235e10a33ffd56199c27ea2aec4befae5f34967557dfed75642146ed4"
+    },
+    {
+      "path": "core/task-schedule-web.mjs",
+      "bytes": 6534,
+      "sha256": "22c7c77cb9bfb749e2c4d00d6654a2be3b5ad625a0d5304edc67fb857b8d7130"
+    },
+    {
+      "path": "licenses/ws-LICENSE",
+      "bytes": 1183,
+      "sha256": "2b29dcfe0d6471f7e8c92c5fb38c9f93edee10330937055440192f1832b1ecef"
+    },
+    {
+      "path": "licenses/yaml-LICENSE",
+      "bytes": 738,
+      "sha256": "5bba27375d93e9119f76c1015f7672cf9ad5f70952296e0842fb2243d6376869"
+    },
+    {
+      "path": "prototypes/shared-lifeops/access-activity.mjs",
+      "bytes": 880,
+      "sha256": "052a91ed858cb874b908dfc3ddee1eca939f1151810a686b6dcdfef2253f6791"
+    },
+    {
+      "path": "prototypes/shared-lifeops/access-client.mjs",
+      "bytes": 7610,
+      "sha256": "403d91c70005c33328ce70a41b915961c79b03414ab44d3f498b329279d4b410"
+    },
+    {
+      "path": "prototypes/shared-lifeops/access.mjs",
+      "bytes": 11112,
+      "sha256": "ec08937fe4e5526216df5e09776db3423484ba6e7e728b6c9eaf42ddce740358"
+    },
+    {
+      "path": "prototypes/shared-lifeops/activities-client.mjs",
+      "bytes": 13339,
+      "sha256": "f3c09e09f2ced177aa3b5352f74d08d78c8f86f8ac29f7caec05e1422e49e1ce"
+    },
+    {
+      "path": "prototypes/shared-lifeops/activity-commands.mjs",
+      "bytes": 2165,
+      "sha256": "57fc78c759e1140db19961560a42b02be7999aa61469b23118c70ea31a297139"
+    },
+    {
+      "path": "prototypes/shared-lifeops/activity-drafts.mjs",
+      "bytes": 3971,
+      "sha256": "faacc3cc437459106565b81689bbf776b26a37cf6b8437038d710c7df0cacbc5"
+    },
+    {
+      "path": "prototypes/shared-lifeops/backup-age/age-process.mjs",
+      "bytes": 1963,
+      "sha256": "b3ac3b8448bcdd816ac63f1344f30bf9e840a5d2178cb45fbb1b297d8680b1dd"
+    },
+    {
+      "path": "prototypes/shared-lifeops/backup-age/cipher-replica.mjs",
+      "bytes": 21329,
+      "sha256": "cd297b47d56deea6771db5d3ff167ac4a33abde1477791799869d43e17d1de4e"
+    },
+    {
+      "path": "prototypes/shared-lifeops/backup-age/rclone-local.mjs",
+      "bytes": 6180,
+      "sha256": "b65204298922d901b0559e439b5558559a5e8c981c83b84dcb4bf043ce9b7040"
+    },
+    {
+      "path": "prototypes/shared-lifeops/backup-age/retention.mjs",
+      "bytes": 8379,
+      "sha256": "92983392811b6991998d53197878feec5d848f3f88c43c24d41206725d15a39c"
+    },
+    {
+      "path": "prototypes/shared-lifeops/backup-age/runtime.mjs",
+      "bytes": 6379,
+      "sha256": "282ee4613f8f503d190e65cc42ca4175c1a7b748fd5e6119b88d6d43e6fb995a"
+    },
+    {
+      "path": "prototypes/shared-lifeops/backup-age/scheduler.mjs",
+      "bytes": 6563,
+      "sha256": "68efa59a2581256ad5317c35ebba28cad3479048cc3b36e6a2434c7a6495160c"
+    },
+    {
+      "path": "prototypes/shared-lifeops/backup-age/seal.mjs",
+      "bytes": 2504,
+      "sha256": "7c438f6a220b6652d64f69e6cdc7635e55e4098c163117c0f1e75d7ccef84874"
+    },
+    {
+      "path": "prototypes/shared-lifeops/backup-drive/google-http.mjs",
+      "bytes": 4511,
+      "sha256": "97f982186684c094db8bfdd89ec17b0c522b060f841c69f3c3ca098cc064df32"
+    },
+    {
+      "path": "prototypes/shared-lifeops/backup-drive/google-settings.mjs",
+      "bytes": 4360,
+      "sha256": "d8da0b6cfda43964acc74b2e8cd589acb83a80617978f1d1039d62455e29fffc"
+    },
+    {
+      "path": "prototypes/shared-lifeops/backup-drive/google.mjs",
+      "bytes": 1463,
+      "sha256": "684e0f1a893031f62ec8307e3de6ecc89f801541e2c35c3e6c699ffb1eaf294f"
+    },
+    {
+      "path": "prototypes/shared-lifeops/backup-drive/http.mjs",
+      "bytes": 3599,
+      "sha256": "44efc471640ec6e1503979e41e5d0abce35c59c16664129b4a7ebeadf59697d5"
+    },
+    {
+      "path": "prototypes/shared-lifeops/backup-drive/private.mjs",
+      "bytes": 1616,
+      "sha256": "cb44905ec528b2ad6cfb327d4e1186d25d66b52fb1bbe4b99a2337a89584b135"
+    },
+    {
+      "path": "prototypes/shared-lifeops/backup-drive/settings.mjs",
+      "bytes": 1826,
+      "sha256": "fdaffc4cddca621cf5abf26e10a47ebbe626117263e4481f60507802c44151b3"
+    },
+    {
+      "path": "prototypes/shared-lifeops/backup-drive/transport.mjs",
+      "bytes": 10828,
+      "sha256": "7a2da67d19c0953f33623da80c8256e447f64b20a0a0796c3a3ae3fd546fa178"
+    },
+    {
+      "path": "prototypes/shared-lifeops/capture-draft-ui.mjs",
+      "bytes": 5306,
+      "sha256": "c9bee811bda3838e31a11ddc9b2ee73f12eeb4373254101b1599d722b72d1de8"
+    },
+    {
+      "path": "prototypes/shared-lifeops/capture-drafts.mjs",
+      "bytes": 6899,
+      "sha256": "2545c24bae9879eb52441bda87219eed51a2b4e2b1ff0e6ea72006ed9f11af44"
+    },
+    {
+      "path": "prototypes/shared-lifeops/chat-draft-ui.mjs",
+      "bytes": 5243,
+      "sha256": "3e05da2fa2f73e2d3a5f057684cb66c8de710fc069284fcdac8bb9342619676d"
+    },
+    {
+      "path": "prototypes/shared-lifeops/chat-drafts.mjs",
+      "bytes": 6172,
+      "sha256": "38802ffa263ae2419d843a1b6508e10c78f576da40b0c10c119cc62e71d9c8d1"
+    },
+    {
+      "path": "prototypes/shared-lifeops/client-backup-ui.mjs",
+      "bytes": 4496,
+      "sha256": "adaf54f88ed813eb1f70c7b9369cd56a0d1a3109c8bab6db65a97e449c2e3be3"
+    },
+    {
+      "path": "prototypes/shared-lifeops/client-backup.mjs",
+      "bytes": 19642,
+      "sha256": "9c1522f697d49bb0e57b1144cc40c594842ecb33e275be17669226851e25179c"
+    },
+    {
+      "path": "prototypes/shared-lifeops/client-history.mjs",
+      "bytes": 2941,
+      "sha256": "9d5d957b069c43e43d9f173d1ccb42d24a8291ba87ce399d570775d07c444c8e"
+    },
+    {
+      "path": "prototypes/shared-lifeops/client-recovery.mjs",
+      "bytes": 9601,
+      "sha256": "0bd54af14e8b1d7f13def189e52673e4c1101cd56348921b80bf7f2f5ce761f1"
+    },
+    {
+      "path": "prototypes/shared-lifeops/client.mjs",
+      "bytes": 39108,
+      "sha256": "614c5e34fd8e832d128c85ae7f1335b73f8ca4707a6cf6db7e0bad2f973a9023"
+    },
+    {
+      "path": "prototypes/shared-lifeops/command-error.mjs",
+      "bytes": 585,
+      "sha256": "70e1058bcf8b4b425e17ee42a4f36b821d359c5d5bbd84d66d680b309f33bf3e"
+    },
+    {
+      "path": "prototypes/shared-lifeops/conversation-storage.mjs",
+      "bytes": 6809,
+      "sha256": "42771f376683e21df7f78d3119cbe33d9bf29f8ef32c71eb7d7e79843855a861"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-markers.mjs",
+      "bytes": 367,
+      "sha256": "d6d14b5e2fc4946cdd56aabe222cd2aac908ce64126ca82cf07d2acf0a279d23"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/activities.mjs",
+      "bytes": 11803,
+      "sha256": "6677e973526990ae588765ba15a0adc14f42a10a8f5c1c101e9ae13947c86df6"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/agent-confirmations.mjs",
+      "bytes": 15386,
+      "sha256": "d164db453c91e0096bba6b88b876eb14ef1b7421fbe23e8e47ffecf9faeb9ed0"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/backup.mjs",
+      "bytes": 15466,
+      "sha256": "49e7090f649334d9ba6c9b8eb4fe4df2149a425dbe65796bca745fb4f50bc41e"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/cancel-confirmation.mjs",
+      "bytes": 5532,
+      "sha256": "bfaaf49265dd468d9987fc840e7cce95cdaca163af478878a74c8902abec4f17"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/completion-receipts.mjs",
+      "bytes": 3403,
+      "sha256": "484b50597cc2b50294ceb364b472ad36130ebdd4d560b21a23a303143146ab77"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/create-batch.mjs",
+      "bytes": 3517,
+      "sha256": "b684ca914c0d6db19dfede59b5b0f47ba9c51dc8a80bd5a556b29f9a8fb04c35"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/entities.mjs",
+      "bytes": 12538,
+      "sha256": "ee657d91a44c072062910c44938f41b363d747011ffe249dbada9ccf3402f731"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/evening-facts.mjs",
+      "bytes": 2743,
+      "sha256": "2dcf8222c97519ce4b8a1131432f531ab9263f9f4e853802018818ea0fb75d1b"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/explicit-undo.mjs",
+      "bytes": 13368,
+      "sha256": "6a6fea5b261d524672c36513bfa052ed527ca4c6e9514cdc0554f0c33736380c"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/file-vault.mjs",
+      "bytes": 13892,
+      "sha256": "39c262a5aa705566c0c647c56a59318e326f365ad86f22f3e1b48160a4dcd3e0"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/habit-lifecycle.mjs",
+      "bytes": 15495,
+      "sha256": "f9871ee8600fdd700ec10c6f319515a9b4ea9c582b6cc4bccceb7fd2febc5a29"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/host.mjs",
+      "bytes": 11749,
+      "sha256": "054e305fc208a210c9f42e5716ab48e9ad2c82da4270c96ff91153b1281abf41"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/idea-task-actions.mjs",
+      "bytes": 6987,
+      "sha256": "8d845308f84415709619c62a7311a7b5769e783a5c4ebf87ad5398458309d68e"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/local-http-provider.mjs",
+      "bytes": 2549,
+      "sha256": "cdd0004d593a03484d588eed35836fa84924489ed0d7e1028af958e70ae63758"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/local-provider-config.mjs",
+      "bytes": 618,
+      "sha256": "1792e185224b55822e67c6b39b9a30e7362a9948558a0cc2c8c3880cec9d4382"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/manual-task-actions.mjs",
+      "bytes": 16787,
+      "sha256": "2f5cd998a79efad7a530aa2229ead9aa6a3bc4c7422e2b48361c25f8e42fe878"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/mixed-task-batch.mjs",
+      "bytes": 5086,
+      "sha256": "73769548b2b70704b8606e85a7b11507eeaf752561837e86fe5f3a6008539493"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/projection.mjs",
+      "bytes": 2423,
+      "sha256": "3a205f6af147cdd779829a86fe60a3d429e95347772b5d79aeaa9dca53b174b9"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/reminder-completion.mjs",
+      "bytes": 1990,
+      "sha256": "a8636feae366988d5fce92f6bf4e57b5361f4a84dd863113d7974a7cbb0f2239"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/reminder-forms.mjs",
+      "bytes": 10000,
+      "sha256": "dd231a0e3722d566253e9e054eec13870338a7667db510ed600bc835aa634473"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/server-https-provider.mjs",
+      "bytes": 2875,
+      "sha256": "96e7a643d0e9d762fbfb341b64d98e698f129a110a7482ab2c00ccbf79198001"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/server-provider-config.mjs",
+      "bytes": 2239,
+      "sha256": "ff5ee66e8143051b4cf904919b6742f8af1eea6dab15494fa4ac2e2d6be528ad"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/server-provider-settings.mjs",
+      "bytes": 1934,
+      "sha256": "a92c7919a8cc72f21d6f69f33c80396b992615f7a3be44805b77374c9135b828"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/server-provider-transport.mjs",
+      "bytes": 3830,
+      "sha256": "517079ec4bce8addaa93ee79f2b2512d6a1f4eb170016f29dbda5ee3cee703e8"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/shared-backend.mjs",
+      "bytes": 40083,
+      "sha256": "634b102e2f8a912c119c1a29035b6c769f640085acdff0bfa15f71b396c30cb1"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/shared-originals.mjs",
+      "bytes": 6427,
+      "sha256": "6d87a678cd0719f43724b87acda39a9cf8b4e1b5bbda0d194a24c56be7feef83"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/source-read-proof.mjs",
+      "bytes": 3644,
+      "sha256": "c729ebe3f79baacb7c71f700c681aa0989d17c9377832d947a9a3ba674203aa5"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/task-delete-form.mjs",
+      "bytes": 12460,
+      "sha256": "f833e746c3607a5edcc3b8b2272bb2acdcfad46a39694c68a223e923a135f696"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/task-details.mjs",
+      "bytes": 4689,
+      "sha256": "f8df465a2e68062babfa4e13df16954568d11d3626c5a31d27992e608990ba80"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/task-form-context.mjs",
+      "bytes": 4830,
+      "sha256": "a94e7bff7c3dd1a1c1cc7be8703162ff542e593f5b9adb5690b56f6814904876"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/task-form-fields.mjs",
+      "bytes": 2731,
+      "sha256": "b0366e26ab2bdf86395fc01e22cd68bb989df78975cb99629399136ef9ac1455"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/task-move-form.mjs",
+      "bytes": 13864,
+      "sha256": "e22b1ae6971235da78570baffd44e5791387ddf8f9f64510125651556c2336a2"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/task-plan.mjs",
+      "bytes": 15546,
+      "sha256": "9fda2e50fd362e9183fbec3347148cc4711379d65edf334da21194648204d4a1"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/turn-mailbox.mjs",
+      "bytes": 6307,
+      "sha256": "806c1ed7e18cd220437ac67ef9bc156fddb5551cf7d84fb7009db67c7ff9c609"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/turn-storage.mjs",
+      "bytes": 4976,
+      "sha256": "053970aa6fd14a9e8ba7b49b7640eee94eb4240252cbf5c8b6db86405ffa528c"
+    },
+    {
+      "path": "prototypes/shared-lifeops/core-runtime/writer-lock.mjs",
+      "bytes": 3558,
+      "sha256": "abb74cbf927e2df980d1b61609403f9290c73f9453c1385066b6a0d198da9fd3"
+    },
+    {
+      "path": "prototypes/shared-lifeops/entity-commands.mjs",
+      "bytes": 4381,
+      "sha256": "72901bd3f7378f86d477e0353870a4b4146a346936cbe500d7c74be440ac303a"
+    },
+    {
+      "path": "prototypes/shared-lifeops/entity-drafts.mjs",
+      "bytes": 6783,
+      "sha256": "e9ff387402c9015ba007aa5173364327b2e81d7dc712c389218198bf1ffba0da"
+    },
+    {
+      "path": "prototypes/shared-lifeops/entity-editor-ui.mjs",
+      "bytes": 14617,
+      "sha256": "0228f25a210c022b0d13ee04b99265d06c987fdd1e943f7e5508dd24f16dfc74"
+    },
+    {
+      "path": "prototypes/shared-lifeops/evening.mjs",
+      "bytes": 4643,
+      "sha256": "120f9e5c736c3f7958a486d8534ef0cf7091693fc4648b1375418c86b3d2c23a"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-fictional/access-expiry.mjs",
+      "bytes": 4621,
+      "sha256": "6b51900c952e278d2fc764afd54726a7bb1b46b7ef87022c119a4fc375454856"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-fictional/api-budget.mjs",
+      "bytes": 2962,
+      "sha256": "219b0695246b68bf77d412a2e50861b6325c2386a82e12a9d8e0051add345070"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-fictional/backup.mjs",
+      "bytes": 10463,
+      "sha256": "3011f3f5f116b51982c1bab08ad2ea08fd14625443744543df8172b2cdccaede"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-fictional/card-actions.mjs",
+      "bytes": 2815,
+      "sha256": "fc8ba730b1855e33e4ce5fa84b0d718056289bdea8572ba9dc64b6d36503a3e6"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-fictional/delivery-progress.mjs",
+      "bytes": 2658,
+      "sha256": "7f84858a7442ed1e434f67439bf15d6f25ef6aaafd0628d735255775d2fa5022"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-fictional/delivery-receipt.mjs",
+      "bytes": 2599,
+      "sha256": "6b10808a597284420960b6bfe33e3ab1c788ebc08663469c6e1179ade3206c8f"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-fictional/evening-push.mjs",
+      "bytes": 3406,
+      "sha256": "a11f621e0c631007217b12ad6108181fa8bbeef3466245b4de505c1f525b23d3"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-fictional/ingress.mjs",
+      "bytes": 7522,
+      "sha256": "35ee108db6008628d3352ccc7188641b7f382e6aad7e64dbfa9220bd63dec8e7"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-fictional/morning-push.mjs",
+      "bytes": 5115,
+      "sha256": "8bac4616be3a930933429f71ffae7a6b016c1523f3a5de3d10bbf639535e2e3d"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-fictional/notifications.mjs",
+      "bytes": 2408,
+      "sha256": "b1ae328b2062a60a7917a17212ed626119bf9ea5dabaffa40569e844ab29bfd6"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-fictional/proactive-delivery.mjs",
+      "bytes": 3239,
+      "sha256": "f92c24b670e8a540a3ed34146ebdea77c4a76b0eb547174ba75c3884b7e76399"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-fictional/queue.mjs",
+      "bytes": 17965,
+      "sha256": "607d642c27f42dd12f82d08ea9f472fbf3820c7911b9b03bf3697bbb924145d1"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-fictional/reminder-actions.mjs",
+      "bytes": 5260,
+      "sha256": "23f90f4964806a4981fc1e0243ce61149bdd442716d41ce9b4954c902bb5d7c8"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-fictional/reminder-forms.mjs",
+      "bytes": 7582,
+      "sha256": "f6518a7a9b275cbf993b615d74745d1c4cf4302589581d58de638f83fc2697bb"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-sdk/app-client.mjs",
+      "bytes": 4042,
+      "sha256": "cf39023212f886463019f60872c4b3978007ff81916b732b1997cbed28484600"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-sdk/app-identity.mjs",
+      "bytes": 2399,
+      "sha256": "8970621debf93d844d23b8309d137b570a3eef774cae65f9b63a74ba2c877a86"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-sdk/app-runtime.mjs",
+      "bytes": 4450,
+      "sha256": "1eb8bd83611421f25c346d1d9e9221b327ff960583e8c41e8f434b76d908a292"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-sdk/app-settings.mjs",
+      "bytes": 4397,
+      "sha256": "cbde9cf4bb2089c242127206c03f34a7db78220c7d3e09f317febda8bb371ed7"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-sdk/app-transport.mjs",
+      "bytes": 8578,
+      "sha256": "41ebd88142a4079c8567bdff912f13b071d65863a1fed6e9a9578e6a226f49a8"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-sdk/delivery-plan.mjs",
+      "bytes": 4038,
+      "sha256": "34f34442437edca8f478df88178bf7eed5c4aca9b27eb89e9155788c554dcf50"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-sdk/delivery-reconcile.mjs",
+      "bytes": 2042,
+      "sha256": "4a665bbb444273dcc9d95999098c52ddf49f6be472e0fafa62384a18d91e14dd"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-sdk/loopback-transport.mjs",
+      "bytes": 4243,
+      "sha256": "787ab45ecd8a6a56137f3e1660f52426b5e2bf0526c6e476c16cbf2b990b66a0"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-sdk/outbound.mjs",
+      "bytes": 5296,
+      "sha256": "0e3471d67f24fc37723bfafa6b07103e60bc2dbcf9fbcc9bb066c67c07352ac5"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-sdk/pairing-protocol.mjs",
+      "bytes": 1609,
+      "sha256": "6dd065217e1d735f8d7c0845220473f47156c4feb4284863a2ab4a0123f1ca97"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-sdk/runtime-binding.mjs",
+      "bytes": 2577,
+      "sha256": "93ea5aa8eda5f60ccc85f504c17fe5251661a3242aaddcbaae6af7da31927b39"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-sdk/runtime-settings.mjs",
+      "bytes": 3230,
+      "sha256": "1961abbd287081d084826e15e83e45473731897694e6535bdcb0498b3401a182"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-sdk/runtime.mjs",
+      "bytes": 3893,
+      "sha256": "1b9076e08ce28dd34a2132e188534907bb35dee132b38b4ad8a8f2c0ba59efa6"
+    },
+    {
+      "path": "prototypes/shared-lifeops/feishu-sdk/trial.mjs",
+      "bytes": 7661,
+      "sha256": "944baef71174c6aadc04419f2107b8cd646e32cdc67833883c8d768e5a72c12f"
+    },
+    {
+      "path": "prototypes/shared-lifeops/generation-retention.mjs",
+      "bytes": 1735,
+      "sha256": "6a4131718535b9bee59002f03f1fb1c127bcf277aa1653d6342dae58023af932"
+    },
+    {
+      "path": "prototypes/shared-lifeops/history.mjs",
+      "bytes": 2806,
+      "sha256": "3b9abbf85a5a2cf8b8a3da905779c5ff9b8f37b8b4d85de40327df38ea9a78e7"
+    },
+    {
+      "path": "prototypes/shared-lifeops/idea-task-command.mjs",
+      "bytes": 2776,
+      "sha256": "5174742d1768e602e4c30de8d617992f435ff8b87498e034318387a92e23d765"
+    },
+    {
+      "path": "prototypes/shared-lifeops/index.html",
+      "bytes": 16450,
+      "sha256": "28925221722c57eaff5bb4647cc5d00cd96c236d7ee43cd7c4138535a7fd0a02"
+    },
+    {
+      "path": "prototypes/shared-lifeops/morning.mjs",
+      "bytes": 6930,
+      "sha256": "ab487ea94ac776038f75c5acb35c8228064070ec3e66e88b5085643389afd782"
+    },
+    {
+      "path": "prototypes/shared-lifeops/note-client.mjs",
+      "bytes": 11714,
+      "sha256": "ce201cbb6024c0aab24a9a3310f33a5cfbbd66286605c05a9155016a185aa57a"
+    },
+    {
+      "path": "prototypes/shared-lifeops/notes.mjs",
+      "bytes": 6009,
+      "sha256": "e6cbaf249c13d98ba27029f890abc73628fa0425bbe1b7970406ea673c00fcf1"
+    },
+    {
+      "path": "prototypes/shared-lifeops/obsidian-lab/mirror.mjs",
+      "bytes": 5352,
+      "sha256": "557ff927296e8db2e02a47aab8da5b56a44dd102c5432312e09f902ffcb7b8ec"
+    },
+    {
+      "path": "prototypes/shared-lifeops/obsidian-lab/prepare-lab.mjs",
+      "bytes": 4059,
+      "sha256": "fba0a3fc74ceabb9cca815b1f313537d02f93564efe4a3b0f12365b1325b45df"
+    },
+    {
+      "path": "prototypes/shared-lifeops/obsidian-lab/service-endpoint.mjs",
+      "bytes": 1372,
+      "sha256": "5ba2ab8bb85f0651edf5f4a5a667558ed1666ffbd2195cff1a34d66700a5a7b2"
+    },
+    {
+      "path": "prototypes/shared-lifeops/protocol-commands.mjs",
+      "bytes": 2134,
+      "sha256": "6e63a7afc7bf41921ec050ba9cb7df4e3af6c775cd6439c2c628ebbc28dc1f9c"
+    },
+    {
+      "path": "prototypes/shared-lifeops/protocol-integrity.mjs",
+      "bytes": 6354,
+      "sha256": "80d03b8296e0f5ac2c93941d0700170c9ec330548627ff4e04fc9f6076253c2a"
+    },
+    {
+      "path": "prototypes/shared-lifeops/recovery-proof.mjs",
+      "bytes": 1587,
+      "sha256": "ad0952aeccdc7dd2bb67954ecd740b32afb29ab3b97d6a79851db7d623595882"
+    },
+    {
+      "path": "prototypes/shared-lifeops/secure-transport.mjs",
+      "bytes": 4722,
+      "sha256": "082148a26e98a6e3554e02b622e6b782d1cc3fe967898ad0d34e207c9e5593df"
+    },
+    {
+      "path": "prototypes/shared-lifeops/server.mjs",
+      "bytes": 23204,
+      "sha256": "81c30851fda4f8b7577f1fbe30704a019ffdba83e091e598df9c6064cca8f0f4"
+    },
+    {
+      "path": "prototypes/shared-lifeops/shared-writer.mjs",
+      "bytes": 2297,
+      "sha256": "a686602cffe69d5a8291289232ed2a81cb722dd2ac71f2b2c1b5d16433149a11"
+    },
+    {
+      "path": "prototypes/shared-lifeops/source-read-view.mjs",
+      "bytes": 1243,
+      "sha256": "c1af63ce3444cbcf077f08cec75e79024d6addf0b7e80ee4d0835c2cad024c70"
+    },
+    {
+      "path": "prototypes/shared-lifeops/source-reference-client.mjs",
+      "bytes": 3991,
+      "sha256": "38e6a21f5e65c7d86f253b1685b4fb1c461035f5ddb23bceb89229bf219b2c50"
+    },
+    {
+      "path": "prototypes/shared-lifeops/source-reference-view.mjs",
+      "bytes": 1062,
+      "sha256": "c21d24b5432e5b4f6f6bef6c48768aec9abd58c13a5ab324f373e7b7b14b55a7"
+    },
+    {
+      "path": "prototypes/shared-lifeops/source-reference.mjs",
+      "bytes": 9889,
+      "sha256": "637218ea1a2148d1c01a7ebfcfc14e0dc26998621de638ed78fe409c5764a20f"
+    },
+    {
+      "path": "prototypes/shared-lifeops/store.mjs",
+      "bytes": 13043,
+      "sha256": "6fc375af4f8db2605c10d96768e97ba8dd782ef0d8700bff8fb4737d157e60f7"
+    },
+    {
+      "path": "prototypes/shared-lifeops/styles.css",
+      "bytes": 5639,
+      "sha256": "a8f2823a1b61b059d58fef233a87d33324cb7b753615a3cc12dbfac929bea180"
+    },
+    {
+      "path": "prototypes/shared-lifeops/sw.js",
+      "bytes": 1801,
+      "sha256": "b787632836ffc0e2e31aa29336d1ddfdc4d324f02298c67fa1a2b43159c5a1e2"
+    },
+    {
+      "path": "prototypes/shared-lifeops/task-completion.mjs",
+      "bytes": 606,
+      "sha256": "341f447a120f18881be8013e96cc151a76b28c7db55c759c87f5456d6c399b32"
+    },
+    {
+      "path": "prototypes/shared-lifeops/task-confirmation-ui.mjs",
+      "bytes": 2002,
+      "sha256": "d6a17f29b169e1f8700f1296219d7def4c4497d516dbeb40272c1275c8d1cc31"
+    },
+    {
+      "path": "prototypes/shared-lifeops/task-display.mjs",
+      "bytes": 389,
+      "sha256": "31d69ef7aba8139e65d94356226d64fd02c25b7c53a7f063918ec751f9b75b9f"
+    },
+    {
+      "path": "prototypes/shared-lifeops/task-editor-ui.mjs",
+      "bytes": 4704,
+      "sha256": "19a0c598ec02ffba60149dd3dcb7508f6e1ccc0e12c3e114c264c4861e26364e"
+    },
+    {
+      "path": "prototypes/shared-lifeops/task-editor.mjs",
+      "bytes": 558,
+      "sha256": "c993ea1705a098b7a1af2ee262a54a9a3223723e7d365a18d8ad1f063a092a86"
+    },
+    {
+      "path": "prototypes/shared-lifeops/task-move-ui.mjs",
+      "bytes": 2673,
+      "sha256": "108cb7d22fede250e2e25fba2cfc05e5d56fee370b86dc0716b6eb82a2408c4e"
+    },
+    {
+      "path": "prototypes/shared-lifeops/task-schedule-web.mjs",
+      "bytes": 6534,
+      "sha256": "22c7c77cb9bfb749e2c4d00d6654a2be3b5ad625a0d5304edc67fb857b8d7130"
+    },
+    {
+      "path": "prototypes/shared-lifeops/transport.mjs",
+      "bytes": 2702,
+      "sha256": "cb3d1dc08edde9324ace4a5f672d2849340079b01076ac8ce73f0d32f9192721"
+    }
+  ]
+}
