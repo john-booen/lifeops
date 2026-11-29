@@ -3745,7 +3745,7 @@ it('keeps the literal task topic when the model adds an unrequested title suffix
  expect(result.text).toContain(first.title);expect(result.text).toContain(second.title);expect(result.text).toContain('2026-11-13');expect(result.text).toContain('2026-11-14');expect(result.receipts).toEqual([]);
 });
 it('does not publish a memory absence claim when the required named lookup was not performed',async()=>{
- responses.push(reply('已确认的个人记忆里，没有虚构海盐索引的任何记录。'));
+ responses.push(reply('已确认的个人记忆里，没有虚构海盐索引的任何记录。'),reply('虚构修正仍未取得读取结果。'));
  const result=await new AgentLoop(host).run(input({message:'查一下我已确认记忆里的虚构海盐索引，哪天完成了几张？只回答已有记录，不保存或安排新事情。'}));
  expect(toolChoices[0]).toEqual({type:'function',function:{name:'query_vault'}});expect(result.text).not.toContain('没有虚构海盐索引');expect(result.receipts).toEqual([]);
 });
@@ -3884,4 +3884,17 @@ it('stops after one mixed preflight argument repair without saving or marking fu
   responses.push(reply('',[tool('plan_today',{draftTomorrow:true})]),reply('',[tool('propose_task_plan',bad)]),reply('',[tool('propose_task_plan',bad)]));
   const before=await store.readPath(store.taskDbPath()),result=await new AgentLoop(host).run(input({message:'给我安排一下明天。'}));
   expect(requests).toHaveLength(3);expect(prepare).not.toHaveBeenCalled();expect(result.confirmations).toEqual([]);expect(result.receipts).toEqual([]);expect(await store.readPath(store.taskDbPath())).toBe(before);expect(result.text).toContain('draftTomorrow');expect(requests.at(-1)?.at(-1)?.content).toContain('不能把顺延');
+});
+
+it('repairs an invalid named memory schema once before any lookup and keeps explicit event dates',async()=>{
+  const {crowdedMemoryFixture}=await import('./eval/historicalFollowupFixture');const message='查一下我已确认记忆里的虚构海盐索引，哪天完成了几张？只回答已有记录，不保存或安排新事情。';await crowdedMemoryFixture(store,13,true,message);
+  const definitions:any[]=[],original=host.aiForRole;host.aiForRole=role=>({agentTurnStream:(messages,onText,options)=>{definitions.push(options?.tools);return original(role).agentTurnStream(messages,onText,options);}});
+  responses.push(reply('',[tool('query_vault',{domain:'memory',operation:'get',query:'虚构海盐索引',range:'all'})]),reply('',[tool('query_vault',{domain:'memory',operation:'get',query:'虚构海盐索引'})]),reply('已有记录：2026年10月28日完成六张索引卡，具体钟点未写。'));
+  const before=await store.readPath(store.personalMemoryPath()),tasks=await store.readPath(store.taskDbPath()),result=await new AgentLoop(host).run(input({message}));
+  expect(Object.keys(definitions[0][0].parameters.properties).sort()).toEqual(['domain','operation','query']);expect(definitions[0][0].parameters.additionalProperties).toBe(false);expect(toolChoices[1]).toEqual({type:'function',function:{name:'query_vault'}});expect(result.toolCalls).toEqual([{name:'query_vault',ok:true}]);expect(requests[1].filter(m=>m.role==='tool').at(-1)?.content).toContain('"executed":false');expect(requests.at(-1)?.filter(m=>m.role==='system').map(m=>m.content).join('\n')).toContain('具体钟点');expect(result.text).toContain('10月28日完成六张');expect(result.receipts).toEqual([]);expect(await store.readPath(store.personalMemoryPath())).toBe(before);expect(await store.readPath(store.taskDbPath())).toBe(tasks);
+});
+it('stops after one invalid required memory repair without querying another domain or writing',async()=>{
+  const bad={domain:'memory',operation:'get',query:'虚构海盐索引',range:'all'};responses.push(reply('',[tool('query_vault',bad)]),reply('',[tool('query_vault',bad)]));
+  const before=await store.readPath(store.taskDbPath()),result=await new AgentLoop(host).run(input({message:'查一下我已确认记忆里的虚构海盐索引，不保存。'}));
+  expect(requests).toHaveLength(2);expect(result.toolCalls).toEqual([]);expect(result.confirmations).toEqual([]);expect(result.receipts).toEqual([]);expect(await store.readPath(store.taskDbPath())).toBe(before);expect(result.text).toContain('尚未取得');
 });
