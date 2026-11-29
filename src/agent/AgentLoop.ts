@@ -64,7 +64,7 @@ import {historicalDateConflicts} from './historicalDateConflicts';
 import {futureCalendarConflicts,normalizeAdviceHeadings} from './futureCalendar';
 import { historicalQueryHistoryContext, historicalQueryHistorySelections } from "../personalMemoryHistory";
 import { bindHistoricalDateReference } from "./historicalDateReference";
-import { requestedMemoryLookup,memoryLookupTool } from "./memoryLookup";
+import { requestedMemoryLookup,memoryLookupTool,requiredMemoryRepairMessages } from "./memoryLookup";
 import { simpleReadOnlyTaskLookup } from "./readOnlyTaskLookup";
 import { READ_COMPLETION_TOOL, CONTINUE_AFTER_READ, readCompletionConfirmed, readCompletionMessages } from "./readCompletion";
 import { preferJournalOriginalReads } from "./journalOriginalRouting";
@@ -466,7 +466,11 @@ export class AgentLoop {
           if(!titleRequest || !proposed.length || !proposed.every(call=>getLifeOpsTool(call.name)?.safety==='safe'))
             response={...response,toolCalls:completeTitleEditCalls(proposed,exactTitleEdits)};
         }
-        const missingRequiredCall = () => response.toolCalls.length !== 1 || response.toolCalls[0].name !== requiredTool || requiredTool==="query_vault"&&(response.toolCalls[0].arguments.domain!=="memory"||response.toolCalls[0].arguments.operation!=="get"||typeof response.toolCalls[0].arguments.query!=="string"||!String(response.toolCalls[0].arguments.query).trim());
+        const missingRequiredCall = () => response.toolCalls.length !== 1 || response.toolCalls[0].name !== requiredTool || requiredTool==="query_vault"&&(response.toolCalls[0].arguments.domain!=="memory"||response.toolCalls[0].arguments.operation!=="get"||typeof response.toolCalls[0].arguments.query!=="string"||!String(response.toolCalls[0].arguments.query).trim()||Object.keys(response.toolCalls[0].arguments).some(key=>!['domain','operation','query'].includes(key)));
+        if(required?.name==='query_vault'&&missingRequiredCall()){
+          response=await this.callModel(input,state,'main',requiredMemoryRepairMessages(messages,response),availableTools,false,false,requiredTool,{reasoning:'disabled',finite:true});
+          assertPolicy();
+        }
         if (required?.name === "propose_task_plan" && !required.retry && missingRequiredCall()) {
           response = await this.callModel(input, state, "deep", requiredPlanRepairMessages(messages,response), availableTools, false, false, requiredTool,
             { reasoning: "disabled", finite: true });
@@ -925,6 +929,9 @@ export class AgentLoop {
     }
     if (evidenceCalls.some(call => call.name === "create_task")) {
       guidance.push("创建回执使用工具读回的标题、日期和时刻。只确认已经保存的内容，简短结束。");
+    }
+    if(evidenceCalls.some(call=>call.name==='query_vault'&&call.args?.domain==='memory')){
+      guidance.push('按已确认记忆的content正文回答已有事实；正文已明确某日完成某事，该日就是原记录声称的事件日期。未写具体钟点不等于未写完成日期；不要把已明确的事件日降为未知。来源采集、登记和确认日期另算，不能替代事件日；原文确实未说明时才说未知。');
     }
     if (input.source === "voice" && !input.voiceBackground) {
       guidance.push("普通短问先说结论，第一句简短并以句号收尾。需要判断和解释时再补一句。");
