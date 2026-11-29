@@ -59,20 +59,27 @@ async function launch(profilePath = profile, vaultPath = vault) {
   await page.waitForFunction(() => !!app.plugins?.getPlugin("lifeops-assistant")?.store && app.workspace.layoutReady
     && !app.plugins.getPlugin("lifeops-assistant").dataFoundationBootstrap);
 }
+async function closePhase(name,run,ms=35000){
+  result.nativeClosePhase=name;
+  (result.nativeCloseTrace??=[]).push({phase:name,normalExits:result.exits.length});
+  const timer=new AbortController();
+  try{return await Promise.race([run(),setTimeout(ms,undefined,{signal:timer.signal}).then(()=>{throw Error('Native close phase exceeded'+ms+'ms: '+name);})]);}
+  finally{timer.abort();}
+}
 async function close() {
   if (!proc || proc.exitCode !== null) return;
   if (browser) {
-    if (page && !page.isClosed()) await page.waitForFunction(() => {
+    if (page && !page.isClosed()) await closePhase('idle-readiness',()=>page.waitForFunction(() => {
       const p = app.plugins?.getPlugin("lifeops-assistant"), state = globalThis[Symbol.for("lifeops.fact-operation-state.v1")];
       return !p?.dataFoundationBootstrap && !p?.activeProviderRequests?.size && !state?.locks?.has(app.vault)
         && !state?.activeWrites?.has(app.vault) && !p?.sourceChangeTimers?.size;
-    }, null, { timeout: 30_000 });
+    }, null, { timeout: 30_000 }));
     // A Vault event can arrive after the first idle snapshot. Wait for a
     // stable, settled on-disk WAL as well before closing or copying a vault.
     const deadline = Date.now() + 30_000;
     let prior, stableAt = 0, settled = false, lastSnapshot;
     while (Date.now() < deadline) {
-      const snapshot = await page.evaluate(async () => {
+      const snapshot = await closePhase('wal-read',()=>page.evaluate(async () => {
         const p=app.plugins.getPlugin("lifeops-assistant"),state=globalThis[Symbol.for("lifeops.fact-operation-state.v1")];
         const path=p.settings.folders.aiReports+"/Operations/write-recovery.json";
         let raw=null;
@@ -80,8 +87,9 @@ async function close() {
         return {idle:!p.dataFoundationBootstrap&&!p.activeProviderRequests.size&&!state?.locks?.has(app.vault)
           &&!state?.activeWrites?.has(app.vault)&&!p.sourceChangeTimers.size,
           pending:raw!==null&&JSON.parse(raw).status==='pending',raw};
-      });
+      }),8000);
       const w=snapshot.raw===null?null:JSON.parse(snapshot.raw);lastSnapshot={idle:snapshot.idle,pending:snapshot.pending,rawLength:snapshot.raw?.length,wal:w&&{status:w.status,operationId:w.operationId,auditStatus:w.auditStatus,purpose:w.purpose,entryPaths:w.entries?.map(e=>e.path),ledgerUndoKind:w.ledgerUndo?.kind,rollbackRequired:w.rollbackRequired}};
+      result.nativeCloseSnapshot=lastSnapshot;
       if(snapshot.idle&&!snapshot.pending){
         if(snapshot.raw!==prior){prior=snapshot.raw;stableAt=Date.now();}
         else if(stableAt&&Date.now()-stableAt>=500){settled=true;break;}
@@ -89,11 +97,12 @@ async function close() {
       await setTimeout(100);
     }
     assert(settled,"Native fixture did not reach a stable committed WAL before close: "+JSON.stringify(lastSnapshot));
-    const session = await browser.newBrowserCDPSession();
-    await session.send("Browser.close").catch(error => { if (!error.message.includes("closed")) throw error; });
+    const session = await closePhase('browser-session',()=>browser.newBrowserCDPSession(),8000);
+    await closePhase('browser-close',()=>session.send("Browser.close").catch(error => { if (!error.message.includes("closed")) throw error; }),8000);
   }
   const timer = new AbortController();
   try {
+    result.nativeClosePhase='process-exit';
     const exit = await Promise.race([exited, setTimeout(20_000, undefined, { signal: timer.signal }).then(() => { throw Error("Fixture did not close"); })]);
     assert.equal(exit.code, 0); result.exits.push(exit);
   } finally { timer.abort(); }
