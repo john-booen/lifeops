@@ -9,7 +9,7 @@ export async function expandMixedTaskBatch(store: StoreHost, calls: AiToolCall[]
 } | undefined> {
   const proposals = calls.filter(call => ['propose_task_plan','propose_project_work_plan'].includes(call.name));
   const taskWrites = ['create_task','update_tasks','reschedule_task','complete_task'];
-  if (proposals.length && (calls.some(call => taskWrites.includes(call.name))||proposals.some(call=>call.arguments.completeTasks!==undefined))) {
+  if (proposals.length && (calls.some(call => taskWrites.includes(call.name))||proposals.some(call=>Array.isArray(call.arguments.completeTasks)&&call.arguments.completeTasks.length>0))) {
     const proposal = proposals[0];
     try {
       if (proposals.length !== 1 || calls.some(call => !['propose_task_plan',...taskWrites].includes(call.name))
