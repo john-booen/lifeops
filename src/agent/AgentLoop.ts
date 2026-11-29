@@ -497,7 +497,9 @@ export class AgentLoop {
             const readResults=await this.executeRegular(input,state,reads);assertPolicy();
             for(const call of reads)messages.push({role:'tool',tool_call_id:call.id!,content:readResults.find(result=>result.callId===call.id)?.output??'本轮原文尚未取得，不作事实结论。'});
           }
-          if(input.source==='text'&&!input.voiceBackground&&!state.receipts.size&&!state.confirmations.size&&!state.errorCode){
+          // A protocol failure already spent its one bounded text-only repair.
+          // Do not send its recovered answer through another model request.
+          if(input.source==='text'&&!input.voiceBackground&&!state.receipts.size&&!state.confirmations.size&&!state.errorCode&&!state.textOnlyAnswerAttempted){
             const original=authorOriginalReply(messages,state.results,Boolean(this.host.assertReadResultCurrent));
             if(original){
               const assertOriginal=async()=>{if(original.sourceKind==='inspect')await assertNoteUnderstandingReadResult(original.sourceOutput,this.host.store);else{if(!this.host.assertReadResultCurrent)throw Error('本轮原文读取已失效，请重新读取。');await this.host.assertReadResultCurrent(original.sourceOutput);}assertPolicy();this.host.assertReadOnlyReplyCurrent?.();};
