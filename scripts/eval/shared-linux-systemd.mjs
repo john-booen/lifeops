@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {linuxOriginalIdea} from './shared-linux-fixture.mjs';
 import {readFile,writeFile,mkdir,cp,rm,chmod,lstat} from 'node:fs/promises';
 import {execFileSync,spawnSync} from 'node:child_process';
 import {createHash,randomBytes} from 'node:crypto';
@@ -36,7 +37,7 @@ try{
  run('useradd',['--no-create-home','--home-dir','/nonexistent','--shell','/usr/sbin/nologin','--user-group',user]);madeUser=true;run('chown',['-R',user+':'+user,data]);proof.uid=Number(run('id',['-u',user]));check('dedicated unprivileged writer without sudo or docker group',proof.uid>0&&!/sudo|docker/.test(run('id',[user])));
  const folder=join(data,'original'),config=join(data,'original-owner.json');await configureOwner(folder,config);await start(folder);const initial=props();check('actual production CLI under systemd as the dedicated user',initial.User===user&&initial.ActiveState==='active'&&Number(initial.MainPID)>0);proof.initialPid=Number(initial.MainPID);
  check('current visible idea task UI served byte-identically',hash(Buffer.from(await(await fetch(origin+'/activities-client.mjs')).text()))===provenance.files.find(r=>r.path==='prototypes/shared-lifeops/activities-client.mjs').sha256);
- const idea=await send({id:'x86-idea',creationId:'x86-idea',type:'createIdea',title:'虚构x86蓝纸想法',body:'虚构：原文保持。',created:'2026-11-29',nextAction:'虚构整理目录'}),sourceIdea=idea.receipt.activity;
+ const idea=await send(linuxOriginalIdea()),sourceIdea=idea.receipt.activity;
  const made=await send({id:'x86-linked-task',type:'createIdeaTask',ideaId:sourceIdea.id,ideaTitle:sourceIdea.name,expectedIdeaRevision:sourceIdea.afterRevision,input:{title:'虚构x86一周整理',date:'2026-12-01',endDate:'2026-12-07',scheduleMode:'window',dueDate:'2026-12-09',dueTime:'17:30'}});check('one exact idea-linked period task created by original core',made.state.tasks.length===1&&made.state.tasks[0].ideaId===sourceIdea.id);const task=made.state.tasks[0];
  const before=await json('/api/backup'),pending=await send({id:'x86-proposal',type:'proposeTaskEdit',taskId:task.id,expectedVersion:task.version,patch:{date:'2026-12-02',endDate:'2026-12-08'}}),card=pending.receipt.confirmationId;assert(card);assert.deepEqual((await json('/api/backup')).coreVault.files,before.coreVault.files);check('real pending confirmation has zero canonical task or ledger writes',pending.state.confirmations.some(r=>r.id===card&&r.status==='pending'));
  const second=spawnSync('runuser',['-u',user,'--',process.execPath,server,'--fictional','--core-bundle',bundle,'--data-dir',folder,'--port','18778'],{encoding:'utf8',timeout:10000});check('second actual writer refuses the same business folder',Number.isInteger(second.status)&&second.status!==0&&!second.error&&/占用|锁|写入|writer|lock/iu.test(second.stderr));
@@ -47,9 +48,9 @@ try{
  const restored=join(data,'independent');asUser(process.execPath,join(code,'prototypes/shared-lifeops/backup-cli.mjs'),'restore','--fictional','--core-bundle',bundle,'--backup',backupPath,'--folder',restored);await configureOwner(restored,join(data,'new-owner.json'));check('independent original backup CLI restore requires a fresh local owner',token!==oldToken);await start(restored);const readback=await json('/api/state');assert.deepEqual(readback.tasks,approved.state.tasks);
  const beforeRepeat=await json('/api/backup');await send({id:'x86-after-restore-repeat',type:'confirm',confirmationId:card});assert.deepEqual((await json('/api/backup')).coreVault.files,beforeRepeat.coreVault.files);check('restored old confirmation preserves one task and never executes again',true);
  proof.unit=unitText(restored);proof.status='completed';proof.originalCli=true;proof.independentPlainBackupRestore=true;proof.encryptedRestoreClaimed=false;
-}catch(error){proof.status='failed';proof.error=String(error.message).slice(0,1500);process.exitCode=1;}
+}catch(error){proof.status='failed';proof.error=String(error.message).slice(0,1500);if(token)proof.error=proof.error.replaceAll(token,'<device credential redacted>');console.log(JSON.stringify({fixtureOnly:true,checkpoint:'failure',error:proof.error}));process.exitCode=1;}
 finally{
  let journal='';if(madeUnit){try{journal=run('journalctl',['-u',unit,'--no-pager','-o','cat','-n','150']);}catch{}system('stop',unit);await rm(unitPath,{force:true});system('daemon-reload');spawnSync('systemctl',['reset-failed',unit],{stdio:'ignore',timeout:10000});}
- if(token)assert(!journal.includes(token));await mkdir(dirname(output),{recursive:true});await writeFile(output.replace(/\.json$/u,'.log'),journal,{mode:0o600});
- if(madeUser)run('userdel',[user]);if(madeCode)await rm(code,{recursive:true,force:true});if(madeData)await rm(data,{recursive:true,force:true});proof.ownedServiceUserAndRootsRemoved=true;proof.completedAt=new Date().toISOString();await writeFile(output,JSON.stringify(proof,null,2)+'\n',{mode:0o600});console.log(JSON.stringify({fixtureOnly:true,status:proof.status,checks:proof.checks.length,result:output}));
+ if(token)assert(!journal.includes(token));await mkdir(dirname(output),{recursive:true});await writeFile(output.replace(/\.json$/u,'.log'),journal,{mode:0o644});
+ if(madeUser)run('userdel',[user]);if(madeCode)await rm(code,{recursive:true,force:true});if(madeData)await rm(data,{recursive:true,force:true});proof.ownedServiceUserAndRootsRemoved=true;proof.completedAt=new Date().toISOString();await writeFile(output,JSON.stringify(proof,null,2)+'\n',{mode:0o644});console.log(JSON.stringify({fixtureOnly:true,status:proof.status,checks:proof.checks.length,result:output}));
 }
