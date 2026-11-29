@@ -263,7 +263,7 @@ export const AGENT_TOOLS: LifeOpsToolDefinition[] = [
       const title = explicitScheduledTaskTitle(proposedTitle, request.userMessage);
       if (isCopiedTaskTitleReference(title, request.userMessage)) return toolError("任务标题仍在引用前文，请核对具体标题；这次没有创建任务。");
       let schedule:ReturnType<typeof taskScheduleInput>;
-      try { schedule=taskScheduleInput(args,{reminderClock:explicitReminderClock(request.userMessage),bindReminderPoint:true}); }
+      try { schedule=taskScheduleInput(args,{reminderClock:explicitReminderClock(request.userMessage)}); }
       catch(error){return toolError(error instanceof Error?error.message:'任务日期或时刻无效，没有保存。');}
       const {date='',time='',estimateMin,...plan}=schedule;
       const learningTrackId = args.learningTrackId;
